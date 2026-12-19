@@ -17,6 +17,7 @@ export default function Header() {
     setIsMobileMenuOpen,
     setIsQuizModalOpen,
     setIsLoginModalOpen,
+    goHome,
   } = useStore();
 
   const [isProductsOpen, setIsProductsOpen] = useState(false);
@@ -49,10 +50,7 @@ export default function Header() {
     setIsProductsOpen(false);
     setIsMobileMenuOpen(false);
     if (selector.startsWith("#")) {
-      const el = document.querySelector(selector);
-      if (el) {
-        el.scrollIntoView({ behavior: "smooth" });
-      }
+      goHome(selector);
     }
   };
 
@@ -193,6 +191,10 @@ export default function Header() {
           {/* Center Logo */}
           <a
             href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              goHome();
+            }}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
             aria-label="Tatsam Ayurveda Home"
           >
@@ -283,6 +285,10 @@ export default function Header() {
 
           <a
             href="#top"
+            onClick={(e) => {
+              e.preventDefault();
+              goHome();
+            }}
             className="absolute left-1/2 -translate-x-1/2 flex items-center justify-center"
             aria-label="Tatsam Ayurveda Home"
           >

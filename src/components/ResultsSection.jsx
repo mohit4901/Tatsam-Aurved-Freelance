@@ -1,9 +1,16 @@
 import { useState } from "react";
 import { CUSTOMER_STORIES } from "../data/homepageData";
-import { ArrowLeftIcon, ArrowRightIcon, StarRatingIcon, VerifiedBadgeIcon } from "./Icons";
+import { useStore } from "../context/StoreContext";
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  StarRatingIcon,
+  VerifiedBadgeIcon,
+} from "./Icons";
 
 export default function ResultsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const { openProduct } = useStore();
   const total = CUSTOMER_STORIES.length;
   const active = CUSTOMER_STORIES[activeIndex];
 
@@ -31,7 +38,7 @@ export default function ResultsSection() {
             Verified feedback from families using Tatsam Ayurveda daily
           </p>
 
-          {/* 3-Item Centered Product/Customer Strip */}
+          {/* Clean 3-Avatar Centered Customer Initials Strip */}
           <div className="mt-6 flex items-center justify-center gap-3 md:gap-5">
             <button
               type="button"
@@ -52,18 +59,15 @@ export default function ResultsSection() {
                     key={`${item.id}-${offset}`}
                     type="button"
                     onClick={() => setActiveIndex(idx)}
-                    className={`shrink-0 rounded-full overflow-hidden bg-[#f8faf6] border transition-all p-1.5 ${
+                    style={{ backgroundColor: item.avatarColor }}
+                    className={`shrink-0 rounded-full text-white font-bold flex items-center justify-center transition-all ${
                       isSelected
-                        ? "w-14 h-14 md:w-[80px] md:h-[80px] border-[#1e1f24] ring-2 ring-[#75ba4b] ring-offset-2"
-                        : "w-11 h-11 md:w-[56px] md:h-[56px] border-[#d8d9e0] opacity-60 hover:opacity-95"
+                        ? "w-14 h-14 md:w-[76px] md:h-[76px] text-lg md:text-2xl ring-2 ring-[#1e1f24] ring-offset-2 shadow-sm"
+                        : "w-11 h-11 md:w-[54px] md:h-[54px] text-xs md:text-base opacity-55 hover:opacity-90"
                     }`}
-                    aria-label={`View ${item.name}'s story`}
+                    aria-label={`View ${item.name}'s review`}
                   >
-                    <img
-                      src={item.productImage}
-                      alt={item.productUsed}
-                      className="w-full h-full object-contain mix-blend-multiply"
-                    />
+                    {item.initials}
                   </button>
                 );
               })}
@@ -80,21 +84,12 @@ export default function ResultsSection() {
           </div>
         </div>
 
-        {/* Detail Card Split */}
+        {/* Balanced Review Card Showcase (No awkward cut-off product image) */}
         <div
           key={`story-${active.id}`}
-          className="animate-fade-slide p-5 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[380px_1fr] gap-6 md:gap-10 items-center"
+          className="animate-fade-slide p-5 md:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-[1.35fr_0.85fr] gap-6 md:gap-10 items-center"
         >
-          {/* Product Image Frame */}
-          <div className="h-[280px] md:h-[340px] w-full rounded-[8px] bg-[#f8faf6] border border-[#efefef] flex items-center justify-center p-6">
-            <img
-              src={active.productImage}
-              alt={active.productUsed}
-              className="max-h-full max-w-full object-contain mix-blend-multiply"
-            />
-          </div>
-
-          {/* Quote & Metadata */}
+          {/* Left: Verified Customer Quote & Details */}
           <div className="flex flex-col justify-center">
             <div className="flex items-center gap-2 mb-3">
               <div className="flex items-center gap-0.5">
@@ -108,7 +103,7 @@ export default function ResultsSection() {
               </span>
             </div>
 
-            <h3 className="text-xl md:text-[28px] md:leading-[34px] font-bold tracking-[-0.4px] text-[#1e1f24]">
+            <h3 className="text-xl md:text-[26px] md:leading-[34px] font-bold tracking-[-0.4px] text-[#1e1f24]">
               {active.name} — {active.location}
             </h3>
 
@@ -116,37 +111,53 @@ export default function ResultsSection() {
               &ldquo;{active.quote}&rdquo;
             </p>
 
-            <div className="my-5 md:my-6 h-[1px] bg-[#efefef]" />
+            <div className="my-5 h-[1px] bg-[#efefef]" />
 
-            <dl className="space-y-2.5 text-sm md:text-base">
-              <div className="flex items-start gap-4">
-                <dt className="w-28 shrink-0 text-[#80828d] font-medium">
+            <dl className="grid grid-cols-2 gap-4 text-sm">
+              <div>
+                <dt className="text-[#80828d] font-medium text-xs uppercase tracking-wider">
                   Health Goal
                 </dt>
-                <dd className="text-[#1e1f24] font-semibold">{active.goal}</dd>
+                <dd className="text-[#1e1f24] font-semibold mt-1">
+                  {active.goal}
+                </dd>
               </div>
-              <div className="flex items-start gap-4">
-                <dt className="w-28 shrink-0 text-[#80828d] font-medium">
+              <div>
+                <dt className="text-[#80828d] font-medium text-xs uppercase tracking-wider">
                   Duration
                 </dt>
-                <dd className="text-[#1e1f24] font-semibold">
+                <dd className="text-[#1e1f24] font-semibold mt-1">
                   {active.duration}
                 </dd>
               </div>
-              <div className="flex items-start gap-4">
-                <dt className="w-28 shrink-0 text-[#80828d] font-medium">
-                  Remedy Used
-                </dt>
-                <dd>
-                  <a
-                    href="#products-section"
-                    className="text-[#36851b] underline underline-offset-2 font-semibold hover:opacity-80"
-                  >
-                    {active.productUsed}
-                  </a>
-                </dd>
-              </div>
             </dl>
+          </div>
+
+          {/* Right: Clean Remedy Card with View Product Link */}
+          <div className="bg-[#f8faf6] border border-[#e7e8ec] rounded-[8px] p-5 flex items-center gap-4">
+            <div className="w-24 h-28 shrink-0 rounded-[6px] bg-white border border-[#efefef] p-2 flex items-center justify-center">
+              <img
+                src={active.productImage}
+                alt={active.productUsed}
+                className="max-h-full max-w-full object-contain mix-blend-multiply"
+              />
+            </div>
+            <div className="flex-1 min-w-0">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#36851b]">
+                Remedy Used
+              </span>
+              <h4 className="mt-1 text-base font-bold text-[#1e1f24] leading-snug">
+                {active.productUsed}
+              </h4>
+              <button
+                type="button"
+                onClick={() => openProduct(active.productId)}
+                className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[4px] bg-[#75ba4b] text-white text-xs font-semibold hover:opacity-90 transition-opacity"
+              >
+                <span>View Product</span>
+                <ArrowRightIcon className="w-3.5 h-3.5" />
+              </button>
+            </div>
           </div>
         </div>
       </div>

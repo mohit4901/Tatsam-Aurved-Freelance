@@ -9,7 +9,7 @@ import { useStore } from "../context/StoreContext";
 import { ArrowRightIcon, ArrowUpIcon } from "./Icons";
 
 export default function Footer() {
-  const { setIsQuizModalOpen, setIsLoginModalOpen } = useStore();
+  const { setIsQuizModalOpen, setIsLoginModalOpen, goHome } = useStore();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -18,7 +18,7 @@ export default function Footer() {
   const scrollToSection = (e, href) => {
     if (href.startsWith("#")) {
       e.preventDefault();
-      document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      goHome(href);
     }
   };
 

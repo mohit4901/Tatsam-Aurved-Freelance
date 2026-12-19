@@ -1,16 +1,63 @@
-import { createContext, useContext, useMemo, useState } from "react";
+import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { PRODUCTS } from "../data/homepageData";
 
 const StoreContext = createContext(null);
 
+function getProductIdFromHash() {
+  const hash = window.location.hash || "";
+  if (hash.startsWith("#product/")) {
+    const id = hash.replace("#product/", "").trim();
+    if (PRODUCTS.some((p) => p.id === id)) return id;
+  }
+  return null;
+}
+
 export function StoreProvider({ children }) {
   const [cart, setCart] = useState([]);
+  const [activeProductId, setActiveProductId] = useState(() =>
+    typeof window !== "undefined" ? getProductIdFromHash() : null
+  );
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isQuizModalOpen, setIsQuizModalOpen] = useState(false);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
-  const [activeVideoModal, setActiveVideoModal] = useState(null);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setActiveProductId(getProductIdFromHash());
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const openProduct = (productId) => {
+    if (!PRODUCTS.some((p) => p.id === productId)) return;
+    setIsSearchOpen(false);
+    setIsMobileMenuOpen(false);
+    setActiveProductId(productId);
+    window.location.hash = `#product/${productId}`;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const goHome = (scrollSelector = null) => {
+    setActiveProductId(null);
+    if (window.location.hash.startsWith("#product/")) {
+      window.history.pushState("", document.title, window.location.pathname + window.location.search);
+    }
+    if (scrollSelector) {
+      setTimeout(() => {
+        document.querySelector(scrollSelector)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const activeProduct = useMemo(
+    () => PRODUCTS.find((p) => p.id === activeProductId) || null,
+    [activeProductId]
+  );
 
   const addToCart = (product) => {
     setCart((prev) => {
@@ -58,6 +105,10 @@ export function StoreProvider({ children }) {
 
   const value = {
     products: PRODUCTS,
+    activeProduct,
+    activeProductId,
+    openProduct,
+    goHome,
     cart,
     totals,
     addToCart,
@@ -75,8 +126,6 @@ export function StoreProvider({ children }) {
     setIsQuizModalOpen,
     isLoginModalOpen,
     setIsLoginModalOpen,
-    activeVideoModal,
-    setActiveVideoModal,
   };
 
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;

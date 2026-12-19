@@ -1,7 +1,10 @@
 import { TATSAM_PILLARS } from "../data/homepageData";
+import { useStore } from "../context/StoreContext";
 import { ArrowRightIcon } from "./Icons";
 
 export default function ScienceCardsSection() {
+  const { openProduct } = useStore();
+
   return (
     <section
       id="science-section"
@@ -14,10 +17,11 @@ export default function ScienceCardsSection() {
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {TATSAM_PILLARS.map((card) => (
-            <a
+            <button
               key={card.title}
-              href="#products-section"
-              className="group flex flex-col gap-3 rounded-[8px] border border-[#efefef] p-3 md:p-4 bg-[#fcfcfd] hover:border-[#75ba4b] transition-colors"
+              type="button"
+              onClick={() => openProduct(card.productId)}
+              className="group text-left flex flex-col gap-3 rounded-[8px] border border-[#efefef] p-3 md:p-4 bg-[#fcfcfd] hover:border-[#75ba4b] transition-colors"
             >
               <div className="h-[180px] md:h-[220px] w-full rounded-[6px] overflow-hidden bg-[#f8faf6] flex items-center justify-center p-3">
                 <img
@@ -27,7 +31,7 @@ export default function ScienceCardsSection() {
                   className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
-              <div className="flex items-center justify-between gap-2 pt-1">
+              <div className="flex items-center justify-between gap-2 pt-1 w-full">
                 <div>
                   <span className="block text-sm md:text-base font-bold text-[#1e1f24] group-hover:text-[#36851b] transition-colors">
                     {card.title}
@@ -40,7 +44,7 @@ export default function ScienceCardsSection() {
                   <ArrowRightIcon className="w-4 h-4" />
                 </span>
               </div>
-            </a>
+            </button>
           ))}
         </div>
       </div>

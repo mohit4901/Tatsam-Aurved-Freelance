@@ -6,7 +6,8 @@ import { ArrowRightIcon, StarRatingIcon, VerifiedBadgeIcon } from "./Icons";
 
 export default function ProductCarouselSection() {
   const trackRef = useRef(null);
-  const { addToCart, incrementQty, decrementQty, getItemQty } = useStore();
+  const { addToCart, incrementQty, decrementQty, getItemQty, openProduct } =
+    useStore();
 
   const scrollTrack = (dir) => {
     if (!trackRef.current) return;
@@ -43,14 +44,18 @@ export default function ProductCarouselSection() {
                 className="w-[285px] md:w-[370px] shrink-0 snap-start bg-white rounded-[8px] border border-[#e7e8ec] p-4 md:p-5 flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)]"
               >
                 {/* Fixed-Height Clean Product Frame */}
-                <div className="h-[235px] md:h-[275px] w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center p-3 group">
+                <button
+                  type="button"
+                  onClick={() => openProduct(product.id)}
+                  className="h-[235px] md:h-[275px] w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center p-3 group"
+                >
                   <img
                     src={product.image}
                     alt={product.title}
                     loading="lazy"
                     className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
                   />
-                </div>
+                </button>
 
                 {/* Details */}
                 <div className="mt-4 flex-1 flex flex-col">
@@ -58,9 +63,13 @@ export default function ProductCarouselSection() {
                     {product.category} • {product.size}
                   </span>
 
-                  <h3 className="mt-1.5 text-base leading-6 font-bold text-[#1e1f24] line-clamp-2 min-h-[48px]">
+                  <button
+                    type="button"
+                    onClick={() => openProduct(product.id)}
+                    className="mt-1.5 text-left text-base leading-6 font-bold text-[#1e1f24] line-clamp-2 min-h-[48px] hover:text-[#36851b] transition-colors"
+                  >
                     {product.title}
-                  </h3>
+                  </button>
 
                   <p className="mt-1 text-xs text-[#62636c] truncate">
                     {product.subtitle}

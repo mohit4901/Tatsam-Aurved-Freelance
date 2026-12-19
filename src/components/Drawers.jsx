@@ -29,8 +29,7 @@ export default function Drawers() {
     setIsQuizModalOpen,
     isLoginModalOpen,
     setIsLoginModalOpen,
-    activeVideoModal,
-    setActiveVideoModal,
+    openProduct,
   } = useStore();
 
   const searchInputRef = useRef(null);
@@ -178,16 +177,24 @@ export default function Drawers() {
                           className="border border-[#efefef] rounded-[4px] p-2.5 flex flex-col justify-between bg-white"
                         >
                           <div>
-                            <div className="aspect-square rounded-[4px] bg-[#f8faf6] border border-[#efefef] overflow-hidden mb-2">
+                            <button
+                              type="button"
+                              onClick={() => openProduct(item.id)}
+                              className="aspect-square w-full rounded-[4px] bg-[#f8faf6] border border-[#efefef] overflow-hidden mb-2 block"
+                            >
                               <img
                                 src={item.image}
                                 alt={item.title}
                                 className="w-full h-full object-contain p-2 mix-blend-multiply"
                               />
-                            </div>
-                            <h4 className="text-xs font-semibold text-[#1e1f24] line-clamp-2 leading-4 min-h-[32px]">
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => openProduct(item.id)}
+                              className="text-left text-xs font-semibold text-[#1e1f24] line-clamp-2 leading-4 min-h-[32px] hover:text-[#36851b]"
+                            >
                               {item.title}
-                            </h4>
+                            </button>
                             <div className="mt-1.5 flex items-baseline gap-1.5 text-xs">
                               <span className="font-bold text-[#1e1f24]">₹{item.price}</span>
                               <span className="line-through text-[#80828d] text-[11px]">

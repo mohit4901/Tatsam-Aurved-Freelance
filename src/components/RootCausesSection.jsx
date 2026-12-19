@@ -9,7 +9,7 @@ export default function RootCausesSection() {
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
   const pauseTimeoutRef = useRef(null);
-  const { setIsQuizModalOpen } = useStore();
+  const { setIsQuizModalOpen, openProduct } = useStore();
 
   const total = ROOT_CAUSES.length;
   const activeCause = ROOT_CAUSES[activeIndex];
@@ -136,13 +136,14 @@ export default function RootCausesSection() {
             <p className="text-sm xl:text-[15px] leading-6 text-[#515151] font-normal">
               {activeCause.description}
             </p>
-            <a
-              href="#products-section"
+            <button
+              type="button"
+              onClick={() => openProduct(activeCause.productId)}
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#36851b] hover:underline"
             >
               <span>Explore Remedy</span>
               <ArrowRightIcon className="w-4 h-4" />
-            </a>
+            </button>
           </div>
         </div>
 
