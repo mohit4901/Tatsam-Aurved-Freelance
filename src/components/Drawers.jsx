@@ -652,40 +652,6 @@ export default function Drawers() {
           </div>
         </div>
       )}
-
-      {/* YOUTUBE VIDEO MODAL */}
-      {activeVideoModal && (
-        <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 bg-black/80"
-          onClick={() => setActiveVideoModal(null)}
-        >
-          <div
-            className="bg-[#1e1f24] rounded-[8px] max-w-[820px] w-full overflow-hidden relative shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 text-white">
-              <span className="text-sm font-semibold">{activeVideoModal.title}</span>
-              <button
-                type="button"
-                onClick={() => setActiveVideoModal(null)}
-                className="text-white/80 hover:text-white"
-                aria-label="Close video"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <div className="aspect-video w-full bg-black">
-              <iframe
-                src={`https://www.youtube.com/embed/${activeVideoModal.embedId}?autoplay=1`}
-                title={activeVideoModal.title}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="w-full h-full border-0"
-              />
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }
