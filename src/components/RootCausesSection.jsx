@@ -119,6 +119,10 @@ export default function RootCausesSection() {
               key={activeCause.id}
               src={activeCause.image}
               alt={activeCause.productName}
+              width={360}
+              height={360}
+              loading="lazy"
+              decoding="async"
               className="animate-spotlight-in w-full h-full object-contain mix-blend-multiply"
             />
           </div>
@@ -188,6 +192,10 @@ export default function RootCausesSection() {
               key={`${activeCause.id}-mobile`}
               src={activeCause.image}
               alt={activeCause.productName}
+              width={240}
+              height={240}
+              loading="lazy"
+              decoding="async"
               className="animate-spotlight-in w-full h-full object-contain mix-blend-multiply"
             />
           </div>

@@ -1,20 +1,21 @@
-import logoImg from "../assets/logo.png";
-import heroBannerImg from "../../assets/banner hero.webp";
-import purushRatnaImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.01.jpeg";
-import gastroComboImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.03.jpeg";
-import lucoComboImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.04.jpeg";
-import lucoPowderTabImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.05.jpeg";
-import allerzenCreamImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.06.jpeg";
-import livPureImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.07.jpeg";
-import allerzenSyrupImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.08.jpeg";
-import gastroSyrupImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.09.jpeg";
-import purushRatnaBackImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.10.jpeg";
-import lucoSyrupImg from "../../assets/WhatsApp Image 2026-12-19 at 23.42.11.jpeg";
+import logoImg from "../assets/optimized/logo.webp";
+import heroDesktopImg from "../assets/optimized/hero-desktop.webp";
+import heroMobileImg from "../assets/optimized/hero-mobile.webp";
+import purushRatnaImg from "../assets/optimized/purush-ratna.webp";
+import gastroComboImg from "../assets/optimized/gastro-combo.webp";
+import lucoComboImg from "../assets/optimized/luco-21-combo.webp";
+import lucoPowderTabImg from "../assets/optimized/luco-21-powder-tab.webp";
+import allerzenCreamImg from "../assets/optimized/allerzen-cream.webp";
+import livPureImg from "../assets/optimized/liv-pure-ds.webp";
+import allerzenSyrupImg from "../assets/optimized/allerzen-syrup.webp";
+import gastroSyrupImg from "../assets/optimized/gastro-syrup.webp";
+import purushRatnaBackImg from "../assets/optimized/purush-ratna-back.webp";
+import lucoSyrupImg from "../assets/optimized/luco-21-syrup.webp";
 
 export const ASSETS = {
   logo: logoImg,
-  heroDesktop: heroBannerImg,
-  heroMobile: heroBannerImg,
+  heroDesktop: heroDesktopImg,
+  heroMobile: heroMobileImg,
 };
 
 export const MEGA_MENU_CATEGORIES = [

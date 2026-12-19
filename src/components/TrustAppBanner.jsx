@@ -12,7 +12,10 @@ export default function TrustAppBanner() {
           <img
             src={ASSETS.logo}
             alt="Tatsam Ayurveda"
+            width={460}
+            height={339}
             loading="lazy"
+            decoding="async"
             className="h-12 md:h-14 w-auto object-contain"
           />
         </div>

@@ -16,6 +16,10 @@ export default function ComparisonFactorySection() {
               <img
                 src={ASSETS.logo}
                 alt="Tatsam Ayurveda"
+                width={460}
+                height={339}
+                loading="lazy"
+                decoding="async"
                 className="w-48 h-auto object-contain"
               />
               <p className="mt-4 text-xs font-semibold uppercase tracking-[1.2px] text-[#36851b]">
@@ -84,6 +88,10 @@ export default function ComparisonFactorySection() {
               <img
                 src={ASSETS.logo}
                 alt="Tatsam Ayurveda"
+                width={460}
+                height={339}
+                loading="lazy"
+                decoding="async"
                 className="w-44 h-auto object-contain"
               />
               <p className="mt-3 text-xs font-semibold uppercase tracking-[1px] text-[#36851b]">

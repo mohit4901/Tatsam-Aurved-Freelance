@@ -201,6 +201,9 @@ export default function Header() {
             <img
               src={ASSETS.logo}
               alt="Tatsam Ayurveda"
+              width={460}
+              height={339}
+              decoding="async"
               className="h-[54px] w-auto object-contain"
             />
           </a>
@@ -295,6 +298,9 @@ export default function Header() {
             <img
               src={ASSETS.logo}
               alt="Tatsam Ayurveda"
+              width={460}
+              height={339}
+              decoding="async"
               className="h-12 max-w-[150px] w-auto object-contain"
             />
           </a>

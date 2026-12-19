@@ -139,6 +139,10 @@ export default function ResultsSection() {
               <img
                 src={active.productImage}
                 alt={active.productUsed}
+                width={96}
+                height={112}
+                loading="lazy"
+                decoding="async"
                 className="max-h-full max-w-full object-contain mix-blend-multiply"
               />
             </div>

@@ -86,6 +86,10 @@ export default function Footer() {
               <img
                 src={ASSETS.logo}
                 alt="Tatsam Ayurveda"
+                width={460}
+                height={339}
+                loading="lazy"
+                decoding="async"
                 className="h-12 w-auto object-contain"
               />
             </div>
