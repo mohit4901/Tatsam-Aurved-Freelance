@@ -1,22 +1,19 @@
 {
-  "name": "tatsam-ayurveda-demo",
+  "name": "tatsam-ayurved-monorepo",
   "private": true,
-  "version": "1.0.0",
+  "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "lucide-react": "^0.511.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/vite": "^4.1.8",
-    "@vitejs/plugin-react": "^4.4.1",
-    "tailwindcss": "^4.1.8",
-    "vite": "^6.3.5"
+    "install:all": "npm --prefix server install && npm --prefix client install && npm --prefix admin install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev:admin": "npm --prefix admin run dev",
+    "build": "npm --prefix client run build",
+    "build:admin": "npm --prefix admin run build",
+    "build:all": "npm --prefix client run build && npm --prefix admin run build",
+    "start": "npm --prefix server start",
+    "seed": "npm --prefix server run seed",
+    "backup": "npm --prefix server run backup",
+    "test": "npm --prefix server test"
   }
 }

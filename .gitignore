@@ -1,6 +1,10 @@
-node_modules
-dist
+**/node_modules
+**/dist
+**/backups
+assets/
+client/public/images/
 .DS_Store
 *.local
 .env
 .env.*
+!.env.example

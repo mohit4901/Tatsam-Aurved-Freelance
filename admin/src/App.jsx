@@ -1,0 +1,1175 @@
+import { useCallback, useEffect, useState } from "react";
+import {
+  AlertTriangle,
+  Boxes,
+  FolderTree,
+  LayoutDashboard,
+  LogOut,
+  Package,
+  Plus,
+  ShoppingCart,
+  Truck,
+  Users,
+  X,
+} from "lucide-react";
+import {
+  API_BASE,
+  adminApi,
+  getAdminToken,
+  resolveAssetUrl,
+  setAdminToken,
+} from "./services/adminApi";
+
+const TABS = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { id: "products", label: "Products", icon: Package },
+  { id: "categories", label: "Categories", icon: FolderTree },
+  { id: "inventory", label: "Inventory", icon: Boxes },
+  { id: "orders", label: "Orders", icon: ShoppingCart },
+  { id: "shipping", label: "Shipping", icon: Truck },
+  { id: "partners", label: "Delivery Partners", icon: Users },
+];
+
+function isPaymentUnpaidOrFailed(order) {
+  return (
+    order?.paymentStatus === "FAILED" ||
+    (order?.paymentMethod === "RAZORPAY" && order?.paymentStatus !== "PAID")
+  );
+}
+
+const EMPTY_PRODUCT = {
+  name: "",
+  slug: "",
+  sku: "",
+  categorySlug: "liver-care",
+  shortDescription: "",
+  fullDescription: "",
+  regularPrice: 499,
+  salePrice: 399,
+  primaryImage:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+  galleryImagesText:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+  sizeQuantity: "500 ml",
+  usageInstructions: "",
+  stockQuantity: 50,
+  isBestseller: false,
+  isActive: true,
+};
+
+export default function App() {
+  const [token, setTokenState] = useState(() => getAdminToken());
+  const [loginForm, setLoginForm] = useState({ email: "", password: "" });
+  const [loginError, setLoginError] = useState("");
+  const [loginBusy, setLoginBusy] = useState(false);
+
+  const [tab, setTab] = useState("dashboard");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [backendStatus, setBackendStatus] = useState(null);
+
+  const [dashboard, setDashboard] = useState(null);
+  const [products, setProducts] = useState([]);
+  const [categories, setCategories] = useState([]);
+  const [inventory, setInventory] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [shipments, setShipments] = useState([]);
+  const [partners, setPartners] = useState([]);
+
+  const [productModal, setProductModal] = useState(null);
+  const [catForm, setCatForm] = useState({
+    name: "",
+    slug: "",
+    description: "",
+    displayOrder: 1,
+  });
+  const [editingCatId, setEditingCatId] = useState(null);
+  const [partnerForm, setPartnerForm] = useState({
+    name: "",
+    code: "",
+    phone: "",
+    email: "",
+    vehicleType: "Courier Van",
+  });
+  const [editingPartnerId, setEditingPartnerId] = useState(null);
+  const [partnerHistory, setPartnerHistory] = useState(null);
+
+  useEffect(() => {
+    adminApi
+      .health()
+      .then((h) => setBackendStatus(h))
+      .catch(() => setBackendStatus({ ok: false }));
+  }, []);
+
+  const loadTabData = useCallback(async () => {
+    if (!token) return;
+    setLoading(true);
+    setError("");
+    try {
+      if (tab === "dashboard") {
+        setDashboard(await adminApi.dashboard());
+      } else if (tab === "products") {
+        const [pRes, cRes] = await Promise.all([
+          adminApi.getProducts(),
+          adminApi.getCategories(),
+        ]);
+        setProducts(pRes.products || []);
+        setCategories(cRes.categories || []);
+      } else if (tab === "categories") {
+        setCategories((await adminApi.getCategories()).categories || []);
+      } else if (tab === "inventory") {
+        setInventory((await adminApi.getInventory()).inventory || []);
+      } else if (tab === "orders") {
+        const [oRes, pRes] = await Promise.all([
+          adminApi.getOrders(),
+          adminApi.getPartners(),
+        ]);
+        setOrders(oRes.orders || []);
+        setPartners(pRes.partners || []);
+      } else if (tab === "shipping") {
+        setShipments((await adminApi.getShipments()).shipments || []);
+      } else if (tab === "partners") {
+        setPartners((await adminApi.getPartners()).partners || []);
+      }
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [token, tab]);
+
+  useEffect(() => {
+    loadTabData();
+  }, [loadTabData]);
+
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoginBusy(true);
+    setLoginError("");
+    try {
+      const res = await adminApi.login(loginForm);
+      setAdminToken(res.token);
+      setTokenState(res.token);
+    } catch (err) {
+      setLoginError(err.message);
+    } finally {
+      setLoginBusy(false);
+    }
+  };
+
+  const handleLogout = () => {
+    setAdminToken(null);
+    setTokenState(null);
+  };
+
+  const saveProduct = async (e) => {
+    e.preventDefault();
+    const galleryImages = productModal.galleryImagesText
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const payload = {
+      ...productModal,
+      galleryImages: galleryImages.length ? galleryImages : [productModal.primaryImage],
+      regularPrice: Number(productModal.regularPrice),
+      salePrice: Number(productModal.salePrice),
+      stockQuantity: Number(productModal.stockQuantity),
+      variants: productModal.variants?.length
+        ? productModal.variants
+        : [
+            {
+              label: productModal.sizeQuantity || "Standard",
+              sku: productModal.sku,
+              regularPrice: Number(productModal.regularPrice),
+              salePrice: Number(productModal.salePrice),
+              stock: Number(productModal.stockQuantity),
+              isDefault: true,
+            },
+          ],
+    };
+
+    if (productModal._id) {
+      await adminApi.updateProduct(productModal._id, payload);
+    } else {
+      await adminApi.createProduct(payload);
+    }
+    setProductModal(null);
+    await loadTabData();
+  };
+
+  if (!token) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-4 bg-[#f9f9fb]">
+        <div className="bg-white border border-[#e7e8ec] rounded-[8px] max-w-[430px] w-full p-6 md:p-8 shadow-sm">
+          <p className="text-xs font-semibold uppercase tracking-wider text-[#36851b]">
+            Tatsam Ayurved • Standalone Admin
+          </p>
+          <h1 className="mt-1 text-2xl font-bold text-[#1e1f24]">Admin Sign In</h1>
+          <p className="mt-1 text-xs text-[#62636c]">
+            Connected Backend:{" "}
+            <span className="font-mono text-[#1e1f24]">
+              {API_BASE || "Local Dev Proxy (/api)"}
+            </span>
+          </p>
+
+          {backendStatus && (
+            <div
+              className={`mt-3 px-3 py-2 rounded text-xs font-medium ${
+                backendStatus.ok && backendStatus.dbConnected
+                  ? "bg-[#f2f9eb] text-[#36851b]"
+                  : "bg-[#fffce9] border border-[#ffd816] text-[#1e1f24]"
+              }`}
+            >
+              {backendStatus.ok
+                ? backendStatus.dbConnected
+                  ? "Backend & MongoDB Connected"
+                  : "Backend Online • MongoDB URI not configured yet"
+                : "Backend Unreachable"}
+            </div>
+          )}
+
+          {loginError && (
+            <p className="mt-4 text-xs text-[#ef4444] bg-red-50 border border-red-200 rounded p-2.5">
+              {loginError}
+            </p>
+          )}
+
+          <form onSubmit={handleLogin} className="mt-5 space-y-3">
+            <input
+              type="email"
+              required
+              value={loginForm.email}
+              onChange={(e) => setLoginForm({ ...loginForm, email: e.target.value })}
+              placeholder="Admin Email"
+              className="w-full h-11 px-3.5 rounded-[4px] border border-[#d8d9e0] text-sm"
+            />
+            <input
+              type="password"
+              required
+              value={loginForm.password}
+              onChange={(e) => setLoginForm({ ...loginForm, password: e.target.value })}
+              placeholder="Password"
+              className="w-full h-11 px-3.5 rounded-[4px] border border-[#d8d9e0] text-sm"
+            />
+            <button
+              type="submit"
+              disabled={loginBusy}
+              className="w-full h-11 rounded-[4px] bg-[#1e1f24] text-white text-sm font-semibold hover:opacity-90"
+            >
+              {loginBusy ? "Signing in..." : "Sign in to Admin"}
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-[#f9f9fb] py-6 px-4 lg:px-10">
+      <div className="max-w-[1380px] mx-auto">
+        <header className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b border-[#d8d9e0]">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#36851b]">
+              Tatsam Ayurved Operations • Vercel Admin
+            </p>
+            <h1 className="text-2xl font-bold text-[#1e1f24]">Admin Console</h1>
+            <p className="text-[11px] text-[#62636c]">
+              API Endpoint: {API_BASE || "Local Dev Proxy"}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[4px] bg-[#1e1f24] text-white text-xs font-semibold"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Logout</span>
+          </button>
+        </header>
+
+        {/* 7 Admin Tabs */}
+        <nav className="mt-5 flex flex-wrap gap-2">
+          {TABS.map(({ id, label, icon: Icon }) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setTab(id)}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-semibold border transition-colors ${
+                tab === id
+                  ? "bg-[#75ba4b] text-white border-[#75ba4b]"
+                  : "bg-white text-[#1e1f24] border-[#d8d9e0] hover:border-[#75ba4b]"
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span>{label}</span>
+            </button>
+          ))}
+        </nav>
+
+        {error && (
+          <div className="mt-4 p-3 rounded bg-red-50 border border-red-200 text-xs text-[#ef4444]">
+            {error}
+          </div>
+        )}
+
+        {loading && <p className="mt-6 text-sm text-[#62636c]">Loading...</p>}
+
+        {/* 1. DASHBOARD */}
+        {!loading && tab === "dashboard" && dashboard && (
+          <div className="mt-6 space-y-6">
+            {dashboard.recentOrders?.some(isPaymentUnpaidOrFailed) && (
+              <div className="rounded-[8px] border-2 border-[#dc2626] bg-[#fef2f2] p-4 flex items-center justify-between gap-3 flex-wrap">
+                <div className="flex items-start gap-3">
+                  <AlertTriangle className="w-6 h-6 text-[#dc2626] shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-extrabold text-[#b91c1c] uppercase">
+                      ⚠ PAYMENT FAILED ALERT — IS ORDER KI PAYMENT NAHI HUI HAI
+                    </p>
+                    <p className="text-xs text-[#7f1d1d] mt-0.5">
+                      Recent unpaid / failed orders:{" "}
+                      <strong>
+                        {dashboard.recentOrders
+                          .filter(isPaymentUnpaidOrFailed)
+                          .map((u) => u.orderNumber)
+                          .join(", ")}
+                      </strong>
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setTab("orders")}
+                  className="h-9 px-4 rounded-[4px] bg-[#dc2626] text-white text-xs font-bold"
+                >
+                  Inspect Orders
+                </button>
+              </div>
+            )}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+              {[
+                { label: "Total Products", val: dashboard.stats.totalProducts },
+                { label: "Active Products", val: dashboard.stats.activeProducts },
+                { label: "Categories", val: dashboard.stats.totalCategories },
+                { label: "Low Stock", val: dashboard.stats.lowStockCount },
+                { label: "Total Orders", val: dashboard.stats.totalOrders },
+                { label: "Revenue", val: `₹${dashboard.stats.totalRevenue}` },
+              ].map((kpi) => (
+                <div key={kpi.label} className="bg-white border border-[#e7e8ec] rounded-[6px] p-4">
+                  <p className="text-[11px] uppercase tracking-wider text-[#62636c]">{kpi.label}</p>
+                  <p className="mt-1 text-2xl font-bold text-[#1e1f24]">{kpi.val}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white border border-[#e7e8ec] rounded-[6px] p-5">
+              <h2 className="text-base font-bold text-[#1e1f24] mb-3">Recent Orders</h2>
+              {dashboard.recentOrders?.length === 0 ? (
+                <p className="text-xs text-[#62636c]">No orders placed yet.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-xs text-left">
+                    <thead>
+                      <tr className="border-b border-[#efefef] text-[#62636c]">
+                        <th className="py-2">Order #</th>
+                        <th className="py-2">Payment</th>
+                        <th className="py-2">Status</th>
+                        <th className="py-2">Amount</th>
+                        <th className="py-2">Partner</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#efefef]">
+                      {dashboard.recentOrders.map((o) => {
+                        const paymentBlocked = isPaymentUnpaidOrFailed(o);
+                        return (
+                          <tr key={o._id} className={paymentBlocked ? "bg-red-50" : ""}>
+                            <td className="py-2.5 font-semibold">{o.orderNumber}</td>
+                            <td className="py-2.5">
+                              {paymentBlocked ? (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#ef4444] text-white font-bold text-[11px]">
+                                  <AlertTriangle className="w-3 h-3" />
+                                  PAYMENT FAILED / UNPAID ({o.paymentMethod})
+                                </span>
+                              ) : (
+                                <span>
+                                  {o.paymentMethod} ({o.paymentStatus})
+                                </span>
+                              )}
+                            </td>
+                            <td className="py-2.5">{o.orderStatus}</td>
+                            <td className="py-2.5 font-bold">₹{o.totalAmount}</td>
+                            <td className="py-2.5">{o.deliveryPartner?.name || "Unassigned"}</td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* 2. PRODUCTS */}
+        {!loading && tab === "products" && (
+          <div className="mt-6 space-y-4">
+            <div className="flex justify-between items-center">
+              <h2 className="text-base font-bold text-[#1e1f24]">Products ({products.length})</h2>
+              <button
+                type="button"
+                onClick={() => setProductModal({ ...EMPTY_PRODUCT })}
+                className="inline-flex items-center gap-1.5 h-9 px-4 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-xs font-semibold"
+              >
+                <Plus className="w-4 h-4" />
+                <span>Add Product</span>
+              </button>
+            </div>
+
+            <div className="bg-white border border-[#e7e8ec] rounded-[6px] overflow-x-auto">
+              <table className="w-full text-xs text-left">
+                <thead>
+                  <tr className="border-b border-[#efefef] text-[#62636c] bg-[#fcfcfd]">
+                    <th className="p-3">Product</th>
+                    <th className="p-3">Category</th>
+                    <th className="p-3">Price / MRP</th>
+                    <th className="p-3">Stock</th>
+                    <th className="p-3">Status</th>
+                    <th className="p-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#efefef]">
+                  {products.map((p) => (
+                    <tr key={p._id}>
+                      <td className="p-3 flex items-center gap-2.5">
+                        <img
+                          src={resolveAssetUrl(p.primaryImage)}
+                          alt={p.name}
+                          className="w-10 h-10 object-contain rounded bg-[#f8faf6]"
+                        />
+                        <div>
+                          <p className="font-bold text-[#1e1f24]">{p.name}</p>
+                          <p className="text-[11px] text-[#62636c]">{p.sku}</p>
+                        </div>
+                      </td>
+                      <td className="p-3">{p.categoryName}</td>
+                      <td className="p-3">
+                        <strong>₹{p.salePrice}</strong>{" "}
+                        <span className="line-through text-[#80828d]">₹{p.regularPrice}</span>
+                      </td>
+                      <td className="p-3">{p.stockQuantity}</td>
+                      <td className="p-3">
+                        <div className="flex flex-wrap gap-1">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await adminApi.updateProduct(p._id, { isActive: !p.isActive });
+                              loadTabData();
+                            }}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                              p.isActive ? "bg-[#f2f9eb] text-[#36851b]" : "bg-gray-100 text-gray-500"
+                            }`}
+                          >
+                            {p.isActive ? "Active" : "Inactive"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await adminApi.updateProduct(p._id, { isBestseller: !p.isBestseller });
+                              loadTabData();
+                            }}
+                            className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                              p.isBestseller
+                                ? "bg-[#fffce9] text-[#1e1f24] border border-[#ffd816]"
+                                : "bg-gray-100 text-gray-400"
+                            }`}
+                          >
+                            Bestseller
+                          </button>
+                        </div>
+                      </td>
+                      <td className="p-3 text-right space-x-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setProductModal({
+                              ...p,
+                              galleryImagesText: (p.galleryImages || [p.primaryImage]).join(", "),
+                            })
+                          }
+                          className="text-[#36851b] font-semibold hover:underline"
+                        >
+                          Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={async () => {
+                            await adminApi.deleteProduct(p._id);
+                            loadTabData();
+                          }}
+                          className="text-[#ef4444] font-semibold hover:underline"
+                        >
+                          Archive
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+
+        {/* 3. CATEGORIES */}
+        {!loading && tab === "categories" && (
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-6">
+            <div className="bg-white border border-[#e7e8ec] rounded-[6px] p-4 space-y-2">
+              {categories.map((c) => (
+                <div
+                  key={c._id}
+                  className="flex items-center justify-between p-3 border border-[#efefef] rounded text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-[#1e1f24]">{c.name}</p>
+                    <p className="text-[#62636c]">
+                      /{c.slug} • Order: {c.displayOrder}
+                    </p>
+                  </div>
+                  <div className="space-x-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingCatId(c._id);
+                        setCatForm({
+                          name: c.name,
+                          slug: c.slug,
+                          description: c.description,
+                          displayOrder: c.displayOrder,
+                        });
+                      }}
+                      className="text-[#36851b] font-semibold"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await adminApi.deleteCategory(c._id);
+                        loadTabData();
+                      }}
+                      className="text-[#ef4444] font-semibold"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (editingCatId) await adminApi.updateCategory(editingCatId, catForm);
+                else await adminApi.createCategory(catForm);
+                setEditingCatId(null);
+                setCatForm({ name: "", slug: "", description: "", displayOrder: 1 });
+                loadTabData();
+              }}
+              className="bg-white border border-[#e7e8ec] rounded-[6px] p-5 space-y-3 h-fit"
+            >
+              <h3 className="text-sm font-bold text-[#1e1f24]">
+                {editingCatId ? "Edit Category" : "Add Category"}
+              </h3>
+              <input
+                type="text"
+                required
+                value={catForm.name}
+                onChange={(e) => setCatForm({ ...catForm, name: e.target.value })}
+                placeholder="Category Name"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <input
+                type="text"
+                required
+                value={catForm.slug}
+                onChange={(e) => setCatForm({ ...catForm, slug: e.target.value })}
+                placeholder="Slug (e.g. liver-care)"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <input
+                type="text"
+                value={catForm.description}
+                onChange={(e) => setCatForm({ ...catForm, description: e.target.value })}
+                placeholder="Description"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <button
+                type="submit"
+                className="h-10 px-5 rounded bg-[#75ba4b] text-white text-xs font-semibold"
+              >
+                Save Category
+              </button>
+            </form>
+          </div>
+        )}
+
+        {/* 4. INVENTORY */}
+        {!loading && tab === "inventory" && (
+          <div className="mt-6 bg-white border border-[#e7e8ec] rounded-[6px] overflow-x-auto">
+            <table className="w-full text-xs text-left">
+              <thead>
+                <tr className="border-b border-[#efefef] text-[#62636c] bg-[#fcfcfd]">
+                  <th className="p-3">SKU</th>
+                  <th className="p-3">Product</th>
+                  <th className="p-3">Stock</th>
+                  <th className="p-3">Threshold</th>
+                  <th className="p-3">Update Stock</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#efefef]">
+                {inventory.map((inv) => {
+                  const isLow = inv.stockQuantity <= inv.lowStockThreshold;
+                  return (
+                    <tr key={inv._id}>
+                      <td className="p-3 font-mono">{inv.sku}</td>
+                      <td className="p-3 font-semibold">{inv.product?.name}</td>
+                      <td className="p-3">
+                        <span
+                          className={`px-2 py-0.5 rounded font-semibold ${
+                            isLow ? "bg-red-50 text-[#ef4444]" : "bg-[#f2f9eb] text-[#36851b]"
+                          }`}
+                        >
+                          {inv.stockQuantity} {isLow ? "(Low)" : ""}
+                        </span>
+                      </td>
+                      <td className="p-3">{inv.lowStockThreshold}</td>
+                      <td className="p-3">
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await adminApi.updateInventory(inv.product._id, {
+                                stockQuantity: Math.max(0, inv.stockQuantity - 5),
+                                note: "-5 Quick Adjust",
+                              });
+                              loadTabData();
+                            }}
+                            className="px-2 py-1 border rounded"
+                          >
+                            -5
+                          </button>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await adminApi.updateInventory(inv.product._id, {
+                                stockQuantity: inv.stockQuantity + 10,
+                                note: "+10 Restock",
+                              });
+                              loadTabData();
+                            }}
+                            className="px-2 py-1 bg-[#75ba4b] text-white rounded"
+                          >
+                            +10
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        {/* 5. ORDERS */}
+        {!loading && tab === "orders" && (
+          <div className="mt-6 space-y-4">
+            {orders.some(isPaymentUnpaidOrFailed) && (
+              <div className="rounded-[8px] border-2 border-[#dc2626] bg-[#fef2f2] p-4 flex items-start gap-3">
+                <AlertTriangle className="w-6 h-6 text-[#dc2626] shrink-0 mt-0.5" />
+                <div>
+                  <p className="text-sm md:text-base font-extrabold text-[#b91c1c] uppercase tracking-wide">
+                    ⚠ PAYMENT FAILED / PAYMENT NAHI HUI HAI — DO NOT SHIP
+                  </p>
+                  <p className="mt-1 text-xs md:text-sm font-medium text-[#7f1d1d]">
+                    Highlighted red orders ki payment abhi tak complete nahi hui hai:{" "}
+                    <strong>
+                      {orders
+                        .filter(isPaymentUnpaidOrFailed)
+                        .map((u) => u.orderNumber)
+                        .join(", ")}
+                    </strong>
+                    . Jab tak payment PAID confirm na ho, parcel dispatch na karein.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {orders.length === 0 ? (
+              <p className="text-sm text-[#62636c]">No orders yet.</p>
+            ) : (
+              orders.map((o) => {
+                const paymentBlocked = isPaymentUnpaidOrFailed(o);
+                return (
+                  <div
+                    key={o._id}
+                    className={`rounded-[6px] p-4 space-y-3 text-xs ${
+                      paymentBlocked
+                        ? "bg-[#fff5f5] border-2 border-[#dc2626]"
+                        : "bg-white border border-[#e7e8ec]"
+                    }`}
+                  >
+                    {paymentBlocked && (
+                      <div className="rounded-[4px] bg-[#dc2626] text-white px-3 py-2 flex items-center gap-2 font-bold text-xs md:text-sm">
+                        <AlertTriangle className="w-4 h-4 shrink-0" />
+                        <span>
+                          PAYMENT {o.paymentStatus}: IS ORDER KI PAYMENT NAHI HUI HAI — DISPATCH BLOCKED
+                        </span>
+                      </div>
+                    )}
+
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                      <div>
+                        <p className="font-bold text-sm text-[#1e1f24]">
+                          {o.orderNumber} — ₹{o.totalAmount}
+                        </p>
+                        <p className="text-[#62636c] mt-0.5">
+                          {o.shippingAddress?.fullName} • {o.shippingAddress?.phone} ({o.shippingAddress?.pincode}) •{" "}
+                          <strong className={paymentBlocked ? "text-[#dc2626]" : "text-[#36851b]"}>
+                            {o.paymentMethod} ({o.paymentStatus})
+                          </strong>
+                        </p>
+                      </div>
+
+                      <div className="flex flex-wrap items-center gap-2">
+                        <select
+                          value={o.orderStatus}
+                          onChange={async (e) => {
+                            setError("");
+                            try {
+                              await adminApi.updateOrderStatus(o._id, {
+                                orderStatus: e.target.value,
+                              });
+                              loadTabData();
+                            } catch (err) {
+                              setError(err.message);
+                            }
+                          }}
+                          className="h-9 px-2.5 rounded border border-[#d8d9e0] bg-white"
+                        >
+                          {[
+                            "PLACED",
+                            "CONFIRMED",
+                            "PACKED",
+                            "SHIPPED",
+                            "OUT_FOR_DELIVERY",
+                            "DELIVERED",
+                            "CANCELLED",
+                          ].map((st) => (
+                            <option key={st} value={st}>
+                              {st}
+                            </option>
+                          ))}
+                        </select>
+
+                        <select
+                          disabled={paymentBlocked}
+                          value={o.deliveryPartner?._id || ""}
+                          onChange={async (e) => {
+                            if (!e.target.value) return;
+                            setError("");
+                            try {
+                              await adminApi.assignPartner(o._id, {
+                                deliveryPartnerId: e.target.value,
+                              });
+                              loadTabData();
+                            } catch (err) {
+                              setError(err.message);
+                            }
+                          }}
+                          className="h-9 px-2.5 rounded border border-[#d8d9e0] bg-white disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                          <option value="">
+                            {paymentBlocked
+                              ? "Blocked (Payment Unpaid)"
+                              : "Assign Delivery Partner..."}
+                          </option>
+                          {partners
+                            .filter((pt) => pt.isActive)
+                            .map((pt) => (
+                              <option key={pt._id} value={pt._id}>
+                                {pt.name} ({pt.code})
+                              </option>
+                            ))}
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
+          </div>
+        )}
+
+        {/* 6. SHIPPING */}
+        {!loading && tab === "shipping" && (
+          <div className="mt-6 space-y-3">
+            {shipments.length === 0 ? (
+              <p className="text-sm text-[#62636c]">No shipments created yet.</p>
+            ) : (
+              shipments.map((s) => (
+                <div
+                  key={s._id}
+                  className="bg-white border border-[#e7e8ec] rounded-[6px] p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-sm text-[#1e1f24]">
+                      {s.orderNumber} — {s.status}
+                    </p>
+                    <p className="text-[#62636c]">
+                      Partner: {s.deliveryPartner?.name || "Unassigned"} • Tracking:{" "}
+                      {s.trackingNumber || "Not set"}
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <select
+                      value={s.status}
+                      onChange={async (e) => {
+                        await adminApi.updateShipment(s._id, { status: e.target.value });
+                        loadTabData();
+                      }}
+                      className="h-9 px-2.5 rounded border border-[#d8d9e0]"
+                    >
+                      {[
+                        "PENDING_ASSIGNMENT",
+                        "ASSIGNED",
+                        "PICKED_UP",
+                        "IN_TRANSIT",
+                        "OUT_FOR_DELIVERY",
+                        "DELIVERED",
+                        "FAILED",
+                        "RETURNED",
+                      ].map((st) => (
+                        <option key={st} value={st}>
+                          {st}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const tracking = window.prompt(
+                          "Enter Tracking Number:",
+                          s.trackingNumber || ""
+                        );
+                        if (tracking !== null) {
+                          await adminApi.updateShipment(s._id, { trackingNumber: tracking });
+                          loadTabData();
+                        }
+                      }}
+                      className="h-9 px-3 rounded border border-[#d8d9e0] font-semibold"
+                    >
+                      Set Tracking #
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        )}
+
+        {/* 7. DELIVERY PARTNERS */}
+        {!loading && tab === "partners" && (
+          <div className="mt-6 grid grid-cols-1 lg:grid-cols-[1.3fr_0.9fr] gap-6">
+            <div className="space-y-3">
+              {partners.map((pt) => (
+                <div
+                  key={pt._id}
+                  className="bg-white border border-[#e7e8ec] rounded-[6px] p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                >
+                  <div>
+                    <p className="font-bold text-sm text-[#1e1f24]">
+                      {pt.name} ({pt.code})
+                    </p>
+                    <p className="text-[#62636c]">
+                      {pt.phone} • {pt.vehicleType} • Assigned: {pt.totalAssigned} | Delivered:{" "}
+                      {pt.totalDelivered}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingPartnerId(pt._id);
+                        setPartnerForm({
+                          name: pt.name,
+                          code: pt.code,
+                          phone: pt.phone,
+                          email: pt.email || "",
+                          vehicleType: pt.vehicleType || "",
+                        });
+                      }}
+                      className="px-2.5 py-1 border rounded font-semibold"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await adminApi.togglePartner(pt._id);
+                        loadTabData();
+                      }}
+                      className={`px-2.5 py-1 rounded font-semibold ${
+                        pt.isActive ? "bg-[#f2f9eb] text-[#36851b]" : "bg-gray-100 text-gray-500"
+                      }`}
+                    >
+                      {pt.isActive ? "Active" : "Inactive"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        const res = await adminApi.partnerHistory(pt._id);
+                        setPartnerHistory({ partner: pt, shipments: res.shipments || [] });
+                      }}
+                      className="px-2.5 py-1 bg-[#1e1f24] text-white rounded font-semibold"
+                    >
+                      History
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (editingPartnerId) await adminApi.updatePartner(editingPartnerId, partnerForm);
+                else await adminApi.createPartner(partnerForm);
+                setEditingPartnerId(null);
+                setPartnerForm({
+                  name: "",
+                  code: "",
+                  phone: "",
+                  email: "",
+                  vehicleType: "Courier Van",
+                });
+                loadTabData();
+              }}
+              className="bg-white border border-[#e7e8ec] rounded-[6px] p-5 space-y-3 h-fit"
+            >
+              <h3 className="text-sm font-bold text-[#1e1f24]">
+                {editingPartnerId ? "Edit Delivery Partner" : "Add Delivery Partner"}
+              </h3>
+              <input
+                type="text"
+                required
+                value={partnerForm.name}
+                onChange={(e) => setPartnerForm({ ...partnerForm, name: e.target.value })}
+                placeholder="Partner Name"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <input
+                type="text"
+                required
+                value={partnerForm.code}
+                onChange={(e) => setPartnerForm({ ...partnerForm, code: e.target.value })}
+                placeholder="Code (e.g. TAT-DEL-03)"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <input
+                type="tel"
+                required
+                value={partnerForm.phone}
+                onChange={(e) => setPartnerForm({ ...partnerForm, phone: e.target.value })}
+                placeholder="Phone Number"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <input
+                type="text"
+                value={partnerForm.vehicleType}
+                onChange={(e) => setPartnerForm({ ...partnerForm, vehicleType: e.target.value })}
+                placeholder="Vehicle / Courier Type"
+                className="w-full h-10 px-3 rounded border border-[#d8d9e0] text-xs"
+              />
+              <button
+                type="submit"
+                className="h-10 px-5 rounded bg-[#75ba4b] text-white text-xs font-semibold"
+              >
+                Save Partner
+              </button>
+            </form>
+          </div>
+        )}
+      </div>
+
+      {/* Add/Edit Product Modal */}
+      {productModal && (
+        <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-[8px] max-w-[620px] w-full max-h-[90vh] overflow-y-auto p-6 relative">
+            <button
+              type="button"
+              onClick={() => setProductModal(null)}
+              className="absolute right-4 top-4 w-8 h-8 rounded-full border flex items-center justify-center"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <h3 className="text-lg font-bold text-[#1e1f24] mb-4">
+              {productModal._id ? "Edit Product" : "Add Product"}
+            </h3>
+            <form onSubmit={saveProduct} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <input
+                type="text"
+                required
+                value={productModal.name}
+                onChange={(e) => setProductModal({ ...productModal, name: e.target.value })}
+                placeholder="Product Name *"
+                className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="text"
+                required
+                value={productModal.slug}
+                onChange={(e) => setProductModal({ ...productModal, slug: e.target.value })}
+                placeholder="Slug (e.g. liv-pure-ds-syrup) *"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="text"
+                required
+                value={productModal.sku}
+                onChange={(e) => setProductModal({ ...productModal, sku: e.target.value })}
+                placeholder="SKU *"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <select
+                value={productModal.categorySlug}
+                onChange={(e) => setProductModal({ ...productModal, categorySlug: e.target.value })}
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              >
+                {categories.map((c) => (
+                  <option key={c.slug} value={c.slug}>
+                    {c.name}
+                  </option>
+                ))}
+              </select>
+              <input
+                type="text"
+                value={productModal.sizeQuantity}
+                onChange={(e) => setProductModal({ ...productModal, sizeQuantity: e.target.value })}
+                placeholder="Size (e.g. 500 ml)"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="number"
+                required
+                value={productModal.regularPrice}
+                onChange={(e) => setProductModal({ ...productModal, regularPrice: e.target.value })}
+                placeholder="Regular Price (MRP)"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="number"
+                required
+                value={productModal.salePrice}
+                onChange={(e) => setProductModal({ ...productModal, salePrice: e.target.value })}
+                placeholder="Sale Price"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="number"
+                required
+                value={productModal.stockQuantity}
+                onChange={(e) => setProductModal({ ...productModal, stockQuantity: e.target.value })}
+                placeholder="Stock Quantity"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="text"
+                required
+                value={productModal.primaryImage}
+                onChange={(e) => setProductModal({ ...productModal, primaryImage: e.target.value })}
+                placeholder="Primary Image Path or URL"
+                className="h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <input
+                type="text"
+                value={productModal.galleryImagesText}
+                onChange={(e) =>
+                  setProductModal({ ...productModal, galleryImagesText: e.target.value })
+                }
+                placeholder="Gallery Image Paths (comma-separated)"
+                className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+              />
+              <textarea
+                rows={2}
+                value={productModal.shortDescription}
+                onChange={(e) =>
+                  setProductModal({ ...productModal, shortDescription: e.target.value })
+                }
+                placeholder="Short Description"
+                className="sm:col-span-2 p-3 rounded border border-[#d8d9e0]"
+              />
+              <textarea
+                rows={3}
+                value={productModal.fullDescription}
+                onChange={(e) =>
+                  setProductModal({ ...productModal, fullDescription: e.target.value })
+                }
+                placeholder="Full Description"
+                className="sm:col-span-2 p-3 rounded border border-[#d8d9e0]"
+              />
+              <textarea
+                rows={2}
+                value={productModal.usageInstructions}
+                onChange={(e) =>
+                  setProductModal({ ...productModal, usageInstructions: e.target.value })
+                }
+                placeholder="Usage Instructions"
+                className="sm:col-span-2 p-3 rounded border border-[#d8d9e0]"
+              />
+              <button
+                type="submit"
+                className="sm:col-span-2 h-11 rounded bg-[#75ba4b] text-white font-semibold text-sm"
+              >
+                Save Product
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* Partner History Modal */}
+      {partnerHistory && (
+        <div className="fixed inset-0 z-[80] bg-black/60 flex items-center justify-center p-4">
+          <div className="bg-white rounded-[8px] max-w-[540px] w-full p-6 relative">
+            <button
+              type="button"
+              onClick={() => setPartnerHistory(null)}
+              className="absolute right-4 top-4 w-8 h-8 rounded-full border flex items-center justify-center"
+            >
+              <X className="w-4 h-4" />
+            </button>
+            <h3 className="text-base font-bold text-[#1e1f24] mb-3">
+              Delivery History — {partnerHistory.partner.name}
+            </h3>
+            {partnerHistory.shipments.length === 0 ? (
+              <p className="text-xs text-[#62636c]">No shipments assigned to this partner yet.</p>
+            ) : (
+              <div className="space-y-2 max-h-80 overflow-y-auto text-xs">
+                {partnerHistory.shipments.map((sh) => (
+                  <div key={sh._id} className="p-3 border rounded">
+                    <p className="font-bold">
+                      {sh.orderNumber} — {sh.status}
+                    </p>
+                    <p className="text-[#62636c]">
+                      Destination: {sh.order?.shippingAddress?.city} (
+                      {sh.order?.shippingAddress?.pincode})
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

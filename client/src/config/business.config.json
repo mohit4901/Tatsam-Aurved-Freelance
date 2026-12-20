@@ -1,0 +1,39 @@
+{
+  "brandName": "Tatsam Ayurved",
+  "displayBrandName": "TATSAM AYURVEDA",
+  "tagline": "Rooted in Nature • Backed by Ayurveda",
+  "legalBusinessName": null,
+  "entityType": null,
+  "cin": null,
+  "gstin": null,
+  "registeredAddress": null,
+  "supportEmail": null,
+  "supportPhone": null,
+  "supportHours": "Monday to Saturday, 10:00 AM to 6:00 PM IST",
+  "grievanceOfficer": {
+    "name": null,
+    "designation": "Grievance Officer",
+    "email": null,
+    "phone": null,
+    "address": null
+  },
+  "shipping": {
+    "domesticOnly": true,
+    "standardShippingChargeInr": 49,
+    "freeShippingThresholdInr": 399,
+    "orderProcessingTime": "2–3 business days",
+    "estimatedDeliveryTime": "3–7 business days across serviceable Indian pin codes",
+    "courierPartners": null
+  },
+  "returnsAndRefunds": {
+    "returnEligibilityWindowDays": 7,
+    "eligibleConditions": [
+      "Damaged product delivered",
+      "Wrong product delivered",
+      "Missing item in order",
+      "Expired product delivered"
+    ],
+    "refundProcessingTimeline": "7 business days for cancellations; 14 business days after quality check for returns"
+  },
+  "legalReviewStatus": "STANDARD_STORE_POLICY"
+}
