@@ -33,7 +33,7 @@ export async function connectDB() {
     await mongoose.connect(uri, {
       maxPoolSize: 10,
       minPoolSize: 1,
-      serverSelectionTimeoutMS: 5000,
+      serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 20000,
     });
     isConnected = true;

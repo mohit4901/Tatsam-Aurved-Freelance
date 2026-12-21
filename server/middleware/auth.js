@@ -1,5 +1,5 @@
 import jwt from "jsonwebtoken";
-import { isDBReady } from "../config/db.js";
+import { connectDB, isDBReady } from "../config/db.js";
 import { ENV, getJwtSecret } from "../config/env.js";
 import Admin from "../models/Admin.js";
 
@@ -17,7 +17,10 @@ export function signToken(payload) {
   });
 }
 
-export function requireDB(req, res, next) {
+export async function requireDB(req, res, next) {
+  if (!isDBReady() && ENV.MONGODB_URI) {
+    await connectDB();
+  }
   if (!isDBReady()) {
     return res.status(503).json({
       error: "Database unavailable. Please configure MONGODB_URI in environment variables.",
