@@ -17,6 +17,9 @@ export default function ProductCarouselSection() {
     toggleWishlist,
   } = useStore();
 
+  // Keep track well within mobile GPU max texture width (<10,000px) so infinite rotation never stalls
+  const carouselProducts = products.slice(0, 14);
+
   return (
     <section
       id="products-section"
@@ -50,15 +53,15 @@ export default function ProductCarouselSection() {
             Retry Loading Products
           </button>
         </div>
-      ) : products.length === 0 ? (
+      ) : carouselProducts.length === 0 ? (
         <div className="mt-10 text-center text-sm text-[#62636c]">
           No active products found in catalog.
         </div>
       ) : (
         <div className="mt-8 md:mt-12 w-full overflow-hidden">
-          <div key={products.length} className="animate-products-marquee items-stretch">
+          <div key={carouselProducts.length} className="animate-products-marquee items-stretch">
             {[0, 1].map((copyIdx) =>
-              products.map((product) => {
+              carouselProducts.map((product) => {
                 const defaultVariant =
                   product.variants?.find((v) => v.isDefault) || product.variants?.[0];
                 return (

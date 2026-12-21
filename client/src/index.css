@@ -99,16 +99,15 @@
 .animate-products-marquee {
   display: flex;
   width: max-content;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  animation: marquee-scroll 115s linear infinite;
+  animation: marquee-scroll 55s linear infinite;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .animate-marquee:hover,
-  .animate-marquee-slow:hover,
-  .animate-products-marquee:hover {
+  .animate-marquee-slow:hover {
+    animation-play-state: paused;
+  }
+  .animate-products-marquee:has(button:hover) {
     animation-play-state: paused;
   }
 }
