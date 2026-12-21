@@ -34,7 +34,7 @@ async function request(path, options = {}, { withAuth = true, cachePublic = fals
   }
 
   const headers = {
-    "Content-Type": "application/json",
+    ...(options.body ? { "Content-Type": "application/json" } : {}),
     ...(options.headers || {}),
   };
   const token = withAuth ? getCustomerToken() : null;

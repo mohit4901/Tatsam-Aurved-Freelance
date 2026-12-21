@@ -19,7 +19,7 @@ export function setAdminToken(token) {
 
 async function request(path, options = {}, withAuth = true) {
   const headers = {
-    "Content-Type": "application/json",
+    ...(options.body ? { "Content-Type": "application/json" } : {}),
     ...(options.headers || {}),
   };
   const token = withAuth ? getAdminToken() : null;
