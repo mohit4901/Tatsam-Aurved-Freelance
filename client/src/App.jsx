@@ -76,8 +76,8 @@ function MainContent() {
       <>
         <CategoryStoriesStrip />
         <HeroSection />
-        <ComboHighlightSection />
         <RootCausesSection />
+        <ComboHighlightSection />
         <ProductCarouselSection />
         <ComparisonFactorySection />
         <ScienceStatsSection />
