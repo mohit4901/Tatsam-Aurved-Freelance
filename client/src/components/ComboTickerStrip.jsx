@@ -57,7 +57,7 @@ export default function ComboTickerStrip() {
       role="region"
       aria-label="Featured Ayurvedic Value Combos"
     >
-      <div className="animate-marquee items-center hover:[animation-play-state:paused]">
+      <div className="animate-marquee-slow items-center">
         {repeated.map((item, idx) => (
           <button
             key={`${item.label}-${idx}`}
