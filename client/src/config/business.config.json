@@ -1,21 +1,22 @@
 {
   "brandName": "Tatsam Ayurved",
-  "displayBrandName": "TATSAM AYURVEDA",
+  "displayBrandName": "TATSUM AYURVEDA",
   "tagline": "Rooted in Nature • Backed by Ayurveda",
-  "legalBusinessName": null,
+  "legalBusinessName": "Tatsam Ayurveda",
   "entityType": null,
   "cin": null,
   "gstin": null,
-  "registeredAddress": null,
-  "supportEmail": null,
-  "supportPhone": null,
+  "registeredAddress": "Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103",
+  "supportEmail": "tatsumayurveda@gmail.com",
+  "supportPhone": "+91 98963 00893",
+  "website": "www.tatsumayurveda.com",
   "supportHours": "Monday to Saturday, 10:00 AM to 6:00 PM IST",
   "grievanceOfficer": {
-    "name": null,
+    "name": "Customer Support & Grievance Desk",
     "designation": "Grievance Officer",
-    "email": null,
-    "phone": null,
-    "address": null
+    "email": "tatsumayurveda@gmail.com",
+    "phone": "+91 98963 00893",
+    "address": "Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103"
   },
   "shipping": {
     "domesticOnly": true,

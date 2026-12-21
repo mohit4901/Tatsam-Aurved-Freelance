@@ -4,16 +4,17 @@ The items below are intentionally set to `null` or marked as operational placeho
 
 ---
 
-## 1. Legal & Corporate Identity (`src/config/business.config.json`)
-- **`legalBusinessName`**: Full registered entity name (e.g., Private Limited / LLP / Proprietorship — note some bottle labels show *"Amrit Kumbh Ayurved Sansthan, Rewari, Sonipat, HR"* or *"Tatsam Ayurved Sansthan"* as manufacturer; please confirm the exact seller/marketer legal entity).
-- **`cin` / `gstin`**: Corporate Identification Number / GST Registration Number.
-- **`registeredAddress`**: Official registered office and warehouse/dispatch address.
-- **`legalReviewStatus`**: Policies follow the operational structure of the reference website but have **not** been reviewed by legal counsel.
+## 1. Legal & Corporate Identity (`client/src/config/business.config.json`, `server/config/business.config.json`)
+- **`legalBusinessName`** *(Confirmed)*: `Tatsam Ayurveda` (Marketed by)
+- **`registeredAddress`** *(Confirmed)*: `Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103`
+- **`website`** *(Confirmed)*: `www.tatsumayurveda.com`
+- **`cin` / `gstin`**: Corporate Identification Number / GST Registration Number (optional if proprietorship).
+- **`legalReviewStatus`**: Policies follow the operational structure of the reference website.
 
 ## 2. Customer Support & Grievance Officer
-- **`supportEmail`**: Official customer support email (e.g. `support@tatsamayurveda.com` once provisioned).
-- **`supportPhone`**: Official customer support phone / WhatsApp number.
-- **`grievanceOfficer`**: Name, email, phone, and address of the appointed Grievance Officer (required under Indian Consumer Protection E-Commerce Rules).
+- **`supportEmail`** *(Confirmed)*: `tatsumayurveda@gmail.com`
+- **`supportPhone`** *(Confirmed)*: `+91 98963 00893`
+- **`grievanceOfficer`**: Email (`tatsumayurveda@gmail.com`), phone (`+91 98963 00893`), and Panipat office address configured; update individual officer name if required.
 
 ## 3. Shipping, Returns & Payment Operations
 - **`courierPartners`**: Confirmed domestic courier partners (e.g., Delhivery, Shiprocket, Blue Dart).

@@ -186,20 +186,19 @@ export default function Footer() {
         {/* Bottom Legal Bar */}
         <div className="pt-6 flex flex-col lg:flex-row items-center lg:items-end justify-between gap-4 text-xs text-white/55 text-center lg:text-left">
           <div className="space-y-1">
-            <p>Copyright © {new Date().getFullYear()} Tatsam Ayurved. All rights reserved.</p>
-            {(businessConfig?.legalBusinessName || businessConfig?.cin) && (
-              <p>
-                {businessConfig.legalBusinessName || ""}
-                {businessConfig.cin ? ` • CIN: ${businessConfig.cin}` : ""}
-              </p>
-            )}
-            {(businessConfig?.supportEmail || businessConfig?.supportPhone) && (
-              <p>
-                {[businessConfig.supportEmail, businessConfig.supportPhone]
-                  .filter(Boolean)
-                  .join(" | ")}
-              </p>
-            )}
+            <p>Copyright © {new Date().getFullYear()} Tatsam Ayurveda. All rights reserved.</p>
+            <p>
+              Marketed by: {businessConfig?.legalBusinessName || "Tatsam Ayurveda"}
+              {businessConfig?.cin ? ` • CIN: ${businessConfig.cin}` : ""}
+              {" — "}
+              {businessConfig?.registeredAddress ||
+                "Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103"}
+            </p>
+            <p>
+              Contact: {businessConfig?.supportPhone || "+91 98963 00893"} | Email:{" "}
+              {businessConfig?.supportEmail || "tatsumayurveda@gmail.com"} | Website:{" "}
+              {businessConfig?.website || "www.tatsumayurveda.com"}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">

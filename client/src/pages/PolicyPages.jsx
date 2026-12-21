@@ -23,12 +23,15 @@ function SectionBlock({ heading, paragraphs = [], bullets = [] }) {
 export default function PolicyPages({ page }) {
   const { businessConfig, navigate } = useStore();
   const brand = businessConfig?.brandName || "Tatsam Ayurved";
-  const legalName = businessConfig?.legalBusinessName || brand;
-  const supportEmail = businessConfig?.supportEmail || "support@tatsamayurved.com";
-  const supportPhone = businessConfig?.supportPhone || "";
+  const legalName = businessConfig?.legalBusinessName || "Tatsam Ayurveda";
+  const supportEmail = businessConfig?.supportEmail || "tatsumayurveda@gmail.com";
+  const supportPhone = businessConfig?.supportPhone || "+91 98963 00893";
+  const website = businessConfig?.website || "www.tatsumayurveda.com";
   const supportHours =
-    businessConfig?.supportHours || "Monday to Saturday, 10 am to 6 pm";
-  const registeredAddress = businessConfig?.registeredAddress || "";
+    businessConfig?.supportHours || "Monday to Saturday, 10:00 AM to 6:00 PM IST";
+  const registeredAddress =
+    businessConfig?.registeredAddress ||
+    "Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103";
   const freeThreshold = businessConfig?.shipping?.freeShippingThresholdInr ?? 399;
 
   const grievanceContactLines = [
@@ -370,15 +373,12 @@ export default function PolicyPages({ page }) {
         {
           heading: "Customer Care",
           bullets: [
-            `Brand Name: ${brand}`,
-            businessConfig?.legalBusinessName
-              ? `Registered Entity: ${businessConfig.legalBusinessName}${
-                  businessConfig?.cin ? ` (CIN: ${businessConfig.cin})` : ""
-                }`
-              : null,
-            registeredAddress ? `Registered Office: ${registeredAddress}` : null,
-            `Support Email: ${supportEmail}`,
-            supportPhone ? `Support Phone: ${supportPhone}` : null,
+            `Marketed by: ${legalName}`,
+            businessConfig?.cin ? `CIN: ${businessConfig.cin}` : null,
+            registeredAddress ? `Address: ${registeredAddress}` : null,
+            `Contact No.: ${supportPhone}`,
+            `Email: ${supportEmail}`,
+            `Website: ${website}`,
             `Support Hours: ${supportHours}`,
           ].filter(Boolean),
         },
