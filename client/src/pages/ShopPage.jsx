@@ -1,8 +1,83 @@
-import { useEffect, useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, ChevronDown, Search } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import ProductCard from "../components/ProductCard";
+
+function CustomSelect({ label, value, options, onChange, align = "left", className = "" }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef(null);
+
+  useEffect(() => {
+    const onOutside = (e) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target)) {
+        setOpen(false);
+      }
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onOutside);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onOutside);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+
+  const selected = options.find((opt) => opt.value === value) || options[0];
+
+  return (
+    <div ref={wrapRef} className={`relative min-w-0 ${className}`}>
+      <button
+        type="button"
+        aria-label={label}
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`w-full h-11 px-3.5 rounded-[6px] border bg-white text-sm font-medium text-[#1e1f24] flex items-center justify-between gap-2 transition-colors ${
+          open ? "border-[#36851b] ring-2 ring-[#75ba4b]/15" : "border-[#d8d9e0] hover:border-[#75ba4b]"
+        }`}
+      >
+        <span className="truncate">{selected?.label}</span>
+        <ChevronDown
+          className={`w-4 h-4 shrink-0 text-[#62636c] transition-transform duration-200 ${
+            open ? "rotate-180 text-[#36851b]" : ""
+          }`}
+        />
+      </button>
+
+      {open && (
+        <div
+          className={`absolute top-full mt-1.5 ${
+            align === "right" ? "right-0" : "left-0"
+          } min-w-full w-[220px] max-h-[280px] overflow-y-auto bg-white border border-[#e7e8ec] rounded-[8px] shadow-[0_12px_32px_rgba(30,31,36,0.12)] py-1.5 z-40`}
+        >
+          {options.map((opt) => {
+            const active = opt.value === value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => {
+                  onChange(opt.value);
+                  setOpen(false);
+                }}
+                className={`w-full px-3.5 py-2.5 text-left text-sm flex items-center justify-between gap-2 transition-colors ${
+                  active
+                    ? "bg-[#f2f9eb] text-[#36851b] font-semibold"
+                    : "text-[#1e1f24] hover:bg-[#f9f9fb]"
+                }`}
+              >
+                <span className="truncate">{opt.label}</span>
+                {active && <Check className="w-4 h-4 shrink-0 text-[#36851b]" />}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function ShopPage() {
   const {
@@ -101,53 +176,46 @@ export default function ShopPage() {
             </div>
 
             <div className="grid grid-cols-2 sm:flex items-center gap-2.5 w-full sm:w-auto">
-              {/* Category Filter Dropdown */}
-              <div className="relative min-w-0">
-                <select
-                  aria-label="Filter by category"
-                  value={bestseller && category === "all" ? "bestseller" : category}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    if (val === "bestseller") {
-                      setCategory("all");
-                      setBestseller(true);
-                    } else {
-                      setCategory(val);
-                      setBestseller(false);
-                    }
-                    setPage(1);
-                  }}
-                  className="w-full sm:w-[190px] h-11 pl-3.5 pr-9 rounded-[6px] border border-[#d8d9e0] bg-white text-sm font-medium text-[#1e1f24] outline-none focus:border-[#36851b] appearance-none cursor-pointer truncate transition-colors"
-                >
-                  <option value="all">Category: All</option>
-                  <option value="bestseller">Bestsellers</option>
-                  {categories.map((cat) => (
-                    <option key={cat.slug} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown className="w-4 h-4 text-[#62636c] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              {/* Custom Category Filter Dropdown */}
+              <CustomSelect
+                label="Filter by category"
+                align="left"
+                className="sm:w-[195px]"
+                value={bestseller && category === "all" ? "bestseller" : category}
+                options={[
+                  { value: "all", label: "Category: All" },
+                  { value: "bestseller", label: "Bestsellers" },
+                  ...categories.map((cat) => ({ value: cat.slug, label: cat.name })),
+                ]}
+                onChange={(val) => {
+                  if (val === "bestseller") {
+                    setCategory("all");
+                    setBestseller(true);
+                  } else {
+                    setCategory(val);
+                    setBestseller(false);
+                  }
+                  setPage(1);
+                }}
+              />
 
-              {/* Sort Dropdown */}
-              <div className="relative min-w-0">
-                <select
-                  aria-label="Sort products"
-                  value={sort}
-                  onChange={(e) => {
-                    setSort(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full sm:w-[180px] h-11 pl-3.5 pr-9 rounded-[6px] border border-[#d8d9e0] bg-white text-sm font-medium text-[#1e1f24] outline-none focus:border-[#36851b] appearance-none cursor-pointer truncate transition-colors"
-                >
-                  <option value="featured">Sort: Featured</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="discount">Highest Discount</option>
-                </select>
-                <ChevronDown className="w-4 h-4 text-[#62636c] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              </div>
+              {/* Custom Sort Dropdown */}
+              <CustomSelect
+                label="Sort products"
+                align="right"
+                className="sm:w-[185px]"
+                value={sort}
+                options={[
+                  { value: "featured", label: "Sort: Featured" },
+                  { value: "price-asc", label: "Price: Low to High" },
+                  { value: "price-desc", label: "Price: High to Low" },
+                  { value: "discount", label: "Highest Discount" },
+                ]}
+                onChange={(val) => {
+                  setSort(val);
+                  setPage(1);
+                }}
+              />
             </div>
           </div>
         </div>
