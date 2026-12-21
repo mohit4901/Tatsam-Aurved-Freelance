@@ -44,6 +44,10 @@ export default function ProductDetailPage({ slug }) {
   const [expandedHerb, setExpandedHerb] = useState(null);
 
   useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+
     let active = true;
     setLoading(true);
     setError("");
@@ -56,6 +60,11 @@ export default function ProductDetailPage({ slug }) {
         if (!active) return;
         setProduct(res.product);
         setRelated(res.related || []);
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+          document.documentElement.scrollTop = 0;
+          document.body.scrollTop = 0;
+        });
       })
       .catch((err) => {
         if (!active) return;

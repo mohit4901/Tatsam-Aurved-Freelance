@@ -276,7 +276,12 @@ export default function ShopPage() {
               <button
                 key={p}
                 type="button"
-                onClick={() => setPage(p)}
+                onClick={() => {
+                  setPage(p);
+                  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+                  document.documentElement.scrollTop = 0;
+                  document.body.scrollTop = 0;
+                }}
                 className={`w-10 h-10 rounded-[4px] text-sm font-semibold border ${
                   page === p
                     ? "bg-[#1e1f24] text-white border-[#1e1f24]"
