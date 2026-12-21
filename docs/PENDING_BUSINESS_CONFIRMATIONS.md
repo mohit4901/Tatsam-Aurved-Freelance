@@ -5,10 +5,12 @@ The items below are intentionally set to `null` or marked as operational placeho
 ---
 
 ## 1. Legal & Corporate Identity (`client/src/config/business.config.json`, `server/config/business.config.json`)
-- **`legalBusinessName`** *(Confirmed)*: `Tatsam Ayurveda` (Marketed by)
+- **`legalBusinessName`** *(Confirmed)*: `TATSUM AYURVEDA`
+- **`tradeName`** *(Confirmed)*: `TATSUM AYURVEDA`
+- **`gstin`** *(Confirmed)*: `06ABAFT4879K1ZN`
 - **`registeredAddress`** *(Confirmed)*: `Makhija Colony, Near Gupta Colony, Gohana–Israna Road, Panipat, Haryana – 132103`
 - **`website`** *(Confirmed)*: `www.tatsumayurveda.com`
-- **`cin` / `gstin`**: Corporate Identification Number / GST Registration Number (optional if proprietorship).
+- **`cin`**: Corporate Identification Number (optional / N/A if non-company entity).
 - **`legalReviewStatus`**: Policies follow the operational structure of the reference website.
 
 ## 2. Customer Support & Grievance Officer

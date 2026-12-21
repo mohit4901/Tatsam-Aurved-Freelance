@@ -188,7 +188,12 @@ export default function Footer() {
           <div className="space-y-1">
             <p>Copyright © {new Date().getFullYear()} Tatsam Ayurveda. All rights reserved.</p>
             <p>
-              Marketed by: {businessConfig?.legalBusinessName || "Tatsam Ayurveda"}
+              Marketed by: {businessConfig?.legalBusinessName || "TATSUM AYURVEDA"}
+              {businessConfig?.tradeName &&
+              businessConfig.tradeName !== businessConfig?.legalBusinessName
+                ? ` (Trade Name: ${businessConfig.tradeName})`
+                : ""}
+              {businessConfig?.gstin ? ` • GSTIN: ${businessConfig.gstin}` : ""}
               {businessConfig?.cin ? ` • CIN: ${businessConfig.cin}` : ""}
               {" — "}
               {businessConfig?.registeredAddress ||

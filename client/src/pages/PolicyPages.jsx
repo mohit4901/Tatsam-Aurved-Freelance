@@ -23,7 +23,9 @@ function SectionBlock({ heading, paragraphs = [], bullets = [] }) {
 export default function PolicyPages({ page }) {
   const { businessConfig, navigate } = useStore();
   const brand = businessConfig?.brandName || "Tatsam Ayurved";
-  const legalName = businessConfig?.legalBusinessName || "Tatsam Ayurveda";
+  const legalName = businessConfig?.legalBusinessName || "TATSUM AYURVEDA";
+  const tradeName = businessConfig?.tradeName || "TATSUM AYURVEDA";
+  const gstin = businessConfig?.gstin || "06ABAFT4879K1ZN";
   const supportEmail = businessConfig?.supportEmail || "tatsumayurveda@gmail.com";
   const supportPhone = businessConfig?.supportPhone || "+91 98963 00893";
   const website = businessConfig?.website || "www.tatsumayurveda.com";
@@ -373,7 +375,9 @@ export default function PolicyPages({ page }) {
         {
           heading: "Customer Care",
           bullets: [
-            `Marketed by: ${legalName}`,
+            `Legal Name: ${legalName}`,
+            `Trade Name: ${tradeName}`,
+            gstin ? `GSTIN: ${gstin}` : null,
             businessConfig?.cin ? `CIN: ${businessConfig.cin}` : null,
             registeredAddress ? `Address: ${registeredAddress}` : null,
             `Contact No.: ${supportPhone}`,
