@@ -1,6 +1,7 @@
 import { lazy, Suspense, useLayoutEffect } from "react";
 import { StoreProvider, useStore } from "./context/StoreContext";
 import Header from "./components/Header";
+import CategoryStoriesStrip from "./components/CategoryStoriesStrip";
 import HeroSection from "./components/HeroSection";
 import RootCausesSection from "./components/RootCausesSection";
 import ProductCarouselSection from "./components/ProductCarouselSection";
@@ -73,10 +74,11 @@ function MainContent() {
 
     return (
       <>
+        <CategoryStoriesStrip />
         <HeroSection />
+        <ComboHighlightSection />
         <RootCausesSection />
         <ProductCarouselSection />
-        <ComboHighlightSection />
         <ComparisonFactorySection />
         <ScienceStatsSection />
         <JourneyTimelineSection />
