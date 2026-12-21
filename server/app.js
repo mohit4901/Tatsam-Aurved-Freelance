@@ -98,6 +98,10 @@ export function createApp({ distDir = defaultDistDir } = {}) {
       res.setHeader("Cache-Control", "no-cache");
       res.sendFile(path.join(distDir, "index.html"));
     });
+  } else {
+    app.get("/", (_req, res) => {
+      res.json({ ok: true, service: "Tatsam Ayurved API", health: "/api/health" });
+    });
   }
 
   app.use("/api", notFoundHandler);

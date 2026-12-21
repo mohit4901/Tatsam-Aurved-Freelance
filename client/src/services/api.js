@@ -1,5 +1,7 @@
 const CUSTOMER_TOKEN_KEY = "tatsam_customer_token";
 
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL || "").replace(/\/+$/, "");
+
 const inFlightGets = new Map();
 const getCache = new Map();
 const CACHE_TTL_MS = 30_000;
@@ -17,7 +19,8 @@ export function clearPublicApiCache() {
   getCache.clear();
 }
 
-async function request(url, options = {}, { withAuth = true, cachePublic = false } = {}) {
+async function request(path, options = {}, { withAuth = true, cachePublic = false } = {}) {
+  const url = /^https?:\/\//i.test(path) ? path : `${API_BASE}${path}`;
   const method = (options.method || "GET").toUpperCase();
 
   if (method === "GET" && cachePublic) {
