@@ -26,24 +26,34 @@ const ProductCard = memo(function ProductCard({
   return (
     <article
       className={`${
-        fluid ? "w-full" : "w-[285px] md:w-[370px] shrink-0 snap-start"
-      } bg-white rounded-[8px] border border-[#e7e8ec] p-4 md:p-5 flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
+        fluid
+          ? "w-full p-2.5 sm:p-4 md:p-5"
+          : "w-[285px] md:w-[370px] shrink-0 snap-start p-4 md:p-5"
+      } bg-white rounded-[8px] border border-[#e7e8ec] flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
     >
       <button
         type="button"
         onClick={() => onToggleWishlist(product)}
         aria-label="Toggle wishlist"
-        className="absolute right-6 top-6 z-10 w-8 h-8 rounded-full bg-white/90 border border-[#e7e8ec] flex items-center justify-center text-[#1e1f24] hover:border-[#75ba4b] transition-colors"
+        className={`absolute z-10 rounded-full bg-white/90 border border-[#e7e8ec] flex items-center justify-center text-[#1e1f24] hover:border-[#75ba4b] transition-colors ${
+          fluid
+            ? "right-3.5 top-3.5 sm:right-6 sm:top-6 w-7 h-7 sm:w-8 sm:h-8"
+            : "right-6 top-6 w-8 h-8"
+        }`}
       >
-        <Heart className={`w-4 h-4 ${wishlisted ? "fill-[#ef4444] text-[#ef4444]" : ""}`} />
+        <Heart
+          className={`${
+            fluid ? "w-3.5 h-3.5 sm:w-4 sm:h-4" : "w-4 h-4"
+          } ${wishlisted ? "fill-[#ef4444] text-[#ef4444]" : ""}`}
+        />
       </button>
 
       <button
         type="button"
         onClick={() => onNavigate(`/products/${product.slug}`)}
         className={`${
-          fluid ? "h-[230px]" : "h-[235px] md:h-[275px]"
-        } w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center p-3 group`}
+          fluid ? "h-[155px] sm:h-[225px] md:h-[245px] p-2 sm:p-3" : "h-[235px] md:h-[275px] p-3"
+        } w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
       >
         <img
           src={optimizeImageUrl(product.primaryImage, { width: 640 })}
@@ -56,63 +66,109 @@ const ProductCard = memo(function ProductCard({
         />
       </button>
 
-      <div className="mt-4 flex-1 flex flex-col">
-        <span className="text-[11px] font-semibold uppercase tracking-wider text-[#36851b]">
+      <div className={`${fluid ? "mt-2.5 sm:mt-4" : "mt-4"} flex-1 flex flex-col min-w-0`}>
+        <span
+          className={`${
+            fluid ? "text-[10px] sm:text-[11px] truncate" : "text-[11px]"
+          } font-semibold uppercase tracking-wider text-[#36851b]`}
+        >
           {product.categoryName} • {product.sizeQuantity}
         </span>
 
         <button
           type="button"
           onClick={() => onNavigate(`/products/${product.slug}`)}
-          className="mt-1.5 text-left text-base leading-6 font-bold text-[#1e1f24] line-clamp-2 min-h-[48px] hover:text-[#36851b] transition-colors"
+          className={`${
+            fluid
+              ? "mt-1 text-[13px] leading-[18px] sm:text-base sm:leading-6 min-h-[36px] sm:min-h-[48px]"
+              : "mt-1.5 text-base leading-6 min-h-[48px]"
+          } text-left font-bold text-[#1e1f24] line-clamp-2 hover:text-[#36851b] transition-colors`}
         >
           {product.name}
         </button>
 
-        <p className="mt-1 text-xs text-[#62636c] line-clamp-1">{product.shortDescription}</p>
+        <p
+          className={`${
+            fluid ? "hidden sm:block" : ""
+          } mt-1 text-xs text-[#62636c] line-clamp-1`}
+        >
+          {product.shortDescription}
+        </p>
 
-        <div className="mt-3 flex items-baseline gap-2">
-          <span className="text-lg font-bold text-[#1e1f24]">₹{product.salePrice}</span>
-          <span className="text-xs line-through text-[#80828d]">₹{product.regularPrice}</span>
+        <div
+          className={`${
+            fluid ? "mt-2 sm:mt-3 gap-1.5 sm:gap-2" : "mt-3 gap-2"
+          } flex flex-wrap items-baseline`}
+        >
+          <span
+            className={`${
+              fluid ? "text-sm sm:text-lg" : "text-lg"
+            } font-bold text-[#1e1f24]`}
+          >
+            ₹{product.salePrice}
+          </span>
+          <span
+            className={`${
+              fluid ? "text-[11px] sm:text-xs" : "text-xs"
+            } line-through text-[#80828d]`}
+          >
+            ₹{product.regularPrice}
+          </span>
           {product.discountPercentage > 0 && (
-            <span className="text-xs font-semibold text-[#36851b]">
+            <span
+              className={`${
+                fluid ? "text-[11px] sm:text-xs" : "text-xs"
+              } font-semibold text-[#36851b]`}
+            >
               {product.discountPercentage}% Off
             </span>
           )}
         </div>
 
-        <div className="mt-auto pt-4">
+        <div className={`mt-auto ${fluid ? "pt-2.5 sm:pt-4" : "pt-4"}`}>
           {product.stockQuantity <= 0 ? (
-            <div className="h-12 w-full rounded-[6px] bg-[#eff0f3] text-[#62636c] text-sm font-semibold flex items-center justify-center">
+            <div
+              className={`${
+                fluid ? "h-9 sm:h-12 text-xs sm:text-sm" : "h-12 text-sm"
+              } w-full rounded-[6px] bg-[#eff0f3] text-[#62636c] font-semibold flex items-center justify-center`}
+            >
               Out of Stock
             </div>
           ) : qty === 0 ? (
             <button
               type="button"
               onClick={() => onAddToCart(product, defaultVariant, 1)}
-              className="flex items-center justify-center h-12 md:h-13 w-full px-4 gap-2 rounded-[6px] bg-[#75ba4b] text-white text-sm sm:text-base font-semibold tracking-[-0.2px] whitespace-nowrap hover:opacity-90 transition-opacity"
+              className={`flex items-center justify-center w-full rounded-[6px] bg-[#75ba4b] text-white font-semibold tracking-[-0.2px] whitespace-nowrap hover:opacity-90 transition-opacity ${
+                fluid
+                  ? "h-9 sm:h-12 px-2 sm:px-4 gap-1.5 sm:gap-2 text-xs sm:text-base"
+                  : "h-12 md:h-13 px-4 gap-2 text-sm sm:text-base"
+              }`}
             >
               <span>Add to cart |</span>
-              <ArrowRightIcon className="w-4 h-4" />
+              <ArrowRightIcon className={fluid ? "w-3.5 h-3.5 sm:w-4 sm:h-4" : "w-4 h-4"} />
             </button>
           ) : (
-            <div className="flex items-center justify-between h-12 md:h-13 w-full rounded-[6px] border border-[#d8d9e0] bg-white px-4 text-base font-semibold text-[#1e1f24]">
+            <div
+              className={`flex items-center justify-between w-full rounded-[6px] border border-[#d8d9e0] bg-white font-semibold text-[#1e1f24] ${
+                fluid ? "h-9 sm:h-12 px-2.5 sm:px-4 text-sm sm:text-base" : "h-12 md:h-13 px-4 text-base"
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => onDecrement(lineKey)}
-                className="w-8 h-8 flex items-center justify-center rounded hover:bg-[#f5f5f5]"
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded hover:bg-[#f5f5f5]"
                 aria-label="Decrease quantity"
               >
-                <Minus className="w-4 h-4" />
+                <Minus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
               <span>{qty}</span>
               <button
                 type="button"
                 onClick={() => onIncrement(lineKey)}
-                className="w-8 h-8 flex items-center justify-center rounded hover:bg-[#f5f5f5]"
+                className="w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center rounded hover:bg-[#f5f5f5]"
                 aria-label="Increase quantity"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </button>
             </div>
           )}

@@ -222,9 +222,9 @@ export default function ShopPage() {
 
         {/* Products Grid */}
         {loading ? (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
             {[0, 1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="h-[440px] bg-white rounded-[8px] animate-pulse border border-[#e7e8ec]" />
+              <div key={i} className="h-[310px] sm:h-[440px] bg-white rounded-[8px] animate-pulse border border-[#e7e8ec]" />
             ))}
           </div>
         ) : error ? (
@@ -247,7 +247,7 @@ export default function ShopPage() {
             </button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 items-stretch">
+          <div className="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5 items-stretch">
             {items.map((product) => {
               const defaultVariant =
                 product.variants?.find((v) => v.isDefault) || product.variants?.[0];
