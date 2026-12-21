@@ -30,15 +30,11 @@ const ProductCard = memo(function ProductCard({
         fluid
           ? "w-full p-2.5 sm:p-4 md:p-5"
           : "w-[285px] md:w-[370px] shrink-0 snap-start p-4 md:p-5"
-      } rounded-[8px] flex flex-col relative transition-shadow ${
-        isCombo
-          ? "bg-gradient-to-b from-[#f4fbe9] via-white to-white border-2 border-[#75ba4b] shadow-[0_8px_24px_rgba(117,186,75,0.14)]"
-          : "bg-white border border-[#e7e8ec] shadow-[0_4px_16px_rgba(30,31,36,0.04)]"
-      }`}
+      } bg-white rounded-[8px] border border-[#e7e8ec] flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
     >
       {isCombo && (
         <div
-          className={`absolute z-10 inline-flex items-center gap-1 rounded-[4px] bg-[#ffd816] text-[#1e1f24] font-bold uppercase tracking-wide shadow-sm ${
+          className={`absolute z-10 inline-flex items-center gap-1 rounded-[4px] bg-[#ffd816] text-[#1e1f24] font-bold uppercase tracking-wide ${
             fluid
               ? "left-3.5 top-3.5 sm:left-6 sm:top-6 px-1.5 py-0.5 text-[9px] sm:text-[10px]"
               : "left-6 top-6 px-2 py-0.5 text-[10px]"
@@ -113,7 +109,7 @@ const ProductCard = memo(function ProductCard({
         </p>
 
         {isCombo && (
-          <div className="mt-1.5 flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#36851b] bg-[#f2f9eb] border border-[#75ba4b]/30 rounded px-2 py-1 w-fit max-w-full">
+          <div className="mt-1.5 flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#36851b] bg-[#f4f8ef] rounded px-2 py-0.5 w-fit max-w-full">
             <Layers className="w-3 h-3 shrink-0" />
             <span className="truncate">
               {product.comboHighlight ||
