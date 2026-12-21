@@ -25,34 +25,39 @@ export default function HeroSection() {
 
   return (
     <section id="top" className="relative w-full overflow-hidden bg-[#0a2912]">
-      {/* Top Hero Slide Showcase */}
-      <div className="relative w-full">
-        {slide === 0 ? (
-          <div className="relative w-full">
-            <picture>
+      {/* Fixed 1493:640 Aspect Ratio Hero Slider so both slides match exact height */}
+      <div className="relative w-full aspect-[1493/640] overflow-hidden">
+        <div
+          className="flex w-[200%] h-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform"
+          style={{
+            transform: slide === 0 ? "translate3d(0%, 0, 0)" : "translate3d(-50%, 0, 0)",
+          }}
+        >
+          {/* Slide 1: Tatsam Primary Brand Hero Banner */}
+          <div className="relative w-1/2 h-full shrink-0">
+            <picture className="block w-full h-full">
               <source media="(max-width: 767px)" srcSet={BRAND_ASSETS.heroMobile} />
               <img
                 src={BRAND_ASSETS.heroDesktop}
                 alt="100% Ayurvedic — Tatsam Ayurved — Pure, Natural & Trusted Care."
-                width={1440}
-                height={617}
+                width={1493}
+                height={640}
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-auto block"
+                className="w-full h-full object-cover block"
               />
             </picture>
-            {/* Quick Combo Banner Pill CTA */}
             <button
               type="button"
               onClick={() => navigate("/shop?category=combos")}
-              className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-6 lg:left-14 h-10 px-4 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-xs lg:text-sm font-bold shadow-lg hover:opacity-95 transition-opacity"
+              className="hidden sm:inline-flex items-center gap-2 absolute bottom-4 left-6 lg:left-14 h-9 lg:h-10 px-4 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-xs lg:text-sm font-bold shadow-lg hover:opacity-95 transition-opacity"
             >
               <span>Combos Starting ₹699 • Save Up to 31%</span>
               <ArrowRightIcon className="w-3.5 h-3.5" />
             </button>
           </div>
-        ) : (
-          /* Slide 2: Avimee-Style Combos & Pedestal Promotional Hero Banner */
+
+          {/* Slide 2: Combos & Pedestal Promotional Banner (exact same 1493:640 ratio) */}
           <div
             onClick={() => navigate("/shop?category=combos")}
             role="button"
@@ -60,45 +65,45 @@ export default function HeroSection() {
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") navigate("/shop?category=combos");
             }}
-            className="w-full min-h-[210px] sm:min-h-[340px] lg:min-h-[430px] xl:min-h-[520px] bg-gradient-to-r from-[#0c2108] via-[#173c10] to-[#0a1d07] relative overflow-hidden cursor-pointer flex items-center"
+            className="w-1/2 h-full shrink-0 bg-gradient-to-r from-[#0c2108] via-[#173c10] to-[#0a1d07] relative overflow-hidden cursor-pointer flex items-center"
           >
             {/* Soft radial emerald spotlight behind products */}
             <div
               aria-hidden="true"
-              className="absolute right-[10%] top-1/2 -translate-y-1/2 w-[300px] sm:w-[480px] h-[240px] sm:h-[380px] rounded-full bg-[#68b83d]/25 blur-[55px] pointer-events-none"
+              className="absolute right-[8%] top-1/2 -translate-y-1/2 w-[220px] sm:w-[440px] h-[150px] sm:h-[340px] rounded-full bg-[#68b83d]/25 blur-[50px] pointer-events-none"
             />
 
-            <div className="max-w-[1358px] w-full mx-auto px-4 sm:px-8 lg:px-14 py-6 sm:py-10 grid grid-cols-[1.05fr_1fr] gap-3 sm:gap-8 items-center relative z-10">
-              {/* Left Promo Typography (matching Reference Hero Promo Style) */}
+            <div className="max-w-[1358px] w-full mx-auto px-3.5 sm:px-8 lg:px-14 py-2 sm:py-6 grid grid-cols-[1.15fr_0.85fr] sm:grid-cols-[1.05fr_1fr] gap-2 sm:gap-8 items-center relative z-10">
+              {/* Left Promo Typography */}
               <div className="text-left">
-                <span className="inline-block px-2.5 py-0.5 rounded-full bg-[#75ba4b]/25 border border-[#8bd658]/50 text-[#bdf494] text-[10px] sm:text-xs font-semibold uppercase tracking-wider mb-2 sm:mb-3">
-                  Tatsam Value Combos Live
+                <span className="inline-block px-2 py-0.5 rounded-full bg-[#75ba4b]/25 border border-[#8bd658]/50 text-[#bdf494] text-[9px] sm:text-xs font-semibold uppercase tracking-wider mb-1 sm:mb-3">
+                  Tatsam Value Combos
                 </span>
-                <h1 className="text-[22px] leading-[28px] sm:text-[38px] sm:leading-[44px] lg:text-[52px] lg:leading-[58px] font-extrabold text-white tracking-[-0.5px]">
+                <h1 className="text-[17px] leading-[21px] sm:text-[34px] sm:leading-[40px] lg:text-[50px] lg:leading-[56px] font-extrabold text-white tracking-[-0.4px]">
                   2-Pack @ <span className="text-[#8be647]">₹699</span>
                   <br />
                   3-in-1 Kit @ <span className="text-[#8be647]">₹949</span>
                 </h1>
-                <p className="mt-1.5 sm:mt-3 text-[11px] sm:text-sm lg:text-lg text-white/85 font-normal">
+                <p className="mt-1 sm:mt-2.5 text-[10px] sm:text-sm lg:text-lg text-white/85 font-normal line-clamp-1">
                   Up to 31% Off Combined MRP • Pure Ayurvedic Regimens
                 </p>
-                <span className="mt-3 sm:mt-5 inline-flex items-center gap-1.5 h-8 sm:h-11 px-3.5 sm:px-5 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-[11px] sm:text-sm font-bold shadow-md">
+                <span className="mt-2 sm:mt-4 inline-flex items-center gap-1.5 h-6 sm:h-10 lg:h-11 px-2.5 sm:px-5 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-[10px] sm:text-sm font-bold shadow-md">
                   <span>Shop Value Combos |</span>
-                  <ArrowRightIcon className="w-3.5 h-3.5" />
+                  <ArrowRightIcon className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
                 </span>
               </div>
 
               {/* Right Group Product Showcase on Illuminated Botanical Stone Pedestal */}
-              <div className="relative flex flex-col items-center justify-end">
-                <div className="relative rounded-[14px] bg-gradient-to-b from-[#cbe9b0] via-[#e4f5d2] to-[#f3faeb] px-3 sm:px-6 pt-3 sm:pt-5 pb-2 sm:pb-3 shadow-[0_14px_34px_rgba(0,0,0,0.45)] border border-[#96d666]/45 flex flex-col items-center">
-                  <div className="flex items-end justify-center -space-x-3 sm:-space-x-4 relative z-10">
+              <div className="relative flex flex-col items-center justify-center">
+                <div className="relative rounded-[10px] sm:rounded-[14px] bg-gradient-to-b from-[#cbe9b0] via-[#e4f5d2] to-[#f3faeb] px-2 sm:px-6 pt-2 sm:pt-4 pb-1.5 sm:pb-2.5 shadow-[0_12px_30px_rgba(0,0,0,0.45)] border border-[#96d666]/45 flex flex-col items-center">
+                  <div className="flex items-end justify-center -space-x-2.5 sm:-space-x-4 relative z-10">
                     {HERO_COMBO_BOTTLES.map((src, i) => {
                       const heightCls =
                         i === 2
-                          ? "h-[95px] sm:h-[185px] lg:h-[235px] z-20"
+                          ? "h-[62px] sm:h-[140px] lg:h-[205px] xl:h-[235px] z-20"
                           : i === 1 || i === 3
-                          ? "h-[80px] sm:h-[155px] lg:h-[200px] z-10"
-                          : "h-[68px] sm:h-[130px] lg:h-[168px] z-0 hidden sm:block";
+                          ? "h-[52px] sm:h-[120px] lg:h-[175px] xl:h-[200px] z-10"
+                          : "h-[95px] lg:h-[145px] xl:h-[168px] z-0 hidden sm:block";
                       return (
                         <img
                           key={src}
@@ -109,27 +114,26 @@ export default function HeroSection() {
                       );
                     })}
                   </div>
-                  {/* Sculpted Dark Stone Pedestal Base */}
                   <div
                     aria-hidden="true"
-                    className="-mt-1.5 sm:-mt-2.5 w-[94%] max-w-[440px] h-4 sm:h-6 rounded-[100%] bg-gradient-to-b from-[#495244] via-[#252a21] to-[#11150e] border-t border-[#7a8973]/40 shadow-[0_10px_20px_rgba(0,0,0,0.45)]"
+                    className="-mt-1 sm:-mt-2 w-[92%] max-w-[440px] h-2.5 sm:h-5 rounded-[100%] bg-gradient-to-b from-[#495244] via-[#252a21] to-[#11150e] border-t border-[#7a8973]/40 shadow-[0_8px_16px_rgba(0,0,0,0.45)]"
                   />
                 </div>
               </div>
             </div>
           </div>
-        )}
+        </div>
 
         {/* Slide Switcher Dots */}
-        <div className="absolute bottom-2.5 right-4 lg:right-14 z-20 flex items-center gap-1.5">
+        <div className="absolute bottom-2 sm:bottom-3 right-3 sm:right-6 lg:right-14 z-20 flex items-center gap-1.5">
           {[0, 1].map((idx) => (
             <button
               key={idx}
               type="button"
               onClick={() => setSlide(idx)}
               aria-label={`Hero slide ${idx + 1}`}
-              className={`h-2 rounded-full transition-all ${
-                slide === idx ? "w-5 bg-[#ffd816]" : "w-2 bg-white/50 hover:bg-white/80"
+              className={`h-1.5 sm:h-2 rounded-full transition-all duration-300 ${
+                slide === idx ? "w-5 bg-[#ffd816]" : "w-2 bg-white/55 hover:bg-white/85"
               }`}
             />
           ))}
