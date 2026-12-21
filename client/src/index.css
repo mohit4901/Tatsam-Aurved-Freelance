@@ -49,6 +49,7 @@
     font-family: var(--font-sans);
     color: #1e1f24;
     background-color: #ffffff;
+    overflow-x: clip;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -70,28 +71,36 @@
 
 @keyframes marquee-scroll {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .animate-marquee {
   display: flex;
   width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   animation: marquee-scroll 28s linear infinite;
 }
 
 .animate-marquee-slow {
   display: flex;
   width: max-content;
-  animation: marquee-scroll 65s linear infinite;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: marquee-scroll 42s linear infinite;
 }
 
-.animate-marquee:hover,
-.animate-marquee-slow:hover {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .animate-marquee:hover,
+  .animate-marquee-slow:hover {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes fadeInSlide {

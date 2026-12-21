@@ -89,7 +89,7 @@ function MainContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white text-[#1e1f24]">
+    <div className="min-h-screen flex flex-col bg-white text-[#1e1f24] overflow-x-clip">
       <Header />
       <main className="flex-1">
         <Suspense

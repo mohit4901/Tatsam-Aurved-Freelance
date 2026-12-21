@@ -49,25 +49,28 @@ export default function ComboTickerStrip() {
           },
         ];
 
-  const repeated = [...tickerItems, ...tickerItems, ...tickerItems, ...tickerItems];
+  const repeated = [...tickerItems, ...tickerItems];
 
   return (
     <div
-      className="w-full bg-[#16340c] text-white border-b border-[#274e18] py-1.5 overflow-hidden select-none"
+      className="w-full max-w-full bg-[#16340c] text-white border-b border-[#274e18] py-1.5 overflow-hidden select-none"
       role="region"
       aria-label="Featured Ayurvedic Value Combos"
     >
-      <div className="animate-marquee-slow items-center">
+      <div
+        key={tickerItems.length}
+        className="animate-marquee-slow items-center"
+      >
         {repeated.map((item, idx) => (
           <button
-            key={`${item.label}-${idx}`}
+            key={`${item.slug || item.label}-${idx}`}
             type="button"
             onClick={() =>
               navigate(item.slug ? `/products/${item.slug}` : "/shop?category=combos")
             }
-            className="inline-flex items-center gap-2 pr-8 text-xs whitespace-nowrap hover:text-[#ffd816] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 sm:gap-2 pr-6 sm:pr-8 text-[11px] sm:text-xs whitespace-nowrap shrink-0 hover:text-[#ffd816] transition-colors cursor-pointer"
           >
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] bg-[#ffd816] text-[#1e1f24] text-[10px] font-bold uppercase tracking-wide">
+            <span className="inline-flex items-center gap-1 px-1.5 sm:px-2 py-0.5 rounded-[3px] bg-[#ffd816] text-[#1e1f24] text-[9px] sm:text-[10px] font-bold uppercase tracking-wide shrink-0">
               <Sparkles className="w-2.5 h-2.5" />
               <span>Combo</span>
             </span>
@@ -75,7 +78,7 @@ export default function ComboTickerStrip() {
             <span className="text-[#a8e27f] font-semibold">
               ₹{item.salePrice} • {item.highlight}
             </span>
-            <span className="text-white/35 pl-2">✦</span>
+            <span className="text-white/35 pl-1 sm:pl-2">✦</span>
           </button>
         ))}
       </div>
