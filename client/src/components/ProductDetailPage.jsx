@@ -257,9 +257,16 @@ export default function ProductDetailPage({ slug }) {
 
         {/* Right Info Column */}
         <div>
-          <span className="inline-block px-2.5 py-1 rounded bg-[#f2f9eb] text-[#36851b] text-xs font-semibold uppercase tracking-wider mb-2">
-            {product.categoryName} • SKU: {currentVariant.sku || product.sku}
-          </span>
+          <div className="flex flex-wrap items-center gap-2 mb-2">
+            <span className="inline-block px-2.5 py-1 rounded bg-[#f2f9eb] text-[#36851b] text-xs font-semibold uppercase tracking-wider">
+              {product.categoryName} • SKU: {currentVariant.sku || product.sku}
+            </span>
+            {product.isCombo && (
+              <span className="inline-block px-2.5 py-1 rounded bg-[#ffd816] text-[#1e1f24] text-xs font-bold uppercase tracking-wider">
+                {product.comboHighlight || "Value Combo Pack"}
+              </span>
+            )}
+          </div>
 
           <h1 className="text-[24px] leading-[30px] md:text-[32px] md:leading-[40px] font-bold tracking-[-0.4px] text-[#1e1f24]">
             {product.name}
@@ -295,6 +302,41 @@ export default function ProductDetailPage({ slug }) {
                   <span>{badge}</span>
                 </span>
               ))}
+            </div>
+          )}
+
+          {/* Included Items in Combo */}
+          {product.isCombo && Array.isArray(product.comboItems) && product.comboItems.length > 0 && (
+            <div className="mt-5 p-4 rounded-[8px] bg-[#f4fbe9] border border-[#75ba4b]/45">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#36851b] mb-2.5">
+                Included in This Combo ({product.comboItems.length} Products)
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {product.comboItems.map((item, idx) => (
+                  <button
+                    key={`${item.slug}-${idx}`}
+                    type="button"
+                    onClick={() => item.slug && navigate(`/products/${item.slug}`)}
+                    className="flex items-center gap-2.5 p-2 rounded-[6px] bg-white border border-[#e7e8ec] hover:border-[#75ba4b] text-left transition-colors"
+                  >
+                    {item.primaryImage && (
+                      <img
+                        src={optimizeImageUrl(item.primaryImage, { width: 140 })}
+                        alt={item.name}
+                        className="w-10 h-10 object-contain rounded bg-[#f8faf6] shrink-0"
+                      />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold text-[#1e1f24] line-clamp-1">
+                        {item.name}
+                      </p>
+                      {item.sizeQuantity && (
+                        <p className="text-[11px] text-[#62636c]">{item.sizeQuantity}</p>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
 

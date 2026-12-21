@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Heart, LogOut, MapPin, Package, Trash2, User } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
@@ -34,6 +34,12 @@ export default function AccountPage({ initialTab = "profile" }) {
   useEffect(() => {
     setTab(initialTab);
   }, [initialTab]);
+
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, [tab]);
 
   useEffect(() => {
     if (user) {

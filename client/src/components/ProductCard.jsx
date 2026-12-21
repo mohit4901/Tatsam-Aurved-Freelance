@@ -1,5 +1,5 @@
 import { memo } from "react";
-import { Heart, Minus, Plus } from "lucide-react";
+import { Heart, Layers, Minus, Plus, Sparkles } from "lucide-react";
 import { ArrowRightIcon } from "./Icons";
 import { optimizeImageUrl } from "../utils/imageUrl";
 
@@ -22,6 +22,7 @@ const ProductCard = memo(function ProductCard({
       regularPrice: product.regularPrice,
     };
   const lineKey = `${product.slug}__${defaultVariant.label || "default"}`;
+  const isCombo = Boolean(product.isCombo || product.categorySlug === "combos");
 
   return (
     <article
@@ -29,8 +30,24 @@ const ProductCard = memo(function ProductCard({
         fluid
           ? "w-full p-2.5 sm:p-4 md:p-5"
           : "w-[285px] md:w-[370px] shrink-0 snap-start p-4 md:p-5"
-      } bg-white rounded-[8px] border border-[#e7e8ec] flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
+      } rounded-[8px] flex flex-col relative transition-shadow ${
+        isCombo
+          ? "bg-gradient-to-b from-[#f4fbe9] via-white to-white border-2 border-[#75ba4b] shadow-[0_8px_24px_rgba(117,186,75,0.14)]"
+          : "bg-white border border-[#e7e8ec] shadow-[0_4px_16px_rgba(30,31,36,0.04)]"
+      }`}
     >
+      {isCombo && (
+        <div
+          className={`absolute z-10 inline-flex items-center gap-1 rounded-[4px] bg-[#ffd816] text-[#1e1f24] font-bold uppercase tracking-wide shadow-sm ${
+            fluid
+              ? "left-3.5 top-3.5 sm:left-6 sm:top-6 px-1.5 py-0.5 text-[9px] sm:text-[10px]"
+              : "left-6 top-6 px-2 py-0.5 text-[10px]"
+          }`}
+        >
+          <Sparkles className="w-2.5 h-2.5 text-[#36851b]" />
+          <span>Combo</span>
+        </div>
+      )}
       <button
         type="button"
         onClick={() => onToggleWishlist(product)}
@@ -94,6 +111,18 @@ const ProductCard = memo(function ProductCard({
         >
           {product.shortDescription}
         </p>
+
+        {isCombo && (
+          <div className="mt-1.5 flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#36851b] bg-[#f2f9eb] border border-[#75ba4b]/30 rounded px-2 py-1 w-fit max-w-full">
+            <Layers className="w-3 h-3 shrink-0" />
+            <span className="truncate">
+              {product.comboHighlight ||
+                (product.comboItems?.length
+                  ? `Includes ${product.comboItems.length} products`
+                  : "Value Combo Pack")}
+            </span>
+          </div>
+        )}
 
         <div
           className={`${

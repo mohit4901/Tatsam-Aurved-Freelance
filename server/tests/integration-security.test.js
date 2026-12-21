@@ -64,7 +64,12 @@ test("HTTP integration: public catalog endpoints emit caching & security headers
     assert.ok(prodRes.headers.get("x-catalog-version"));
     const prodJson = await prodRes.json();
     assert.equal(prodJson.products.length, 5);
-    assert.equal(prodJson.total, 19);
+    assert.equal(prodJson.total, 25);
+
+    const comboRes = await fetch(`${base}/api/products?combo=true&limit=10`);
+    assert.equal(comboRes.status, 200);
+    const comboJson = await comboRes.json();
+    assert.equal(comboJson.total, 6);
 
     const slug = prodJson.products[0].slug;
     const detailRes = await fetch(`${base}/api/products/${slug}`);

@@ -2,7 +2,7 @@ import Category from "../models/Category.js";
 import Product from "../models/Product.js";
 
 const CARD_PROJECTION =
-  "name slug sku categorySlug categoryName shortDescription regularPrice salePrice discountPercentage primaryImage sizeQuantity badges stockQuantity isBestseller isFeatured variants";
+  "name slug sku categorySlug categoryName shortDescription regularPrice salePrice discountPercentage primaryImage sizeQuantity badges stockQuantity isBestseller isFeatured isCombo comboHighlight comboItems variants";
 
 export const catalogRepository = {
   findActiveCategories() {

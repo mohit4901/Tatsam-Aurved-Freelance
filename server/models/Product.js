@@ -52,6 +52,17 @@ const productSchema = new mongoose.Schema(
     stockQuantity: { type: Number, default: 0, min: 0 },
     isBestseller: { type: Boolean, default: false },
     isFeatured: { type: Boolean, default: false },
+    isCombo: { type: Boolean, default: false },
+    comboHighlight: { type: String, default: "" },
+    comboItems: [
+      {
+        productId: { type: String, default: "" },
+        slug: { type: String, default: "" },
+        name: { type: String, required: true },
+        sizeQuantity: { type: String, default: "" },
+        primaryImage: { type: String, default: "" },
+      },
+    ],
     isActive: { type: Boolean, default: true },
     seoTitle: { type: String, default: "" },
     seoDescription: { type: String, default: "" },
@@ -64,6 +75,7 @@ productSchema.index({ isActive: 1, categorySlug: 1, isBestseller: -1, createdAt:
 productSchema.index({ isActive: 1, categorySlug: 1, salePrice: 1 });
 productSchema.index({ isActive: 1, isBestseller: -1, createdAt: -1 });
 productSchema.index({ isActive: 1, isFeatured: 1 });
+productSchema.index({ isActive: 1, isCombo: 1, createdAt: -1 });
 productSchema.index({ isActive: 1, salePrice: 1 });
 productSchema.index({ isActive: 1, discountPercentage: -1 });
 productSchema.index({ createdAt: -1 });

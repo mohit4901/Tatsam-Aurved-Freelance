@@ -120,7 +120,7 @@ export async function suggestProducts(rawQuery) {
 }
 
 export async function listProducts(query = {}) {
-  const { category, search, bestseller, featured, sort = "featured", page = 1, limit = 24 } = query;
+  const { category, search, bestseller, featured, combo, sort = "featured", page = 1, limit = 24 } = query;
   const pageNum = Math.max(1, Number(page) || 1);
   const limitNum = Math.min(50, Math.max(1, Number(limit) || 24));
 
@@ -129,6 +129,7 @@ export async function listProducts(query = {}) {
     if (category && category !== "all") list = list.filter((p) => p.categorySlug === category);
     if (bestseller === "true") list = list.filter((p) => p.isBestseller);
     if (featured === "true") list = list.filter((p) => p.isFeatured);
+    if (combo === "true") list = list.filter((p) => p.isCombo);
     if (search) {
       const q = search.toString().toLowerCase();
       list = list.filter(
@@ -141,6 +142,7 @@ export async function listProducts(query = {}) {
     if (sort === "price-asc") list.sort((a, b) => a.salePrice - b.salePrice);
     else if (sort === "price-desc") list.sort((a, b) => b.salePrice - a.salePrice);
     else if (sort === "discount") list.sort((a, b) => b.discountPercentage - a.discountPercentage);
+    else list.sort((a, b) => Number(Boolean(b.isCombo)) - Number(Boolean(a.isCombo)) || Number(Boolean(b.isBestseller)) - Number(Boolean(a.isBestseller)));
 
     const total = list.length;
     const products = list.slice((pageNum - 1) * limitNum, pageNum * limitNum);
@@ -157,6 +159,7 @@ export async function listProducts(query = {}) {
   if (category && category !== "all") filter.categorySlug = category;
   if (bestseller === "true") filter.isBestseller = true;
   if (featured === "true") filter.isFeatured = true;
+  if (combo === "true") filter.isCombo = true;
   if (search) {
     const regex = new RegExp(search.toString().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
     filter.$or = [{ name: regex }, { shortDescription: regex }, { categoryName: regex }];
@@ -187,7 +190,7 @@ export async function listProducts(query = {}) {
   if (search) {
     return runQuery();
   }
-  const cacheKey = `products:${category || "all"}:${bestseller || ""}:${featured || ""}:${sort}:${pageNum}:${limitNum}`;
+  const cacheKey = `products:${category || "all"}:${bestseller || ""}:${featured || ""}:${combo || ""}:${sort}:${pageNum}:${limitNum}`;
   return cachedRead(cacheKey, runQuery);
 }
 

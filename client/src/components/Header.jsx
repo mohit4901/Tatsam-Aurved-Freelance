@@ -7,6 +7,7 @@ import {
 } from "../data/homepageData";
 import { useStore } from "../context/StoreContext";
 import { ArrowRightIcon, ArrowUpRightIcon } from "./Icons";
+import ComboTickerStrip from "./ComboTickerStrip";
 
 export default function Header() {
   const {
@@ -171,6 +172,21 @@ export default function Header() {
               className="hover:text-[#2f661b] transition-colors py-2"
             >
               Bestsellers
+            </button>
+
+            <button
+              type="button"
+              onClick={() => navigate("/shop?category=combos")}
+              className={`inline-flex items-center gap-1.5 py-2 font-semibold transition-colors ${
+                activeCategory === "combos"
+                  ? "text-[#36851b]"
+                  : "text-[#1e1f24] hover:text-[#36851b]"
+              }`}
+            >
+              <span>Combos</span>
+              <span className="px-1.5 py-0.5 rounded-[3px] bg-[#ffd816] text-[#1e1f24] text-[10px] font-bold uppercase leading-none">
+                Save
+              </span>
             </button>
 
             <button
@@ -429,6 +445,9 @@ export default function Header() {
       <div className="lg:hidden bg-[#75ba4b] text-white text-xs leading-4 py-2 text-center font-normal">
         100% Pure Ayurvedic Formulations • Free Shipping Above ₹399
       </div>
+
+      {/* Slim Infinite X-Scroll Combo Highlight Strip */}
+      <ComboTickerStrip />
 
       {/* Animated Mobile Sidebar Drawer */}
       <div

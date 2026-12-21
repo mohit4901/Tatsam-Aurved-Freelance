@@ -5,6 +5,7 @@ export const BRAND_ASSETS = {
 };
 
 export const MEGA_MENU_CATEGORIES = [
+  { label: "Combos & Value Packs", slug: "combos" },
   { label: "Bestsellers", slug: "bestseller" },
   { label: "Liver Care", slug: "liver-care" },
   { label: "Gut & Digestion", slug: "gut-and-digestion" },

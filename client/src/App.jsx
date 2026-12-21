@@ -4,6 +4,7 @@ import Header from "./components/Header";
 import HeroSection from "./components/HeroSection";
 import RootCausesSection from "./components/RootCausesSection";
 import ProductCarouselSection from "./components/ProductCarouselSection";
+import ComboHighlightSection from "./components/ComboHighlightSection";
 import ComparisonFactorySection from "./components/ComparisonFactorySection";
 import ScienceStatsSection from "./components/ScienceStatsSection";
 import JourneyTimelineSection from "./components/JourneyTimelineSection";
@@ -11,6 +12,7 @@ import ScienceCardsSection from "./components/ScienceCardsSection";
 import FaqSection from "./components/FaqSection";
 import TrustAppBanner from "./components/TrustAppBanner";
 import MarqueeStrip from "./components/MarqueeStrip";
+import WhatsAppBot from "./components/WhatsAppBot";
 import Footer from "./components/Footer";
 
 const Drawers = lazy(() => import("./components/Drawers"));
@@ -28,24 +30,34 @@ const POLICY_ROUTES = new Set([
   "/contact",
 ]);
 
+function forceWindowTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+}
+
+// Mounted inside resolved <Suspense> children so even lazy routes reset scroll AFTER async load
+function ScrollToTopOnPageReady({ pageKey }) {
+  useLayoutEffect(() => {
+    forceWindowTop();
+    const rafId = requestAnimationFrame(forceWindowTop);
+    return () => cancelAnimationFrame(rafId);
+  }, [pageKey]);
+  return null;
+}
+
 function MainContent() {
   const { route } = useStore();
   const path = route.pathname;
   const searchKey = route.search?.toString() || "";
+  const pageKey = `${path}?${searchKey}`;
 
   useLayoutEffect(() => {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
-    const scrollToPageTop = () => {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
-    scrollToPageTop();
-    const rafId = requestAnimationFrame(scrollToPageTop);
-    return () => cancelAnimationFrame(rafId);
-  }, [path, searchKey]);
+    forceWindowTop();
+  }, [pageKey]);
 
   const renderPage = () => {
     if (path.startsWith("/products/")) {
@@ -64,6 +76,7 @@ function MainContent() {
         <HeroSection />
         <RootCausesSection />
         <ProductCarouselSection />
+        <ComboHighlightSection />
         <ComparisonFactorySection />
         <ScienceStatsSection />
         <JourneyTimelineSection />
@@ -86,10 +99,12 @@ function MainContent() {
             </div>
           }
         >
+          <ScrollToTopOnPageReady pageKey={pageKey} />
           {renderPage()}
         </Suspense>
       </main>
       <Footer />
+      <WhatsAppBot />
       <Suspense fallback={null}>
         <Drawers />
       </Suspense>

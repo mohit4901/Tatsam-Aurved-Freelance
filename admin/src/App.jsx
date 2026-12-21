@@ -3,6 +3,7 @@ import {
   AlertTriangle,
   Boxes,
   FolderTree,
+  Layers,
   LayoutDashboard,
   LogOut,
   Package,
@@ -23,6 +24,7 @@ import {
 const TABS = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
   { id: "products", label: "Products", icon: Package },
+  { id: "combos", label: "Combos", icon: Layers },
   { id: "categories", label: "Categories", icon: FolderTree },
   { id: "inventory", label: "Inventory", icon: Boxes },
   { id: "orders", label: "Orders", icon: ShoppingCart },
@@ -93,6 +95,17 @@ export default function App() {
   });
   const [editingPartnerId, setEditingPartnerId] = useState(null);
   const [partnerHistory, setPartnerHistory] = useState(null);
+  const [comboForm, setComboForm] = useState({
+    name: "",
+    slug: "",
+    sku: "",
+    comboHighlight: "",
+    salePrice: "",
+    stockQuantity: 30,
+    shortDescription: "",
+    selectedSlugs: [],
+  });
+  const [comboSaving, setComboSaving] = useState(false);
 
   useEffect(() => {
     adminApi
@@ -108,7 +121,7 @@ export default function App() {
     try {
       if (tab === "dashboard") {
         setDashboard(await adminApi.dashboard());
-      } else if (tab === "products") {
+      } else if (tab === "products" || tab === "combos") {
         const [pRes, cRes] = await Promise.all([
           adminApi.getProducts(),
           adminApi.getCategories(),
@@ -409,6 +422,399 @@ export default function App() {
           </div>
         )}
 
+        {/* 2B. COMBOS & BUNDLE BUILDER */}
+        {!loading && tab === "combos" && (() => {
+          const singleProducts = products.filter((p) => !p.isCombo && p.isActive !== false);
+          const comboList = products.filter((p) => p.isCombo);
+          const chosenProducts = singleProducts.filter((p) =>
+            comboForm.selectedSlugs.includes(p.slug)
+          );
+          const combinedMrp = chosenProducts.reduce(
+            (sum, p) => sum + Number(p.regularPrice || p.salePrice || 0),
+            0
+          );
+          const combinedIndivSale = chosenProducts.reduce(
+            (sum, p) => sum + Number(p.salePrice || 0),
+            0
+          );
+          const saleNum = Number(comboForm.salePrice) || 0;
+          const savingsVsMrp = Math.max(0, combinedMrp - saleNum);
+          const discountPct =
+            combinedMrp > 0 && saleNum > 0
+              ? Math.max(0, Math.round(((combinedMrp - saleNum) / combinedMrp) * 100))
+              : 0;
+
+          const toggleComboSlug = (slug) => {
+            setComboForm((prev) => {
+              const exists = prev.selectedSlugs.includes(slug);
+              const selectedSlugs = exists
+                ? prev.selectedSlugs.filter((s) => s !== slug)
+                : [...prev.selectedSlugs, slug];
+              return { ...prev, selectedSlugs };
+            });
+          };
+
+          const handleCreateCombo = async (e) => {
+            e.preventDefault();
+            if (chosenProducts.length < 2) {
+              setError("Select at least 2 products to build a combo.");
+              return;
+            }
+            setComboSaving(true);
+            setError("");
+            try {
+              const generatedSlug = (
+                comboForm.slug ||
+                comboForm.name
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/^-|-$/g, "")
+              ).trim();
+              const generatedSku = (
+                comboForm.sku ||
+                `TAT-CMB-${String(comboList.length + 1).padStart(2, "0")}`
+              ).trim();
+              const comboItems = chosenProducts.map((p) => ({
+                productId: p._id || "",
+                slug: p.slug,
+                name: p.name,
+                sizeQuantity: p.sizeQuantity || "",
+                primaryImage: p.primaryImage || "",
+              }));
+              const highlight =
+                comboForm.comboHighlight.trim() ||
+                (savingsVsMrp > 0 ? `Save ₹${savingsVsMrp} • Value Combo` : "Value Combo Pack");
+              const sizeSummary =
+                chosenProducts.map((p) => p.sizeQuantity || p.name.split("—")[0].trim()).join(" + ");
+
+              await adminApi.createProduct({
+                name: comboForm.name.trim(),
+                slug: generatedSlug,
+                sku: generatedSku,
+                categorySlug: "combos",
+                categoryName: "Combos & Value Packs",
+                shortDescription:
+                  comboForm.shortDescription.trim() ||
+                  `${chosenProducts.length}-Product Value Combo — ${chosenProducts
+                    .map((p) => p.name.split("—")[0].trim())
+                    .join(" + ")}`,
+                fullDescription:
+                  comboForm.shortDescription.trim() ||
+                  `Curated Tatsam Ayurved value combo bundling ${chosenProducts
+                    .map((p) => p.name)
+                    .join(", ")}.`,
+                regularPrice: combinedMrp,
+                salePrice: saleNum || Math.round(combinedIndivSale * 0.85),
+                stockQuantity: Number(comboForm.stockQuantity) || 25,
+                sizeQuantity: sizeSummary.slice(0, 48),
+                primaryImage: chosenProducts[0].primaryImage,
+                galleryImages: chosenProducts.map((p) => p.primaryImage).filter(Boolean),
+                badges: [
+                  "Value Combo",
+                  savingsVsMrp > 0 ? `Save ₹${savingsVsMrp}` : "Special Bundle",
+                  `${chosenProducts.length} Items`,
+                ],
+                isCombo: true,
+                isFeatured: true,
+                isBestseller: false,
+                isActive: true,
+                comboHighlight: highlight,
+                comboItems,
+                variants: [
+                  {
+                    label: `${chosenProducts.length}-Product Combo`,
+                    sku: generatedSku,
+                    regularPrice: combinedMrp,
+                    salePrice: saleNum || Math.round(combinedIndivSale * 0.85),
+                    stock: Number(comboForm.stockQuantity) || 25,
+                    isDefault: true,
+                  },
+                ],
+              });
+
+              setComboForm({
+                name: "",
+                slug: "",
+                sku: "",
+                comboHighlight: "",
+                salePrice: "",
+                stockQuantity: 30,
+                shortDescription: "",
+                selectedSlugs: [],
+              });
+              await loadTabData();
+            } catch (err) {
+              setError(err.message || "Failed to create combo");
+            } finally {
+              setComboSaving(false);
+            }
+          };
+
+          return (
+            <div className="mt-6 grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-6">
+              {/* Active Combos Overview */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-base font-bold text-[#1e1f24]">
+                      Active Product Combos ({comboList.length})
+                    </h2>
+                    <p className="text-xs text-[#62636c]">
+                      Highlighted automatically in the storefront top combo ticker strip &amp; combos showcase.
+                    </p>
+                  </div>
+                </div>
+
+                {comboList.length === 0 ? (
+                  <div className="bg-white border border-[#e7e8ec] rounded-[6px] p-6 text-sm text-[#62636c]">
+                    No combos configured yet. Select 2 or more products in the Combo Builder to create one.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {comboList.map((combo) => {
+                      const saved = Math.max(0, (combo.regularPrice || 0) - (combo.salePrice || 0));
+                      return (
+                        <div
+                          key={combo._id}
+                          className="bg-white border border-[#e7e8ec] rounded-[6px] p-4 space-y-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-3">
+                              <img
+                                src={resolveAssetUrl(combo.primaryImage)}
+                                alt={combo.name}
+                                className="w-14 h-14 object-contain rounded bg-[#f8faf6] border border-[#efefef] shrink-0"
+                              />
+                              <div>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <p className="font-bold text-sm text-[#1e1f24]">{combo.name}</p>
+                                  <span className="px-2 py-0.5 rounded bg-[#f2f9eb] text-[#36851b] text-[10px] font-bold">
+                                    {combo.comboHighlight || `Save ₹${saved}`}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-[#62636c] mt-0.5">
+                                  SKU: <span className="font-mono">{combo.sku}</span> • Stock:{" "}
+                                  <strong>{combo.stockQuantity}</strong>
+                                </p>
+                                <p className="text-xs mt-1">
+                                  <strong className="text-[#1e1f24] text-sm">₹{combo.salePrice}</strong>{" "}
+                                  <span className="line-through text-[#80828d]">₹{combo.regularPrice}</span>{" "}
+                                  <span className="text-[#36851b] font-semibold">
+                                    ({combo.discountPercentage || 0}% off MRP)
+                                  </span>
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminApi.updateProduct(combo._id, { isFeatured: !combo.isFeatured });
+                                  loadTabData();
+                                }}
+                                className={`px-2.5 py-1 rounded text-[11px] font-semibold ${
+                                  combo.isFeatured
+                                    ? "bg-[#fffce9] text-[#1e1f24] border border-[#ffd816]"
+                                    : "bg-gray-100 text-gray-500"
+                                }`}
+                              >
+                                {combo.isFeatured ? "Highlighted" : "Not Highlighted"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setProductModal({
+                                    ...combo,
+                                    galleryImagesText: (combo.galleryImages || [combo.primaryImage]).join(", "),
+                                  })
+                                }
+                                className="px-2.5 py-1 rounded border border-[#d8d9e0] text-[#36851b] text-[11px] font-semibold"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminApi.deleteProduct(combo._id);
+                                  loadTabData();
+                                }}
+                                className="px-2.5 py-1 rounded border border-red-200 text-[#ef4444] text-[11px] font-semibold"
+                              >
+                                Archive
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Included Products inside this Combo */}
+                          {Array.isArray(combo.comboItems) && combo.comboItems.length > 0 && (
+                            <div className="pt-2 border-t border-[#efefef]">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#62636c] mb-1.5">
+                                Included Products ({combo.comboItems.length}):
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {combo.comboItems.map((it, idx) => (
+                                  <div
+                                    key={`${it.slug}-${idx}`}
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#f9f9fb] border border-[#e7e8ec] text-[11px] text-[#1e1f24]"
+                                  >
+                                    {it.primaryImage && (
+                                      <img
+                                        src={resolveAssetUrl(it.primaryImage)}
+                                        alt={it.name}
+                                        className="w-5 h-5 object-contain"
+                                      />
+                                    )}
+                                    <span className="font-medium">{it.name.split("—")[0].trim()}</span>
+                                    {it.sizeQuantity && (
+                                      <span className="text-[#62636c]">({it.sizeQuantity})</span>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Create New Combo Builder */}
+              <form
+                onSubmit={handleCreateCombo}
+                className="bg-white border border-[#e7e8ec] rounded-[6px] p-5 space-y-4 h-fit"
+              >
+                <div>
+                  <h3 className="text-base font-bold text-[#1e1f24]">Create New Product Combo</h3>
+                  <p className="text-xs text-[#62636c] mt-0.5">
+                    Pick 2 or more products to combine into a discounted kit.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#1e1f24] mb-1.5">
+                    1. Select Products to Bundle ({chosenProducts.length} selected)
+                  </label>
+                  <div className="max-h-[260px] overflow-y-auto border border-[#d8d9e0] rounded-[4px] divide-y divide-[#efefef]">
+                    {singleProducts.map((p) => {
+                      const checked = comboForm.selectedSlugs.includes(p.slug);
+                      return (
+                        <label
+                          key={p._id}
+                          className={`flex items-center justify-between gap-2 px-3 py-2 cursor-pointer text-xs ${
+                            checked ? "bg-[#f2f9eb]" : "hover:bg-[#f9f9fb]"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleComboSlug(p.slug)}
+                              className="accent-[#36851b]"
+                            />
+                            <img
+                              src={resolveAssetUrl(p.primaryImage)}
+                              alt={p.name}
+                              className="w-7 h-7 object-contain rounded shrink-0"
+                            />
+                            <span className="font-medium text-[#1e1f24] truncate">
+                              {p.name.split("—")[0].trim()} ({p.sizeQuantity || ""})
+                            </span>
+                          </div>
+                          <span className="text-[#62636c] shrink-0">
+                            ₹{p.salePrice} <span className="text-[10px]">(MRP ₹{p.regularPrice})</span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {chosenProducts.length > 0 && (
+                  <div className="p-3 rounded bg-[#f2f9eb] border border-[#75ba4b]/40 text-xs space-y-1">
+                    <p className="text-[#1e1f24]">
+                      Combined MRP: <strong>₹{combinedMrp}</strong> • Individual Sale Total:{" "}
+                      <strong>₹{combinedIndivSale}</strong>
+                    </p>
+                    {saleNum > 0 && (
+                      <p className="text-[#36851b] font-semibold">
+                        Customer Saves ₹{savingsVsMrp} off MRP ({discountPct}% discount)
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <input
+                    type="text"
+                    required
+                    value={comboForm.name}
+                    onChange={(e) => setComboForm({ ...comboForm, name: e.target.value })}
+                    placeholder="Combo Name * (e.g. Liver + Gastro Detox Duo)"
+                    className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={comboForm.salePrice}
+                    onChange={(e) => setComboForm({ ...comboForm, salePrice: e.target.value })}
+                    placeholder="Combo Sale Price ₹ *"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={comboForm.stockQuantity}
+                    onChange={(e) => setComboForm({ ...comboForm, stockQuantity: e.target.value })}
+                    placeholder="Stock Qty *"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.comboHighlight}
+                    onChange={(e) => setComboForm({ ...comboForm, comboHighlight: e.target.value })}
+                    placeholder="Highlight Tag (e.g. Save ₹299 • Complete Care)"
+                    className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.slug}
+                    onChange={(e) => setComboForm({ ...comboForm, slug: e.target.value })}
+                    placeholder="Custom Slug (optional, auto-generated)"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.sku}
+                    onChange={(e) => setComboForm({ ...comboForm, sku: e.target.value })}
+                    placeholder="Custom SKU (optional, auto-generated)"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <textarea
+                    rows={2}
+                    value={comboForm.shortDescription}
+                    onChange={(e) => setComboForm({ ...comboForm, shortDescription: e.target.value })}
+                    placeholder="Combo description shown on storefront card"
+                    className="sm:col-span-2 p-3 rounded border border-[#d8d9e0]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={comboSaving || chosenProducts.length < 2}
+                  className="w-full h-11 rounded-[4px] bg-[#75ba4b] text-white text-sm font-semibold disabled:opacity-50"
+                >
+                  {comboSaving ? "Creating Combo..." : "Create & Highlight Combo"}
+                </button>
+              </form>
+            </div>
+          );
+        })()}
+
         {/* 2. PRODUCTS */}
         {!loading && tab === "products" && (
           <div className="mt-6 space-y-4">
@@ -446,7 +852,14 @@ export default function App() {
                           className="w-10 h-10 object-contain rounded bg-[#f8faf6]"
                         />
                         <div>
-                          <p className="font-bold text-[#1e1f24]">{p.name}</p>
+                          <div className="flex items-center gap-1.5 flex-wrap">
+                            <p className="font-bold text-[#1e1f24]">{p.name}</p>
+                            {p.isCombo && (
+                              <span className="px-1.5 py-0.5 rounded bg-[#f2f9eb] border border-[#75ba4b]/40 text-[#36851b] text-[10px] font-bold uppercase">
+                                Combo
+                              </span>
+                            )}
+                          </div>
                           <p className="text-[11px] text-[#62636c]">{p.sku}</p>
                         </div>
                       </td>
@@ -517,6 +930,399 @@ export default function App() {
             </div>
           </div>
         )}
+
+        {/* 2B. COMBOS & BUNDLE BUILDER */}
+        {!loading && tab === "combos" && (() => {
+          const singleProducts = products.filter((p) => !p.isCombo && p.isActive !== false);
+          const comboList = products.filter((p) => p.isCombo);
+          const chosenProducts = singleProducts.filter((p) =>
+            comboForm.selectedSlugs.includes(p.slug)
+          );
+          const combinedMrp = chosenProducts.reduce(
+            (sum, p) => sum + Number(p.regularPrice || p.salePrice || 0),
+            0
+          );
+          const combinedIndivSale = chosenProducts.reduce(
+            (sum, p) => sum + Number(p.salePrice || 0),
+            0
+          );
+          const saleNum = Number(comboForm.salePrice) || 0;
+          const savingsVsMrp = Math.max(0, combinedMrp - saleNum);
+          const discountPct =
+            combinedMrp > 0 && saleNum > 0
+              ? Math.max(0, Math.round(((combinedMrp - saleNum) / combinedMrp) * 100))
+              : 0;
+
+          const toggleComboSlug = (slug) => {
+            setComboForm((prev) => {
+              const exists = prev.selectedSlugs.includes(slug);
+              const selectedSlugs = exists
+                ? prev.selectedSlugs.filter((s) => s !== slug)
+                : [...prev.selectedSlugs, slug];
+              return { ...prev, selectedSlugs };
+            });
+          };
+
+          const handleCreateCombo = async (e) => {
+            e.preventDefault();
+            if (chosenProducts.length < 2) {
+              setError("Select at least 2 products to build a combo.");
+              return;
+            }
+            setComboSaving(true);
+            setError("");
+            try {
+              const generatedSlug = (
+                comboForm.slug ||
+                comboForm.name
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, "-")
+                  .replace(/^-|-$/g, "")
+              ).trim();
+              const generatedSku = (
+                comboForm.sku ||
+                `TAT-CMB-${String(comboList.length + 1).padStart(2, "0")}`
+              ).trim();
+              const comboItems = chosenProducts.map((p) => ({
+                productId: p._id || "",
+                slug: p.slug,
+                name: p.name,
+                sizeQuantity: p.sizeQuantity || "",
+                primaryImage: p.primaryImage || "",
+              }));
+              const highlight =
+                comboForm.comboHighlight.trim() ||
+                (savingsVsMrp > 0 ? `Save ₹${savingsVsMrp} • Value Combo` : "Value Combo Pack");
+              const sizeSummary =
+                chosenProducts.map((p) => p.sizeQuantity || p.name.split("—")[0].trim()).join(" + ");
+
+              await adminApi.createProduct({
+                name: comboForm.name.trim(),
+                slug: generatedSlug,
+                sku: generatedSku,
+                categorySlug: "combos",
+                categoryName: "Combos & Value Packs",
+                shortDescription:
+                  comboForm.shortDescription.trim() ||
+                  `${chosenProducts.length}-Product Value Combo — ${chosenProducts
+                    .map((p) => p.name.split("—")[0].trim())
+                    .join(" + ")}`,
+                fullDescription:
+                  comboForm.shortDescription.trim() ||
+                  `Curated Tatsam Ayurved value combo bundling ${chosenProducts
+                    .map((p) => p.name)
+                    .join(", ")}.`,
+                regularPrice: combinedMrp,
+                salePrice: saleNum || Math.round(combinedIndivSale * 0.85),
+                stockQuantity: Number(comboForm.stockQuantity) || 25,
+                sizeQuantity: sizeSummary.slice(0, 48),
+                primaryImage: chosenProducts[0].primaryImage,
+                galleryImages: chosenProducts.map((p) => p.primaryImage).filter(Boolean),
+                badges: [
+                  "Value Combo",
+                  savingsVsMrp > 0 ? `Save ₹${savingsVsMrp}` : "Special Bundle",
+                  `${chosenProducts.length} Items`,
+                ],
+                isCombo: true,
+                isFeatured: true,
+                isBestseller: false,
+                isActive: true,
+                comboHighlight: highlight,
+                comboItems,
+                variants: [
+                  {
+                    label: `${chosenProducts.length}-Product Combo`,
+                    sku: generatedSku,
+                    regularPrice: combinedMrp,
+                    salePrice: saleNum || Math.round(combinedIndivSale * 0.85),
+                    stock: Number(comboForm.stockQuantity) || 25,
+                    isDefault: true,
+                  },
+                ],
+              });
+
+              setComboForm({
+                name: "",
+                slug: "",
+                sku: "",
+                comboHighlight: "",
+                salePrice: "",
+                stockQuantity: 30,
+                shortDescription: "",
+                selectedSlugs: [],
+              });
+              await loadTabData();
+            } catch (err) {
+              setError(err.message || "Failed to create combo");
+            } finally {
+              setComboSaving(false);
+            }
+          };
+
+          return (
+            <div className="mt-6 grid grid-cols-1 xl:grid-cols-[1.15fr_0.85fr] gap-6">
+              {/* Active Combos Overview */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h2 className="text-base font-bold text-[#1e1f24]">
+                      Active Product Combos ({comboList.length})
+                    </h2>
+                    <p className="text-xs text-[#62636c]">
+                      Highlighted automatically in the storefront top combo ticker strip &amp; combos showcase.
+                    </p>
+                  </div>
+                </div>
+
+                {comboList.length === 0 ? (
+                  <div className="bg-white border border-[#e7e8ec] rounded-[6px] p-6 text-sm text-[#62636c]">
+                    No combos configured yet. Select 2 or more products in the Combo Builder to create one.
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {comboList.map((combo) => {
+                      const saved = Math.max(0, (combo.regularPrice || 0) - (combo.salePrice || 0));
+                      return (
+                        <div
+                          key={combo._id}
+                          className="bg-white border border-[#e7e8ec] rounded-[6px] p-4 space-y-3"
+                        >
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-start gap-3">
+                              <img
+                                src={resolveAssetUrl(combo.primaryImage)}
+                                alt={combo.name}
+                                className="w-14 h-14 object-contain rounded bg-[#f8faf6] border border-[#efefef] shrink-0"
+                              />
+                              <div>
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <p className="font-bold text-sm text-[#1e1f24]">{combo.name}</p>
+                                  <span className="px-2 py-0.5 rounded bg-[#f2f9eb] text-[#36851b] text-[10px] font-bold">
+                                    {combo.comboHighlight || `Save ₹${saved}`}
+                                  </span>
+                                </div>
+                                <p className="text-xs text-[#62636c] mt-0.5">
+                                  SKU: <span className="font-mono">{combo.sku}</span> • Stock:{" "}
+                                  <strong>{combo.stockQuantity}</strong>
+                                </p>
+                                <p className="text-xs mt-1">
+                                  <strong className="text-[#1e1f24] text-sm">₹{combo.salePrice}</strong>{" "}
+                                  <span className="line-through text-[#80828d]">₹{combo.regularPrice}</span>{" "}
+                                  <span className="text-[#36851b] font-semibold">
+                                    ({combo.discountPercentage || 0}% off MRP)
+                                  </span>
+                                </p>
+                              </div>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminApi.updateProduct(combo._id, { isFeatured: !combo.isFeatured });
+                                  loadTabData();
+                                }}
+                                className={`px-2.5 py-1 rounded text-[11px] font-semibold ${
+                                  combo.isFeatured
+                                    ? "bg-[#fffce9] text-[#1e1f24] border border-[#ffd816]"
+                                    : "bg-gray-100 text-gray-500"
+                                }`}
+                              >
+                                {combo.isFeatured ? "Highlighted" : "Not Highlighted"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setProductModal({
+                                    ...combo,
+                                    galleryImagesText: (combo.galleryImages || [combo.primaryImage]).join(", "),
+                                  })
+                                }
+                                className="px-2.5 py-1 rounded border border-[#d8d9e0] text-[#36851b] text-[11px] font-semibold"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                onClick={async () => {
+                                  await adminApi.deleteProduct(combo._id);
+                                  loadTabData();
+                                }}
+                                className="px-2.5 py-1 rounded border border-red-200 text-[#ef4444] text-[11px] font-semibold"
+                              >
+                                Archive
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Included Products inside this Combo */}
+                          {Array.isArray(combo.comboItems) && combo.comboItems.length > 0 && (
+                            <div className="pt-2 border-t border-[#efefef]">
+                              <p className="text-[11px] font-semibold uppercase tracking-wide text-[#62636c] mb-1.5">
+                                Included Products ({combo.comboItems.length}):
+                              </p>
+                              <div className="flex flex-wrap gap-2">
+                                {combo.comboItems.map((it, idx) => (
+                                  <div
+                                    key={`${it.slug}-${idx}`}
+                                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-[#f9f9fb] border border-[#e7e8ec] text-[11px] text-[#1e1f24]"
+                                  >
+                                    {it.primaryImage && (
+                                      <img
+                                        src={resolveAssetUrl(it.primaryImage)}
+                                        alt={it.name}
+                                        className="w-5 h-5 object-contain"
+                                      />
+                                    )}
+                                    <span className="font-medium">{it.name.split("—")[0].trim()}</span>
+                                    {it.sizeQuantity && (
+                                      <span className="text-[#62636c]">({it.sizeQuantity})</span>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+
+              {/* Create New Combo Builder */}
+              <form
+                onSubmit={handleCreateCombo}
+                className="bg-white border border-[#e7e8ec] rounded-[6px] p-5 space-y-4 h-fit"
+              >
+                <div>
+                  <h3 className="text-base font-bold text-[#1e1f24]">Create New Product Combo</h3>
+                  <p className="text-xs text-[#62636c] mt-0.5">
+                    Pick 2 or more products to combine into a discounted kit.
+                  </p>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#1e1f24] mb-1.5">
+                    1. Select Products to Bundle ({chosenProducts.length} selected)
+                  </label>
+                  <div className="max-h-[260px] overflow-y-auto border border-[#d8d9e0] rounded-[4px] divide-y divide-[#efefef]">
+                    {singleProducts.map((p) => {
+                      const checked = comboForm.selectedSlugs.includes(p.slug);
+                      return (
+                        <label
+                          key={p._id}
+                          className={`flex items-center justify-between gap-2 px-3 py-2 cursor-pointer text-xs ${
+                            checked ? "bg-[#f2f9eb]" : "hover:bg-[#f9f9fb]"
+                          }`}
+                        >
+                          <div className="flex items-center gap-2 min-w-0">
+                            <input
+                              type="checkbox"
+                              checked={checked}
+                              onChange={() => toggleComboSlug(p.slug)}
+                              className="accent-[#36851b]"
+                            />
+                            <img
+                              src={resolveAssetUrl(p.primaryImage)}
+                              alt={p.name}
+                              className="w-7 h-7 object-contain rounded shrink-0"
+                            />
+                            <span className="font-medium text-[#1e1f24] truncate">
+                              {p.name.split("—")[0].trim()} ({p.sizeQuantity || ""})
+                            </span>
+                          </div>
+                          <span className="text-[#62636c] shrink-0">
+                            ₹{p.salePrice} <span className="text-[10px]">(MRP ₹{p.regularPrice})</span>
+                          </span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {chosenProducts.length > 0 && (
+                  <div className="p-3 rounded bg-[#f2f9eb] border border-[#75ba4b]/40 text-xs space-y-1">
+                    <p className="text-[#1e1f24]">
+                      Combined MRP: <strong>₹{combinedMrp}</strong> • Individual Sale Total:{" "}
+                      <strong>₹{combinedIndivSale}</strong>
+                    </p>
+                    {saleNum > 0 && (
+                      <p className="text-[#36851b] font-semibold">
+                        Customer Saves ₹{savingsVsMrp} off MRP ({discountPct}% discount)
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <input
+                    type="text"
+                    required
+                    value={comboForm.name}
+                    onChange={(e) => setComboForm({ ...comboForm, name: e.target.value })}
+                    placeholder="Combo Name * (e.g. Liver + Gastro Detox Duo)"
+                    className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={comboForm.salePrice}
+                    onChange={(e) => setComboForm({ ...comboForm, salePrice: e.target.value })}
+                    placeholder="Combo Sale Price ₹ *"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="number"
+                    required
+                    min="1"
+                    value={comboForm.stockQuantity}
+                    onChange={(e) => setComboForm({ ...comboForm, stockQuantity: e.target.value })}
+                    placeholder="Stock Qty *"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.comboHighlight}
+                    onChange={(e) => setComboForm({ ...comboForm, comboHighlight: e.target.value })}
+                    placeholder="Highlight Tag (e.g. Save ₹299 • Complete Care)"
+                    className="sm:col-span-2 h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.slug}
+                    onChange={(e) => setComboForm({ ...comboForm, slug: e.target.value })}
+                    placeholder="Custom Slug (optional, auto-generated)"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <input
+                    type="text"
+                    value={comboForm.sku}
+                    onChange={(e) => setComboForm({ ...comboForm, sku: e.target.value })}
+                    placeholder="Custom SKU (optional, auto-generated)"
+                    className="h-10 px-3 rounded border border-[#d8d9e0]"
+                  />
+                  <textarea
+                    rows={2}
+                    value={comboForm.shortDescription}
+                    onChange={(e) => setComboForm({ ...comboForm, shortDescription: e.target.value })}
+                    placeholder="Combo description shown on storefront card"
+                    className="sm:col-span-2 p-3 rounded border border-[#d8d9e0]"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  disabled={comboSaving || chosenProducts.length < 2}
+                  className="w-full h-11 rounded-[4px] bg-[#75ba4b] text-white text-sm font-semibold disabled:opacity-50"
+                >
+                  {comboSaving ? "Creating Combo..." : "Create & Highlight Combo"}
+                </button>
+              </form>
+            </div>
+          );
+        })()}
 
         {/* 3. CATEGORIES */}
         {!loading && tab === "categories" && (
