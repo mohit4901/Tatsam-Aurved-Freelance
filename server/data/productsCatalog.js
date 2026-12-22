@@ -971,11 +971,11 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 1347,
     salePrice: 949,
     discountPercentage: 30,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/gallery-1.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-syrup/gallery-4.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/luco-21-powder/gallery-1.webp",
     ],
     variants: [
       { label: "3-in-1 Women's Pack", sku: "TAT-CMB-03", regularPrice: 1347, salePrice: 949, stock: 30, isDefault: true },
@@ -1037,11 +1037,11 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 1148,
     salePrice: 799,
     discountPercentage: 30,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-tea/gallery-1.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920645/tatsam-ayurved/images/combos/healthy-heart-cardex-combo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920645/tatsam-ayurved/images/combos/healthy-heart-cardex-combo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-tea/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-4.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797842/tatsam-ayurved/images/products/cardex-forte-syrup/primary.webp",
     ],
     variants: [
       { label: "Syrup + Tea Duo", sku: "TAT-CMB-05", regularPrice: 1148, salePrice: 799, stock: 40, isDefault: true },
@@ -1096,11 +1096,11 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 2697,
     salePrice: 1849,
     discountPercentage: 31,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-3.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-3.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/primary.webp",
     ],
     variants: [
       { label: "4-Product Complete Combo", sku: "TAT-CMB-04", regularPrice: 2697, salePrice: 1849, stock: 30, isDefault: true },
@@ -1169,11 +1169,11 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 1524,
     salePrice: 1049,
     discountPercentage: 31,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
     ],
     variants: [
       { label: "3-Product Complete Kit", sku: "TAT-CMB-02", regularPrice: 1524, salePrice: 1049, stock: 35, isDefault: true },
@@ -1236,10 +1236,10 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 974,
     salePrice: 699,
     discountPercentage: 28,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920650/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920650/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp",
     ],
     variants: [
@@ -1295,8 +1295,9 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 1098,
     salePrice: 799,
     discountPercentage: 27,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920651/tatsam-ayurved/images/combos/liver-digestive-combo.jpg",
     galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920651/tatsam-ayurved/images/combos/liver-digestive-combo.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
     ],

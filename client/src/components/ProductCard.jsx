@@ -109,8 +109,10 @@ const ProductCard = memo(function ProductCard({
         href={productHref}
         onClick={handleLinkNav}
         className={`${
-          fluid ? "h-[155px] sm:h-[225px] md:h-[245px] p-2 sm:p-3" : "h-[235px] md:h-[275px] p-3"
-        } w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
+          fluid ? "h-[155px] sm:h-[225px] md:h-[245px]" : "h-[235px] md:h-[275px]"
+        } ${
+          isCombo ? "p-0 bg-[#daf0c6]" : fluid ? "p-2 sm:p-3 bg-[#f8faf6]" : "p-3 bg-[#f8faf6]"
+        } w-full rounded-[6px] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
       >
         <img
           src={optimizeImageUrl(product.primaryImage, { width: 640 })}
@@ -119,7 +121,11 @@ const ProductCard = memo(function ProductCard({
           height={275}
           loading="lazy"
           decoding="async"
-          className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          className={
+            isCombo
+              ? "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+              : "max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+          }
         />
       </a>
 
