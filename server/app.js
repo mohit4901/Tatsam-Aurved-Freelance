@@ -50,18 +50,36 @@ export function createApp({ distDir = defaultDistDir } = {}) {
     return next();
   });
 
-  app.use(
-    cors({
+  app.use((req, res, next) => {
+    const reqHost = String(req.headers["x-forwarded-host"] || req.headers.host || "")
+      .split(",")[0]
+      .trim()
+      .toLowerCase();
+    const isStaticAsset = /^\/(assets|images|favicon\.png|og-banner\.jpg|robots\.txt|sitemap\.xml|feeds\/)/.test(
+      req.path || ""
+    );
+
+    return cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
-        if (ENV.CORS_ORIGINS.includes(origin)) return callback(null, true);
+        if (isStaticAsset) return callback(null, true);
+        const normOrigin = origin.trim().toLowerCase().replace(/\/+$/, "");
+        const isSameOrigin =
+          Boolean(reqHost) &&
+          (normOrigin === `http://${reqHost}` ||
+            normOrigin === `https://${reqHost}` ||
+            (ENV.PUBLIC_SITE_URL && normOrigin === ENV.PUBLIC_SITE_URL.toLowerCase()));
+        if (isSameOrigin) return callback(null, true);
+        if (ENV.CORS_ORIGINS.map((o) => o.toLowerCase()).includes(normOrigin)) {
+          return callback(null, true);
+        }
         if (!ENV.IS_PROD && ENV.CORS_ORIGINS.length === 0) return callback(null, true);
         return callback(new AppError("Origin not allowed by CORS", 403, "CORS_FORBIDDEN"));
       },
       methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
       allowedHeaders: ["Content-Type", "Authorization", "X-Idempotency-Key"],
-    })
-  );
+    })(req, res, next);
+  });
 
   app.use(
     express.json({
