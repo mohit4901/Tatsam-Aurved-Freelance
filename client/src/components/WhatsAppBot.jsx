@@ -17,9 +17,20 @@ function WhatsAppSvg({ className = "w-6 h-6" }) {
 }
 
 export default function WhatsAppBot() {
-  const { businessConfig, route } = useStore();
+  const {
+    businessConfig,
+    route,
+    isCartOpen,
+    isSearchOpen,
+    isMobileMenuOpen,
+    isAuthModalOpen,
+  } = useStore();
   const [open, setOpen] = useState(false);
   const [message, setMessage] = useState(QUICK_TOPICS[0]);
+
+  if (isCartOpen || isSearchOpen || isMobileMenuOpen || isAuthModalOpen) {
+    return null;
+  }
 
   const rawPhone = String(businessConfig?.supportPhone || "+91 98963 00893").replace(/\D/g, "");
   const waPhone = rawPhone.length === 10 ? `91${rawPhone}` : rawPhone || "919896300893";
@@ -27,13 +38,13 @@ export default function WhatsAppBot() {
     message.trim() || QUICK_TOPICS[0]
   )}`;
 
-  // Avoid covering the fixed sticky Buy Now bar on mobile product detail pages
-  const isMobilePdp = route.pathname.startsWith("/products/");
+  // Clear fixed bottom Add to Cart / Buy Now bar on BOTH mobile and desktop product pages
+  const isPdp = route.pathname.startsWith("/products/");
 
   return (
     <div
-      className={`fixed right-4 sm:right-6 z-40 flex flex-col items-end ${
-        isMobilePdp ? "bottom-20 lg:bottom-6" : "bottom-5 sm:bottom-6"
+      className={`fixed right-4 sm:right-6 z-30 flex flex-col items-end ${
+        isPdp ? "bottom-[86px]" : "bottom-4 sm:bottom-5"
       }`}
     >
       {open && (

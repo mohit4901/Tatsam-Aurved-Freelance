@@ -19,6 +19,8 @@ export default function AccountPage({ initialTab = "profile" }) {
   const [tab, setTab] = useState(initialTab);
   const [orders, setOrders] = useState([]);
   const [ordersLoading, setOrdersLoading] = useState(false);
+  const [ordersError, setOrdersError] = useState("");
+  const [ordersNonce, setOrdersNonce] = useState(0);
   const [profileForm, setProfileForm] = useState({ name: "", phone: "" });
   const [profileSaved, setProfileSaved] = useState(false);
   const [addrForm, setAddrForm] = useState({
@@ -49,38 +51,66 @@ export default function AccountPage({ initialTab = "profile" }) {
 
   useEffect(() => {
     if (user && tab === "orders") {
+      let active = true;
       setOrdersLoading(true);
+      setOrdersError("");
       api
         .getMyOrders()
-        .then((res) => setOrders(res.orders || []))
-        .catch(() => setOrders([]))
-        .finally(() => setOrdersLoading(false));
+        .then((res) => {
+          if (active) setOrders(res.orders || []);
+        })
+        .catch((err) => {
+          if (active) {
+            setOrders([]);
+            setOrdersError(err?.message || "Unable to fetch orders right now. Please try again.");
+          }
+        })
+        .finally(() => {
+          if (active) setOrdersLoading(false);
+        });
+      return () => {
+        active = false;
+      };
     }
-  }, [user, tab]);
+    return undefined;
+  }, [user, tab, ordersNonce]);
 
   if (authLoading) {
     return (
       <div className="py-20 text-center text-sm text-[#62636c]">
-        Loading your account...
+        {tab === "orders" ? "Loading your orders..." : "Loading your account..."}
       </div>
     );
   }
 
   if (!user) {
+    const isOrdersView = tab === "orders";
     return (
-      <div className="max-w-[460px] mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold text-[#1e1f24]">Customer Account</h1>
+      <div className="max-w-[480px] mx-auto px-4 py-20 text-center">
+        <h1 className="text-2xl font-bold text-[#1e1f24]">
+          {isOrdersView ? "My Orders & Tracking" : "Customer Account"}
+        </h1>
         <p className="mt-2 text-sm text-[#62636c]">
-          Log in or create an account to view your profile, saved addresses,
-          wishlist, and order tracking.
+          {isOrdersView
+            ? "Sign in with your email and password to view your placed orders, live shipment status, and WhatsApp tracking updates."
+            : "Log in or create an account to view your profile, saved addresses, wishlist, and order tracking."}
         </p>
-        <button
-          type="button"
-          onClick={() => setIsAuthModalOpen(true)}
-          className="mt-6 h-12 px-8 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-sm font-semibold"
-        >
-          Log in / Sign up
-        </button>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setIsAuthModalOpen(true)}
+            className="h-12 px-8 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-sm font-semibold"
+          >
+            Log in / Sign up
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/shop")}
+            className="h-12 px-6 rounded-[4px] border border-[#d8d9e0] bg-white text-[#1e1f24] text-sm font-semibold"
+          >
+            Browse Products
+          </button>
+        </div>
       </div>
     );
   }
@@ -292,7 +322,25 @@ export default function AccountPage({ initialTab = "profile" }) {
         {tab === "orders" && (
           <div className="mt-6 space-y-4">
             {ordersLoading ? (
-              <p className="text-sm text-[#62636c]">Loading orders...</p>
+              <div className="space-y-3">
+                {[0, 1].map((i) => (
+                  <div
+                    key={i}
+                    className="h-28 bg-white border border-[#e7e8ec] rounded-[8px] animate-pulse"
+                  />
+                ))}
+              </div>
+            ) : ordersError ? (
+              <div className="bg-white border border-red-200 rounded-[8px] p-8 text-center">
+                <p className="text-sm font-semibold text-[#ef4444]">{ordersError}</p>
+                <button
+                  type="button"
+                  onClick={() => setOrdersNonce((n) => n + 1)}
+                  className="mt-4 h-10 px-5 rounded-[4px] bg-[#1e1f24] text-white text-sm font-semibold"
+                >
+                  Retry Loading Orders
+                </button>
+              </div>
             ) : orders.length === 0 ? (
               <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-10 text-center">
                 <p className="text-base font-bold text-[#1e1f24]">No orders yet</p>

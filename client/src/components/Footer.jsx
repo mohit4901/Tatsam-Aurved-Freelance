@@ -172,13 +172,40 @@ export default function Footer() {
             <h4 className="mt-7 text-xs font-semibold tracking-[0.8px] text-white/50 uppercase mb-2">
               CUSTOMER ORDERS
             </h4>
-            <button
-              type="button"
-              onClick={() => navigate("/orders")}
-              className="text-sm text-[#75ba4b] underline underline-offset-4 hover:opacity-85 text-left"
+            <a
+              href="/orders"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate("/orders");
+                }
+              }}
+              className="text-sm text-[#75ba4b] underline underline-offset-4 hover:opacity-85 text-left inline-block"
             >
               Track &amp; View Orders
-            </button>
+            </a>
+
+            <h4 className="mt-7 text-xs font-semibold tracking-[0.8px] text-white/50 uppercase mb-3">
+              POLICIES &amp; TRUST
+            </h4>
+            <ul className="space-y-2 text-xs text-white/75">
+              {FOOTER_LEGAL_LINKS.map((item) => (
+                <li key={`side-${item.label}`}>
+                  <a
+                    href={item.path}
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        navigate(item.path);
+                      }
+                    }}
+                    className="hover:text-white transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="flex lg:flex-col items-center justify-end lg:justify-start">

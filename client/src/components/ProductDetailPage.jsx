@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   ChevronLeft,
@@ -22,6 +22,7 @@ const ACCORDION_SECTIONS = [
 
 export default function ProductDetailPage({ slug }) {
   const {
+    products,
     navigate,
     businessConfig,
     addToCart,
@@ -30,10 +31,14 @@ export default function ProductDetailPage({ slug }) {
     toggleWishlist,
   } = useStore();
 
-  const [product, setProduct] = useState(null);
+  const productsRef = useRef(products);
+  productsRef.current = products;
+  const cachedProduct = products.find((p) => p.slug === slug) || null;
+  const [product, setProduct] = useState(cachedProduct);
   const [related, setRelated] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedProduct);
   const [error, setError] = useState("");
+  const [retryCount, setRetryCount] = useState(0);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
@@ -50,7 +55,13 @@ export default function ProductDetailPage({ slug }) {
     document.body.scrollTop = 0;
 
     let active = true;
-    setLoading(true);
+    const preloaded = productsRef.current.find((p) => p.slug === slug) || null;
+    if (preloaded) {
+      setProduct(preloaded);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     setError("");
     setActiveImageIdx(0);
     setSelectedVariantIdx(0);
@@ -70,7 +81,7 @@ export default function ProductDetailPage({ slug }) {
       })
       .catch((err) => {
         if (!active) return;
-        setError(err.message);
+        if (!preloaded) setError(err.message);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -78,7 +89,7 @@ export default function ProductDetailPage({ slug }) {
     return () => {
       active = false;
     };
-  }, [slug]);
+  }, [slug, retryCount]);
 
   if (loading) {
     return (
@@ -91,15 +102,24 @@ export default function ProductDetailPage({ slug }) {
   if (error || !product) {
     return (
       <div className="max-w-[600px] mx-auto px-4 py-20 text-center">
-        <p className="text-lg font-bold text-[#1e1f24] mb-2">Product not found</p>
+        <p className="text-lg font-bold text-[#1e1f24] mb-2">Product details unavailable</p>
         <p className="text-sm text-[#62636c] mb-6">{error || "This product may no longer be active."}</p>
-        <button
-          type="button"
-          onClick={() => navigate("/shop")}
-          className="h-11 px-6 rounded-[4px] bg-[#75ba4b] text-white text-sm font-semibold"
-        >
-          Back to Shop
-        </button>
+        <div className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => setRetryCount((c) => c + 1)}
+            className="h-11 px-6 rounded-[4px] border border-[#d8d9e0] text-[#1e1f24] text-sm font-semibold"
+          >
+            Retry
+          </button>
+          <button
+            type="button"
+            onClick={() => navigate("/shop")}
+            className="h-11 px-6 rounded-[4px] bg-[#75ba4b] text-white text-sm font-semibold"
+          >
+            Back to Shop
+          </button>
+        </div>
       </div>
     );
   }

@@ -72,7 +72,7 @@ const ProductCard = memo(function ProductCard({
     <article
       className={`${
         fluid
-          ? "w-full p-2.5 sm:p-4 md:p-5"
+          ? "w-full p-3 sm:p-4 md:p-5"
           : "w-[285px] md:w-[370px] shrink-0 snap-start p-4 md:p-5"
       } bg-white rounded-[8px] border border-[#e7e8ec] flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
     >
@@ -129,7 +129,7 @@ const ProductCard = memo(function ProductCard({
         />
       </a>
 
-      <div className={`${fluid ? "mt-2.5 sm:mt-4" : "mt-4"} flex-1 flex flex-col min-w-0`}>
+      <div className={`${fluid ? "mt-3 sm:mt-4" : "mt-4"} flex-1 flex flex-col min-w-0`}>
         <span
           className={`${
             fluid ? "text-[10px] sm:text-[11px] truncate" : "text-[11px]"
@@ -143,7 +143,7 @@ const ProductCard = memo(function ProductCard({
           onClick={handleLinkNav}
           className={`${
             fluid
-              ? "mt-1 text-[13px] leading-[18px] sm:text-base sm:leading-6 min-h-[36px] sm:min-h-[48px]"
+              ? "mt-1.5 text-[13px] leading-[18px] sm:text-base sm:leading-6 min-h-[36px] sm:min-h-[48px]"
               : "mt-1.5 text-base leading-6 min-h-[48px]"
           } text-left font-bold text-[#1e1f24] line-clamp-2 hover:text-[#36851b] transition-colors block`}
         >
@@ -153,14 +153,14 @@ const ProductCard = memo(function ProductCard({
         <p
           className={`${
             fluid ? "hidden sm:block" : ""
-          } mt-1 text-xs text-[#62636c] line-clamp-1`}
+          } mt-1.5 text-xs text-[#62636c] line-clamp-1`}
         >
           {product.shortDescription}
         </p>
 
         <div
           className={`${
-            fluid ? "mt-2 sm:mt-3 gap-1.5 sm:gap-2" : "mt-3 gap-2"
+            fluid ? "mt-2.5 sm:mt-3.5 gap-1.5 sm:gap-2" : "mt-3 gap-2"
           } flex flex-wrap items-baseline`}
         >
           <span
@@ -189,12 +189,12 @@ const ProductCard = memo(function ProductCard({
         </div>
 
         {/* Cream-Yellow Product Purpose / Benefit Pill (for every product) */}
-        <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#f6f3d6] text-[#1e1f24] text-[10px] sm:text-[11px] font-medium w-fit max-w-full">
+        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#f6f3d6] text-[#1e1f24] text-[10px] sm:text-[11px] font-medium w-fit max-w-full">
           <Check className="w-3 h-3 text-[#36851b] stroke-[2.5] shrink-0" />
           <span className="truncate">{purposeTag}</span>
         </div>
 
-        <div className={`mt-auto ${fluid ? "pt-2.5 sm:pt-4" : "pt-4"}`}>
+        <div className={`mt-auto ${fluid ? "pt-3.5 sm:pt-4" : "pt-4"}`}>
           {product.stockQuantity <= 0 ? (
             <div
               className={`${
