@@ -73,7 +73,7 @@ export default function Header() {
   const goCategory = (slug) => {
     setIsProductsOpen(false);
     if (slug === "bestseller") navigate("/shop?bestseller=true");
-    else navigate(`/shop?category=${slug}`);
+    else navigate(`/categories/${slug}`);
   };
 
   return (
@@ -174,9 +174,14 @@ export default function Header() {
               Bestsellers
             </button>
 
-            <button
-              type="button"
-              onClick={() => navigate("/shop?category=combos")}
+            <a
+              href="/categories/combos"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate("/categories/combos");
+                }
+              }}
               className={`inline-flex items-center gap-1.5 py-2 font-semibold transition-colors ${
                 activeCategory === "combos"
                   ? "text-[#36851b]"
@@ -187,23 +192,46 @@ export default function Header() {
               <span className="px-1.5 py-0.5 rounded-[3px] bg-[#ffd816] text-[#1e1f24] text-[10px] font-bold uppercase leading-none">
                 Save
               </span>
-            </button>
+            </a>
 
-            <button
-              type="button"
-              onClick={() => navigateToSection("#why-tatsam")}
+            <a
+              href="/journal"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate("/journal");
+                }
+              }}
               className="hover:text-[#2f661b] transition-colors py-2"
             >
-              Our Promise
-            </button>
+              Journal
+            </a>
 
-            <button
-              type="button"
-              onClick={() => navigate("/contact")}
+            <a
+              href="/about"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate("/about");
+                }
+              }}
+              className="hidden xl:inline-block hover:text-[#2f661b] transition-colors py-2"
+            >
+              About
+            </a>
+
+            <a
+              href="/contact"
+              onClick={(e) => {
+                if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  navigate("/contact");
+                }
+              }}
               className="hover:text-[#2f661b] transition-colors py-2"
             >
               Contact
-            </button>
+            </a>
           </nav>
 
           {/* Center Logo */}

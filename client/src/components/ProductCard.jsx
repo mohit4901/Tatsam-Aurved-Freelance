@@ -1,7 +1,42 @@
 import { memo } from "react";
-import { Heart, Layers, Minus, Plus, Sparkles } from "lucide-react";
+import { Check, Heart, Minus, Plus, Sparkles } from "lucide-react";
 import { ArrowRightIcon } from "./Icons";
 import { optimizeImageUrl } from "../utils/imageUrl";
+
+const CONCERN_BY_SLUG = {
+  "liv-pure-ds-syrup": "liver-detox-care",
+  "gastro-syrup": "digestion-acidity-relief",
+  "allerzen-syrup": "skin-allergy-relief",
+  "allerzen-capsule": "blood-purifying-skin",
+  "allerzen-cream": "itching-rashes-soothing",
+  "immuno-plus-syrup": "immunity-daily-energy",
+  "relex-forte-syrup": "heart-care-circulation",
+  "cardex-forte-syrup": "cardiovascular-support",
+  "cardex-forte-tea": "herbal-heart-tonic-tea",
+  "swarn-shakti-bhasam": "vitality-rejuvenation",
+  "luco-21-syrup": "womens-wellness-balance",
+  "luco-21-powder": "womens-balance-churna",
+  "luco-21-tablet": "womens-daily-care",
+  "purushottam-pak": "strength-stamina-tonic",
+  "purush-ratna-avleh": "strength-stamina-vitality",
+  "purush-ratna-capsule": "endurance-vitality",
+  "purush-ratna-tablet": "daily-energy-strength",
+  "purush-ratna-oil": "topical-herbal-massage",
+  "shudh-shilajit-gold": "pure-shilajit-stamina",
+};
+
+function getProductPurposeTag(product) {
+  if (product.isCombo && product.comboHighlight) {
+    return product.comboHighlight.toLowerCase();
+  }
+  if (CONCERN_BY_SLUG[product.slug]) {
+    return CONCERN_BY_SLUG[product.slug];
+  }
+  if (product.categoryName) {
+    return product.categoryName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+  return "ayurvedic-wellness";
+}
 
 const ProductCard = memo(function ProductCard({
   product,
@@ -23,6 +58,15 @@ const ProductCard = memo(function ProductCard({
     };
   const lineKey = `${product.slug}__${defaultVariant.label || "default"}`;
   const isCombo = Boolean(product.isCombo || product.categorySlug === "combos");
+  const purposeTag = getProductPurposeTag(product);
+  const productHref = `/products/${product.slug}`;
+
+  const handleLinkNav = (e) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      onNavigate(productHref);
+    }
+  };
 
   return (
     <article
@@ -61,23 +105,23 @@ const ProductCard = memo(function ProductCard({
         />
       </button>
 
-      <button
-        type="button"
-        onClick={() => onNavigate(`/products/${product.slug}`)}
+      <a
+        href={productHref}
+        onClick={handleLinkNav}
         className={`${
           fluid ? "h-[155px] sm:h-[225px] md:h-[245px] p-2 sm:p-3" : "h-[235px] md:h-[275px] p-3"
         } w-full rounded-[6px] bg-[#f8faf6] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
       >
         <img
           src={optimizeImageUrl(product.primaryImage, { width: 640 })}
-          alt={product.name}
+          alt={`${product.name} — ${product.categoryName} by Tatsam Ayurved`}
           width={320}
           height={275}
           loading="lazy"
           decoding="async"
           className="max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
         />
-      </button>
+      </a>
 
       <div className={`${fluid ? "mt-2.5 sm:mt-4" : "mt-4"} flex-1 flex flex-col min-w-0`}>
         <span
@@ -88,17 +132,17 @@ const ProductCard = memo(function ProductCard({
           {product.categoryName} • {product.sizeQuantity}
         </span>
 
-        <button
-          type="button"
-          onClick={() => onNavigate(`/products/${product.slug}`)}
+        <a
+          href={productHref}
+          onClick={handleLinkNav}
           className={`${
             fluid
               ? "mt-1 text-[13px] leading-[18px] sm:text-base sm:leading-6 min-h-[36px] sm:min-h-[48px]"
               : "mt-1.5 text-base leading-6 min-h-[48px]"
-          } text-left font-bold text-[#1e1f24] line-clamp-2 hover:text-[#36851b] transition-colors`}
+          } text-left font-bold text-[#1e1f24] line-clamp-2 hover:text-[#36851b] transition-colors block`}
         >
           {product.name}
-        </button>
+        </a>
 
         <p
           className={`${
@@ -107,18 +151,6 @@ const ProductCard = memo(function ProductCard({
         >
           {product.shortDescription}
         </p>
-
-        {isCombo && (
-          <div className="mt-1.5 flex items-center gap-1 text-[10px] sm:text-[11px] font-semibold text-[#36851b] bg-[#f4f8ef] rounded px-2 py-0.5 w-fit max-w-full">
-            <Layers className="w-3 h-3 shrink-0" />
-            <span className="truncate">
-              {product.comboHighlight ||
-                (product.comboItems?.length
-                  ? `Includes ${product.comboItems.length} products`
-                  : "Value Combo Pack")}
-            </span>
-          </div>
-        )}
 
         <div
           className={`${
@@ -148,6 +180,12 @@ const ProductCard = memo(function ProductCard({
               {product.discountPercentage}% Off
             </span>
           )}
+        </div>
+
+        {/* Cream-Yellow Product Purpose / Benefit Pill (for every product) */}
+        <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#f6f3d6] text-[#1e1f24] text-[10px] sm:text-[11px] font-medium w-fit max-w-full">
+          <Check className="w-3 h-3 text-[#36851b] stroke-[2.5] shrink-0" />
+          <span className="truncate">{purposeTag}</span>
         </div>
 
         <div className={`mt-auto ${fluid ? "pt-2.5 sm:pt-4" : "pt-4"}`}>

@@ -115,13 +115,18 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-white/80">
                 {FOOTER_CATEGORIES.map((link) => (
                   <li key={link.label}>
-                    <button
-                      type="button"
-                      onClick={() => navigate(link.path)}
-                      className="hover:text-white transition-colors text-left"
+                    <a
+                      href={link.path}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          navigate(link.path);
+                        }
+                      }}
+                      className="hover:text-white transition-colors text-left inline-block"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -134,13 +139,18 @@ export default function Footer() {
               <ul className="space-y-3 text-sm text-white/80">
                 {FOOTER_QUICK_LINKS.map((link) => (
                   <li key={link.label}>
-                    <button
-                      type="button"
-                      onClick={() => navigate(link.path)}
-                      className="hover:text-white transition-colors text-left"
+                    <a
+                      href={link.path}
+                      onClick={(e) => {
+                        if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          navigate(link.path);
+                        }
+                      }}
+                      className="hover:text-white transition-colors text-left inline-block"
                     >
                       {link.label}
-                    </button>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -208,14 +218,19 @@ export default function Footer() {
 
           <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-5 gap-y-2">
             {FOOTER_LEGAL_LINKS.map((item) => (
-              <button
+              <a
                 key={item.label}
-                type="button"
-                onClick={() => navigate(item.path)}
+                href={item.path}
+                onClick={(e) => {
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    navigate(item.path);
+                  }
+                }}
                 className="hover:text-white transition-colors"
               >
                 {item.label}
-              </button>
+              </a>
             ))}
           </div>
         </div>

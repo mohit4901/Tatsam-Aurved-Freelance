@@ -1,7 +1,13 @@
 export const BRAND_ASSETS = {
   logo: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797838/tatsam-ayurved/images/brand/logo.webp",
-  heroDesktop: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/brand/hero-desktop.webp",
-  heroMobile: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797838/tatsam-ayurved/images/brand/hero-mobile.webp",
+  heroBanner1:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797917918/tatsam-ayurved/images/brand/hero-banner-1.png",
+  heroBanner2:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797917920/tatsam-ayurved/images/brand/hero-banner-2.png",
+  heroDesktop:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797917918/tatsam-ayurved/images/brand/hero-banner-1.png",
+  heroMobile:
+    "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797917918/tatsam-ayurved/images/brand/hero-banner-1.png",
 };
 
 export const MEGA_MENU_CATEGORIES = [
@@ -218,16 +224,19 @@ export const MARQUEE_ITEMS = [
 ];
 
 export const FOOTER_CATEGORIES = [
-  { label: "Liver Care", path: "/shop?category=liver-care" },
-  { label: "Gut & Digestion", path: "/shop?category=gut-and-digestion" },
-  { label: "Skin & Allergy Care", path: "/shop?category=skin-and-allergy-care" },
-  { label: "Heart & Cardiovascular", path: "/shop?category=heart-and-cardiovascular" },
-  { label: "Immunity & Vitality", path: "/shop?category=immunity-and-vitality" },
-  { label: "Women's Health", path: "/shop?category=womens-health" },
+  { label: "Value Combos", path: "/categories/combos" },
+  { label: "Liver Care", path: "/categories/liver-care" },
+  { label: "Gut & Digestion", path: "/categories/gut-and-digestion" },
+  { label: "Skin & Allergy Care", path: "/categories/skin-and-allergy-care" },
+  { label: "Heart & Cardiovascular", path: "/categories/heart-and-cardiovascular" },
+  { label: "Immunity & Vitality", path: "/categories/immunity-and-vitality" },
+  { label: "Women's Health", path: "/categories/womens-health" },
 ];
 
 export const FOOTER_QUICK_LINKS = [
   { label: "All Products", path: "/shop" },
+  { label: "About Tatsam Ayurved", path: "/about" },
+  { label: "Wellness Journal", path: "/journal" },
   { label: "My Account", path: "/account" },
   { label: "My Orders", path: "/orders" },
   { label: "Wishlist", path: "/wishlist" },

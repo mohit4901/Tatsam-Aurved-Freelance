@@ -3,6 +3,7 @@ import { Check, ChevronDown, Search } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import ProductCard from "../components/ProductCard";
+import { trackViewItemList } from "../utils/analytics";
 
 function CustomSelect({ label, value, options, onChange, align = "left", className = "" }) {
   const [open, setOpen] = useState(false);
@@ -79,7 +80,7 @@ function CustomSelect({ label, value, options, onChange, align = "left", classNa
   );
 }
 
-export default function ShopPage() {
+export default function ShopPage({ categorySlugProp = null }) {
   const {
     route,
     navigate,
@@ -92,7 +93,7 @@ export default function ShopPage() {
     toggleWishlist,
   } = useStore();
 
-  const initialCat = route.search.get("category") || "all";
+  const initialCat = categorySlugProp || route.search.get("category") || "all";
   const initialSearch = route.search.get("search") || "";
   const initialBest = route.search.get("bestseller") === "true";
 
@@ -109,11 +110,11 @@ export default function ShopPage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    setCategory(route.search.get("category") || "all");
+    setCategory(categorySlugProp || route.search.get("category") || "all");
     setSearch(route.search.get("search") || "");
     setBestseller(route.search.get("bestseller") === "true");
     setPage(1);
-  }, [route.search]);
+  }, [categorySlugProp, route.search]);
 
   useEffect(() => {
     let active = true;
@@ -130,9 +131,11 @@ export default function ShopPage() {
       })
       .then((res) => {
         if (!active) return;
-        setItems(res.products || []);
+        const prods = res.products || [];
+        setItems(prods);
         setTotal(res.total || 0);
         setPages(res.pages || 1);
+        trackViewItemList(category === "all" ? "Shop All" : category, prods);
       })
       .catch((err) => {
         if (!active) return;
@@ -146,9 +149,69 @@ export default function ShopPage() {
     };
   }, [category, search, bestseller, sort, page]);
 
+  const activeCategoryObj =
+    category && category !== "all"
+      ? categories.find((c) => c.slug === category)
+      : null;
+
+  const isUnknownCategorySlug =
+    Boolean(categorySlugProp) && categories.length > 0 && !activeCategoryObj;
+
+  if (isUnknownCategorySlug) {
+    return (
+      <div className="bg-[#f9f9fb] min-h-[60vh] py-16 px-4 text-center">
+        <h1 className="text-2xl font-bold text-[#1e1f24]">Category Not Found (404)</h1>
+        <p className="mt-2 text-sm text-[#62636c]">
+          The Ayurvedic category &ldquo;{categorySlugProp}&rdquo; could not be found.
+        </p>
+        <a
+          href="/shop"
+          onClick={(e) => {
+            e.preventDefault();
+            navigate("/shop");
+          }}
+          className="mt-5 inline-flex items-center justify-center h-10 px-5 rounded-[4px] bg-[#75ba4b] text-white text-sm font-semibold"
+        >
+          View All Products
+        </a>
+      </div>
+    );
+  }
+
   return (
     <div className="bg-[#f9f9fb] min-h-[75vh] py-8 md:py-12 px-4 lg:px-14">
       <div className="max-w-[1358px] mx-auto">
+        {/* Crawlable Breadcrumbs */}
+        <nav aria-label="Breadcrumb" className="text-xs text-[#62636c] mb-3 flex items-center gap-1.5">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/");
+            }}
+            className="hover:text-[#1e1f24]"
+          >
+            Home
+          </a>
+          <span>/</span>
+          <a
+            href="/shop"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/shop");
+            }}
+            className="hover:text-[#1e1f24]"
+          >
+            Shop
+          </a>
+          {activeCategoryObj && (
+            <>
+              <span>/</span>
+              <span className="text-[#1e1f24] font-medium">{activeCategoryObj.name}</span>
+            </>
+          )}
+        </nav>
+
         {/* Header & Search */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-[#d8d9e0]">
           <div>
@@ -156,8 +219,17 @@ export default function ShopPage() {
               TATSAM AYURVED STORE
             </p>
             <h1 className="mt-1 text-2xl md:text-4xl font-bold text-[#1e1f24]">
-              All Ayurvedic Remedies ({total})
+              {activeCategoryObj
+                ? `${activeCategoryObj.name} (${total})`
+                : bestseller
+                ? `Bestselling Formulations (${total})`
+                : `All Ayurvedic Remedies (${total})`}
             </h1>
+            {activeCategoryObj?.description && (
+              <p className="mt-1.5 text-sm text-[#515151] max-w-[680px]">
+                {activeCategoryObj.description}
+              </p>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full md:w-auto">

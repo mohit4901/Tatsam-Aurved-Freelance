@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api, getCustomerToken, setCustomerToken } from "../services/api";
 import businessConfigFallback from "../config/business.config.json";
+import { trackAddToCart } from "../utils/analytics";
 
 const StoreContext = createContext(null);
 const CART_STORAGE_KEY = "tatsam_cart_v1";
@@ -168,6 +169,7 @@ export function StoreProvider({ children }) {
         },
       ];
     });
+    trackAddToCart(product, quantity, activeVariant.salePrice ?? product.salePrice);
   }, []);
 
   const incrementQty = useCallback((lineKey) => {

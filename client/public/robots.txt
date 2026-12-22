@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Allow: /categories/
+Allow: /products/
+Allow: /journal/
+Disallow: /api/
+Disallow: /admin
+Disallow: /checkout
+Disallow: /account
+Disallow: /orders
+Disallow: /wishlist
+Disallow: /cart
+
+Sitemap: https://tatsamaurveda.com/sitemap.xml

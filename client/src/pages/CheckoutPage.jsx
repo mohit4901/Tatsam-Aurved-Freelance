@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CheckCircle2, Lock, MapPin, ShieldCheck } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
+import { trackBeginCheckout, trackPurchase } from "../utils/analytics";
 
 function loadRazorpayScript() {
   return new Promise((resolve) => {
@@ -163,6 +164,8 @@ export default function CheckoutPage() {
         throw new Error("Online payment gateway is currently unavailable. Please try again shortly.");
       }
 
+      trackBeginCheckout(cart, totals.totalAmount);
+
       // Razorpay verified prepaid flow (orders are confirmed strictly after payment capture)
       const rpOrder = await api.createRazorpayOrder({ items: itemsPayload });
       const loaded = await loadRazorpayScript();
@@ -195,6 +198,7 @@ export default function CheckoutPage() {
               response.razorpay_order_id
             );
             clearCart();
+            trackPurchase(verifyRes.order);
             setConfirmedOrder(verifyRes.order);
           } catch (vErr) {
             setError(vErr.message);

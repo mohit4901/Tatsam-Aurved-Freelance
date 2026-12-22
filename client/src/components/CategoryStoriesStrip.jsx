@@ -57,13 +57,18 @@ export default function CategoryStoriesStrip() {
   const activeCat = route?.search?.get("category") || "";
   const isBestseller = route?.search?.get("bestseller") === "true";
 
-  const handleTap = (slug) => {
-    if (slug === "bestseller") navigate("/shop?bestseller=true");
-    else navigate(`/shop?category=${slug}`);
+  const getHref = (slug) =>
+    slug === "bestseller" ? "/shop?bestseller=true" : `/categories/${slug}`;
+
+  const handleTap = (e, slug) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      navigate(getHref(slug));
+    }
   };
 
   return (
-    <div className="w-full bg-white border-b border-[#efefef]">
+    <nav aria-label="Shop by Category" className="w-full bg-white border-b border-[#efefef]">
       <div className="max-w-[1358px] mx-auto px-3 sm:px-4 lg:px-14 py-2.5 sm:py-3 flex items-start justify-start lg:justify-center gap-3.5 sm:gap-5 overflow-x-auto no-scrollbar">
         {STORY_ITEMS.map((item, idx) => {
           const isActive =
@@ -72,10 +77,10 @@ export default function CategoryStoriesStrip() {
             (route.pathname === "/" && idx === 0 && !activeCat);
 
           return (
-            <button
+            <a
               key={item.slug}
-              type="button"
-              onClick={() => handleTap(item.slug)}
+              href={getHref(item.slug)}
+              onClick={(e) => handleTap(e, item.slug)}
               className={`group flex flex-col items-center shrink-0 w-[64px] sm:w-[76px] pb-1.5 border-b-2 transition-colors ${
                 isActive ? "border-[#75ba4b]" : "border-transparent hover:border-[#75ba4b]/40"
               }`}
@@ -87,7 +92,7 @@ export default function CategoryStoriesStrip() {
               >
                 <img
                   src={optimizeImageUrl(item.image, { width: 160 })}
-                  alt={item.label}
+                  alt={`${item.label} category — Tatsam Ayurved`}
                   width={56}
                   height={56}
                   loading="eager"
@@ -102,10 +107,10 @@ export default function CategoryStoriesStrip() {
               >
                 {item.label}
               </span>
-            </button>
+            </a>
           );
         })}
       </div>
-    </div>
+    </nav>
   );
 }

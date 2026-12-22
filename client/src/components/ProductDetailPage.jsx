@@ -11,6 +11,7 @@ import {
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
+import { trackViewItem } from "../utils/analytics";
 
 const ACCORDION_SECTIONS = [
   { key: "benefits", label: "Benefits" },
@@ -60,6 +61,7 @@ export default function ProductDetailPage({ slug }) {
         if (!active) return;
         setProduct(res.product);
         setRelated(res.related || []);
+        trackViewItem(res.product);
         requestAnimationFrame(() => {
           window.scrollTo({ top: 0, left: 0, behavior: "instant" });
           document.documentElement.scrollTop = 0;
@@ -184,17 +186,31 @@ export default function ProductDetailPage({ slug }) {
           <span>Back to Shop</span>
         </button>
         <div className="text-xs text-[#62636c] hidden sm:flex items-center gap-1.5">
-          <button type="button" onClick={() => navigate("/")} className="hover:text-[#1e1f24]">
+          <a
+            href="/"
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                navigate("/");
+              }
+            }}
+            className="hover:text-[#1e1f24]"
+          >
             Home
-          </button>
+          </a>
           <span>/</span>
-          <button
-            type="button"
-            onClick={() => navigate(`/shop?category=${product.categorySlug}`)}
+          <a
+            href={`/categories/${product.categorySlug}`}
+            onClick={(e) => {
+              if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                e.preventDefault();
+                navigate(`/categories/${product.categorySlug}`);
+              }
+            }}
             className="hover:text-[#1e1f24]"
           >
             {product.categoryName}
-          </button>
+          </a>
           <span>/</span>
           <span className="text-[#1e1f24] font-medium truncate max-w-[260px]">
             {product.name}

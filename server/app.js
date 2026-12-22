@@ -15,6 +15,13 @@ import catalogRoutes from "./routes/catalog.js";
 import authRoutes from "./routes/auth.js";
 import orderRoutes from "./routes/orders.js";
 import adminRoutes from "./routes/admin.js";
+import {
+  generateMerchantFeedXml,
+  generateRobotsTxt,
+  generateSitemapXml,
+  injectSeoIntoHtml,
+  resolvePageSeo,
+} from "./services/seoService.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const defaultDistDir = path.resolve(__dirname, "../client/dist");
@@ -27,6 +34,21 @@ export function createApp({ distDir = defaultDistDir } = {}) {
 
   app.use(securityHeaders);
   app.use(compression({ threshold: 1024 }));
+
+  // Enforce canonical HTTPS & non-www 301 redirect in production / canonical host matching
+  app.use((req, res, next) => {
+    const rawHost = String(req.headers["x-forwarded-host"] || req.headers.host || "").toLowerCase();
+    const cleanHost = rawHost.split(",")[0].split(":")[0].trim();
+    const proto = String(req.headers["x-forwarded-proto"] || "").toLowerCase();
+    if (ENV.IS_PROD && proto === "http" && cleanHost && !cleanHost.includes("localhost")) {
+      return res.redirect(301, `${ENV.PUBLIC_SITE_URL}${req.originalUrl}`);
+    }
+    if (cleanHost.startsWith("www.") && !cleanHost.includes("localhost")) {
+      const targetOrigin = ENV.PUBLIC_SITE_URL || `https://${cleanHost.replace(/^www\./, "")}`;
+      return res.redirect(301, `${targetOrigin}${req.originalUrl}`);
+    }
+    return next();
+  });
 
   app.use(
     cors({
@@ -78,7 +100,39 @@ export function createApp({ distDir = defaultDistDir } = {}) {
   app.use("/api/orders", orderRoutes);
   app.use("/api/admin", adminRoutes);
 
+  // Crawlability, dynamic XML sitemap & Google Merchant Center product feed
+  app.get("/robots.txt", (req, res) => {
+    res.setHeader("Content-Type", "text/plain; charset=utf-8");
+    res.setHeader("Cache-Control", "public, max-age=3600");
+    return res.send(generateRobotsTxt(req));
+  });
+
+  app.get("/sitemap.xml", async (req, res, next) => {
+    try {
+      const xml = await generateSitemapXml(req);
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+      return res.send(xml);
+    } catch (err) {
+      return next(err);
+    }
+  });
+
+  app.get("/feeds/google-merchant-center.xml", async (req, res, next) => {
+    try {
+      const xml = await generateMerchantFeedXml(req);
+      res.setHeader("Content-Type", "application/xml; charset=utf-8");
+      res.setHeader("Cache-Control", "public, max-age=300, stale-while-revalidate=600");
+      return res.send(xml);
+    } catch (err) {
+      return next(err);
+    }
+  });
+
   if (fs.existsSync(distDir)) {
+    const indexPath = path.join(distDir, "index.html");
+    const templateHtml = fs.existsSync(indexPath) ? fs.readFileSync(indexPath, "utf8") : "";
+
     app.use(
       "/assets",
       express.static(path.join(distDir, "assets"), {
@@ -92,11 +146,28 @@ export function createApp({ distDir = defaultDistDir } = {}) {
         maxAge: "30d",
       })
     );
-    app.use(express.static(distDir, { maxAge: "1d" }));
+    app.use(express.static(distDir, { maxAge: "1d", index: false }));
 
-    app.get(/^(?!\/api).*/, (_req, res) => {
-      res.setHeader("Cache-Control", "no-cache");
-      res.sendFile(path.join(distDir, "index.html"));
+    app.get(/^(?!\/api).*/, async (req, res, next) => {
+      try {
+        if (!templateHtml) {
+          return res.status(404).send("Storefront build not found");
+        }
+        const seo = await resolvePageSeo({
+          pathname: req.path,
+          query: req.query,
+          req,
+        });
+        if (seo.robots && seo.robots.includes("noindex")) {
+          res.setHeader("X-Robots-Tag", seo.robots);
+        }
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.setHeader("Cache-Control", "no-cache");
+        const rendered = injectSeoIntoHtml(templateHtml, seo);
+        return res.status(seo.status || 200).send(rendered);
+      } catch (err) {
+        return next(err);
+      }
     });
   } else {
     app.get("/", (_req, res) => {

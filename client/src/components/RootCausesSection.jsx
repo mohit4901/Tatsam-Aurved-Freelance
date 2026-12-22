@@ -64,9 +64,9 @@ export default function RootCausesSection() {
       className="w-full bg-white py-12 md:py-20 px-4 lg:px-14 overflow-hidden"
     >
       <div className="max-w-[1358px] mx-auto">
-        <h2 className="text-[24px] leading-[28px] md:text-[42px] md:leading-[50px] xl:text-[52px] xl:leading-[60px] font-bold tracking-[-0.4px] text-[#1e1f24] text-center md:text-left max-w-[860px] mx-auto md:mx-0">
+        <h1 className="text-[24px] leading-[28px] md:text-[42px] md:leading-[50px] xl:text-[52px] xl:leading-[60px] font-bold tracking-[-0.4px] text-[#1e1f24] text-center md:text-left max-w-[860px] mx-auto md:mx-0">
           Six Everyday Wellness Areas. Which One Needs Care?
-        </h2>
+        </h1>
 
         {/* Desktop 3-Column Interactive Animated Wheel */}
         <div className="hidden lg:flex items-center justify-between mt-12 xl:mt-14">
