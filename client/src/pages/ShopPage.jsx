@@ -84,6 +84,7 @@ export default function ShopPage({ categorySlugProp = null }) {
   const {
     route,
     navigate,
+    products: storeProducts,
     categories,
     addToCart,
     incrementQty,
@@ -103,10 +104,38 @@ export default function ShopPage({ categorySlugProp = null }) {
   const [sort, setSort] = useState("featured");
   const [page, setPage] = useState(1);
 
-  const [items, setItems] = useState([]);
-  const [total, setTotal] = useState(0);
-  const [pages, setPages] = useState(1);
-  const [loading, setLoading] = useState(true);
+  const computeLocalMatch = (list, cat, qStr, best, sortBy, pg) => {
+    let filtered = (list || []).filter((p) => p.isActive !== false);
+    if (cat && cat !== "all") filtered = filtered.filter((p) => p.categorySlug === cat);
+    if (best) filtered = filtered.filter((p) => p.isBestseller);
+    if (qStr) {
+      const q = qStr.toLowerCase();
+      filtered = filtered.filter(
+        (p) =>
+          p.name?.toLowerCase().includes(q) ||
+          p.shortDescription?.toLowerCase().includes(q) ||
+          p.categoryName?.toLowerCase().includes(q)
+      );
+    }
+    if (sortBy === "price-asc") filtered.sort((a, b) => a.salePrice - b.salePrice);
+    else if (sortBy === "price-desc") filtered.sort((a, b) => b.salePrice - a.salePrice);
+    else if (sortBy === "discount") filtered.sort((a, b) => b.discountPercentage - a.discountPercentage);
+    return {
+      slice: filtered.slice((pg - 1) * 12, pg * 12),
+      totalCount: filtered.length,
+      pageCount: Math.max(1, Math.ceil(filtered.length / 12)),
+    };
+  };
+
+  const preloadedMatch =
+    storeProducts.length > 0
+      ? computeLocalMatch(storeProducts, initialCat, initialSearch, initialBest, "featured", 1)
+      : null;
+
+  const [items, setItems] = useState(preloadedMatch ? preloadedMatch.slice : []);
+  const [total, setTotal] = useState(preloadedMatch ? preloadedMatch.totalCount : 0);
+  const [pages, setPages] = useState(preloadedMatch ? preloadedMatch.pageCount : 1);
+  const [loading, setLoading] = useState(!preloadedMatch);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -118,7 +147,18 @@ export default function ShopPage({ categorySlugProp = null }) {
 
   useEffect(() => {
     let active = true;
-    setLoading(true);
+    const localSnapshot =
+      storeProducts.length > 0
+        ? computeLocalMatch(storeProducts, category, search, bestseller, sort, page)
+        : null;
+    if (localSnapshot) {
+      setItems(localSnapshot.slice);
+      setTotal(localSnapshot.totalCount);
+      setPages(localSnapshot.pageCount);
+      setLoading(false);
+    } else {
+      setLoading(true);
+    }
     setError("");
     api
       .getProducts({
@@ -139,7 +179,7 @@ export default function ShopPage({ categorySlugProp = null }) {
       })
       .catch((err) => {
         if (!active) return;
-        setError(err.message);
+        if (!localSnapshot) setError(err.message);
       })
       .finally(() => {
         if (active) setLoading(false);
@@ -147,7 +187,7 @@ export default function ShopPage({ categorySlugProp = null }) {
     return () => {
       active = false;
     };
-  }, [category, search, bestseller, sort, page]);
+  }, [category, search, bestseller, sort, page, storeProducts]);
 
   const activeCategoryObj =
     category && category !== "all"

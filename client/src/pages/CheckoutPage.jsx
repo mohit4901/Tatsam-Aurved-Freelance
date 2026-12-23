@@ -40,7 +40,8 @@ export default function CheckoutPage() {
     pincode: "",
   });
   const [useNewAddress, setUseNewAddress] = useState(true);
-  const [razorpayConfigured, setRazorpayConfigured] = useState(false);
+  const [razorpayConfigured, setRazorpayConfigured] = useState(true);
+  const [healthChecked, setHealthChecked] = useState(false);
 
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -52,10 +53,17 @@ export default function CheckoutPage() {
   );
 
   useEffect(() => {
+    loadRazorpayScript();
     api
       .getHealth()
-      .then((h) => setRazorpayConfigured(Boolean(h.razorpayConfigured)))
-      .catch(() => setRazorpayConfigured(false));
+      .then((h) => {
+        setRazorpayConfigured(Boolean(h.razorpayConfigured));
+        setHealthChecked(true);
+      })
+      .catch(() => {
+        setRazorpayConfigured(false);
+        setHealthChecked(true);
+      });
   }, []);
 
   useEffect(() => {
@@ -395,7 +403,7 @@ export default function CheckoutPage() {
 
           <button
             type="submit"
-            disabled={submitting || !razorpayConfigured}
+            disabled={submitting || (healthChecked && !razorpayConfigured)}
             className="w-full h-12 rounded-[4px] bg-[#ffd816] text-[#1e1f24] text-sm sm:text-base font-semibold hover:opacity-90 disabled:opacity-60"
           >
             {submitting

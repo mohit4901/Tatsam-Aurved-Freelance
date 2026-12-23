@@ -50,6 +50,12 @@ export default function ProductDetailPage({ slug }) {
   const [expandedHerb, setExpandedHerb] = useState(null);
 
   useEffect(() => {
+    // Pre-warm CheckoutPage chunk & health check so "Buy Now" opens instantly
+    import("../pages/CheckoutPage").catch(() => {});
+    api.getHealth().catch(() => {});
+  }, []);
+
+  useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     document.documentElement.scrollTop = 0;
     document.body.scrollTop = 0;

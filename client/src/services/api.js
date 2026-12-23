@@ -66,7 +66,7 @@ async function request(path, options = {}, { withAuth = true, cachePublic = fals
 }
 
 export const api = {
-  getHealth: () => request("/api/health", {}, { withAuth: false }),
+  getHealth: () => request("/api/health", {}, { withAuth: false, cachePublic: true }),
   getBusinessConfig: () => request("/api/config/business", {}, { withAuth: false, cachePublic: true }),
   getCategories: () => request("/api/categories", {}, { withAuth: false, cachePublic: true }),
   getProducts: (params = {}) => {

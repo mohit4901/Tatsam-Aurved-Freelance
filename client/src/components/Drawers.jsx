@@ -52,6 +52,13 @@ export default function Drawers() {
   }, [isSearchOpen]);
 
   useEffect(() => {
+    if (isCartOpen) {
+      import("../pages/CheckoutPage").catch(() => {});
+      api.getHealth().catch(() => {});
+    }
+  }, [isCartOpen]);
+
+  useEffect(() => {
     document.body.style.overflow = isSearchOpen || isCartOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
