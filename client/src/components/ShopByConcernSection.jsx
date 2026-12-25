@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
 
@@ -42,6 +44,7 @@ const CONCERN_CARDS = [
 
 export default function ShopByConcernSection() {
   const { navigate } = useStore();
+  const trackRef = useRef(null);
 
   const go = (e, to) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -50,17 +53,48 @@ export default function ShopByConcernSection() {
     }
   };
 
+  const scrollTrack = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(240, Math.round(el.clientWidth * 0.75));
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
   return (
     <section
       id="shop-by-concern"
       className="w-full bg-[#f4f7ef] py-9 md:py-14 px-4 lg:px-14"
     >
       <div className="max-w-[1358px] mx-auto">
-        <h2 className="text-[22px] leading-[28px] sm:text-[30px] sm:leading-[38px] md:text-[34px] md:leading-[42px] font-bold tracking-[-0.3px] text-[#1e1f24] text-center">
-          Shop by Concern
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <div className="hidden sm:block w-[76px]" aria-hidden="true" />
+          <h2 className="text-[22px] leading-[28px] sm:text-[30px] sm:leading-[38px] md:text-[34px] md:leading-[42px] font-bold tracking-[-0.3px] text-[#1e1f24] text-center flex-1">
+            Shop by Concern
+          </h2>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollTrack(-1)}
+              aria-label="Scroll concerns left"
+              className="w-9 h-9 rounded-full border border-[#d4dfc7] bg-white text-[#1e1f24] hover:border-[#2e6b21] hover:text-[#2e6b21] flex items-center justify-center shadow-xs transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack(1)}
+              aria-label="Scroll concerns right"
+              className="w-9 h-9 rounded-full border border-[#d4dfc7] bg-white text-[#1e1f24] hover:border-[#2e6b21] hover:text-[#2e6b21] flex items-center justify-center shadow-xs transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
 
-        <div className="mt-6 md:mt-8 grid grid-flow-col auto-cols-[140px] sm:auto-cols-[175px] lg:grid-flow-row lg:grid-cols-6 gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar pb-1">
+        <div
+          ref={trackRef}
+          className="mt-6 md:mt-8 grid grid-flow-col auto-cols-[144px] sm:auto-cols-[185px] lg:auto-cols-[calc((100%-64px)/5)] gap-3.5 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-1"
+        >
           {CONCERN_CARDS.map((card) => (
             <a
               key={card.title}

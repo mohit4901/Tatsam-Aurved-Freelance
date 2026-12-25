@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
 import { ArrowRightIcon } from "./Icons";
@@ -62,11 +63,14 @@ const CURATED_TABS = [
 ];
 
 export default function CuratedShowcaseSection() {
-  const [activeId, setActiveId] = useState(CURATED_TABS[0].id);
+  const [activeIndex, setActiveIndex] = useState(0);
   const { navigate } = useStore();
 
-  const current =
-    CURATED_TABS.find((t) => t.id === activeId) || CURATED_TABS[0];
+  const current = CURATED_TABS[activeIndex] || CURATED_TABS[0];
+
+  const stepCollection = (dir) => {
+    setActiveIndex((prev) => (prev + dir + CURATED_TABS.length) % CURATED_TABS.length);
+  };
 
   const go = (e, to) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -91,15 +95,15 @@ export default function CuratedShowcaseSection() {
           role="tablist"
           aria-label="Curated collections"
         >
-          {CURATED_TABS.map((tab) => {
-            const isActive = tab.id === current.id;
+          {CURATED_TABS.map((tab, idx) => {
+            const isActive = idx === activeIndex;
             return (
               <button
                 key={tab.id}
                 type="button"
                 role="tab"
                 aria-selected={isActive}
-                onClick={() => setActiveId(tab.id)}
+                onClick={() => setActiveIndex(idx)}
                 className={`shrink-0 rounded-full flex items-center gap-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 whitespace-nowrap ${
                   isActive
                     ? "bg-gradient-to-r from-[#1d5419] to-[#69b53f] text-white pl-1.5 pr-5 py-1.5 shadow-[0_6px_16px_rgba(34,88,36,0.22)]"
@@ -121,25 +125,45 @@ export default function CuratedShowcaseSection() {
           })}
         </div>
 
-        {/* Showcase Banner Card */}
-        <a
-          key={current.id}
-          href={current.href}
-          onClick={(e) => go(e, current.href)}
-          className="group block mt-4 md:mt-6 rounded-[16px] overflow-hidden bg-white border border-[#e0ead4] shadow-[0_8px_24px_rgba(30,31,36,0.08)] animate-fade-slide"
-        >
-          <div className="relative w-full aspect-[16/9] max-h-[420px] overflow-hidden bg-[#e7f0dc]">
-            <img
-              src={optimizeImageUrl(current.bannerImage, { width: 1100 })}
-              alt={current.collectionTitle}
-              width={1100}
-              height={619}
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-        </a>
+        {/* Showcase Banner Card with Left/Right Arrows */}
+        <div className="relative mt-4 md:mt-6">
+          <a
+            key={current.id}
+            href={current.href}
+            onClick={(e) => go(e, current.href)}
+            className="group block rounded-[16px] overflow-hidden bg-white border border-[#e0ead4] shadow-[0_8px_24px_rgba(30,31,36,0.08)] animate-fade-slide"
+          >
+            <div className="relative w-full aspect-[16/9] max-h-[420px] overflow-hidden bg-[#e7f0dc]">
+              <img
+                src={optimizeImageUrl(current.bannerImage, { width: 1100 })}
+                alt={current.collectionTitle}
+                width={1100}
+                height={619}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+              />
+            </div>
+          </a>
+
+          <button
+            type="button"
+            onClick={() => stepCollection(-1)}
+            aria-label="Previous curated collection"
+            className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 text-[#1e1f24] hover:bg-white hover:text-[#225824] shadow-[0_4px_14px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform hover:scale-105"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => stepCollection(1)}
+            aria-label="Next curated collection"
+            className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/95 text-[#1e1f24] hover:bg-white hover:text-[#225824] shadow-[0_4px_14px_rgba(0,0,0,0.16)] flex items-center justify-center transition-transform hover:scale-105"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        </div>
 
         {/* Collection Info Row */}
         <div className="mt-3.5 px-1 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">

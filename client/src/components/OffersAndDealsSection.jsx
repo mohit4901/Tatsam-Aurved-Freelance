@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
 import { ArrowRightIcon } from "./Icons";
@@ -55,6 +57,7 @@ const DEAL_CARDS = [
 
 export default function OffersAndDealsSection() {
   const { navigate } = useStore();
+  const trackRef = useRef(null);
 
   const go = (e, to) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -63,30 +66,61 @@ export default function OffersAndDealsSection() {
     }
   };
 
+  const scrollTrack = (dir) => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = Math.max(300, Math.round(el.clientWidth * 0.85));
+    el.scrollBy({ left: dir * step, behavior: "smooth" });
+  };
+
   return (
     <section
       id="offers-deals"
       className="w-full bg-white py-9 md:py-14 px-4 lg:px-14"
     >
       <div className="max-w-[1358px] mx-auto">
-        <h2 className="text-[24px] leading-[30px] sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.3px] text-[#1e1f24] text-center">
-          Our{" "}
-          <span className="font-serif italic font-semibold text-[#2e6b21]">
-            Offers
-          </span>{" "}
-          and{" "}
-          <span className="font-serif italic font-semibold text-[#2e6b21]">
-            Deals
-          </span>
-        </h2>
+        <div className="flex items-center justify-between gap-3">
+          <div className="hidden sm:block w-[76px]" aria-hidden="true" />
+          <h2 className="text-[24px] leading-[30px] sm:text-[32px] sm:leading-[40px] font-bold tracking-[-0.3px] text-[#1e1f24] text-center flex-1">
+            Our{" "}
+            <span className="font-serif italic font-semibold text-[#2e6b21]">
+              Offers
+            </span>{" "}
+            and{" "}
+            <span className="font-serif italic font-semibold text-[#2e6b21]">
+              Deals
+            </span>
+          </h2>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollTrack(-1)}
+              aria-label="Scroll offers left"
+              className="w-9 h-9 rounded-full border border-[#d8d9e0] bg-white text-[#1e1f24] hover:border-[#2e6b21] hover:text-[#2e6b21] flex items-center justify-center shadow-xs transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollTrack(1)}
+              aria-label="Scroll offers right"
+              className="w-9 h-9 rounded-full border border-[#d8d9e0] bg-white text-[#1e1f24] hover:border-[#2e6b21] hover:text-[#2e6b21] flex items-center justify-center shadow-xs transition-colors"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
 
-        <div className="mt-6 md:mt-8 flex lg:grid lg:grid-cols-2 gap-4 md:gap-6 overflow-x-auto no-scrollbar pb-2 snap-x snap-mandatory">
+        <div
+          ref={trackRef}
+          className="mt-6 md:mt-8 flex gap-4 md:gap-5 overflow-x-auto no-scrollbar scroll-smooth snap-x snap-mandatory pb-2"
+        >
           {DEAL_CARDS.map((deal) => (
             <a
               key={deal.id}
               href={deal.href}
               onClick={(e) => go(e, deal.href)}
-              className="group snap-start shrink-0 w-[90%] sm:w-[440px] lg:w-auto rounded-[16px] overflow-hidden border border-[#e7eadf] bg-gradient-to-br from-[#f8f5ec] via-[#fdfcf8] to-[#eef5e6] shadow-[0_8px_24px_rgba(30,31,36,0.06)] hover:shadow-[0_12px_30px_rgba(54,133,27,0.13)] transition-all duration-200 flex flex-col justify-between"
+              className="group snap-start shrink-0 w-[88%] sm:w-[440px] lg:w-[calc(50%-10px)] rounded-[16px] overflow-hidden border border-[#e7eadf] bg-gradient-to-br from-[#f8f5ec] via-[#fdfcf8] to-[#eef5e6] shadow-[0_8px_24px_rgba(30,31,36,0.06)] hover:shadow-[0_12px_30px_rgba(54,133,27,0.13)] transition-all duration-200 flex flex-col justify-between"
             >
               <div className="px-4 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-3">
                 <div className="min-w-0 flex-1">
@@ -104,7 +138,7 @@ export default function OffersAndDealsSection() {
                   </p>
                 </div>
 
-                <div className="w-[124px] h-[118px] sm:w-[165px] sm:h-[145px] shrink-0 rounded-[12px] overflow-hidden bg-white/80 border border-[#e4ecd9] shadow-sm">
+                <div className="w-[120px] h-[114px] sm:w-[165px] sm:h-[145px] shrink-0 rounded-[12px] overflow-hidden bg-white/80 border border-[#e4ecd9] shadow-sm">
                   <img
                     src={optimizeImageUrl(deal.image, { width: 420 })}
                     alt={deal.eyebrow}
