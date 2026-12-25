@@ -38,13 +38,13 @@ export default function WhatsAppBot() {
     message.trim() || QUICK_TOPICS[0]
   )}`;
 
-  // Clear fixed bottom Add to Cart / Buy Now bar on BOTH mobile and desktop product pages
+  // Clear fixed bottom Add to Cart / Buy Now bar and mobile bottom nav cleanly
   const isPdp = route.pathname.startsWith("/products/");
 
   return (
     <div
       className={`fixed right-4 sm:right-6 z-30 flex flex-col items-end ${
-        isPdp ? "bottom-[86px]" : "bottom-4 sm:bottom-5"
+        isPdp ? "bottom-[86px]" : "bottom-[72px] lg:bottom-5"
       }`}
     >
       {open && (

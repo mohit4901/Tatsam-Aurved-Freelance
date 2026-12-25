@@ -20,7 +20,7 @@ export default function Footer() {
     businessConfig?.supportHours || "Monday to Saturday, 10 am to 6 pm";
 
   return (
-    <footer className="w-full bg-[#1e1f24] text-white pt-10 md:pt-14 pb-8 px-4 lg:px-14">
+    <footer className="w-full bg-[#1e1f24] text-white pt-10 md:pt-14 pb-24 lg:pb-8 px-4 lg:px-14">
       <div className="max-w-[1358px] mx-auto">
         {/* Top 3 Service Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">

@@ -3,9 +3,15 @@ import { StoreProvider, useStore } from "./context/StoreContext";
 import Header from "./components/Header";
 import CategoryStoriesStrip from "./components/CategoryStoriesStrip";
 import HeroSection from "./components/HeroSection";
+import IconicBrandsSection from "./components/IconicBrandsSection";
+import OffersAndDealsSection from "./components/OffersAndDealsSection";
 import RootCausesSection from "./components/RootCausesSection";
-import ProductCarouselSection from "./components/ProductCarouselSection";
 import ComboHighlightSection from "./components/ComboHighlightSection";
+import MissionTrustGridSection from "./components/MissionTrustGridSection";
+import ShopByConcernSection from "./components/ShopByConcernSection";
+import ProductCarouselSection from "./components/ProductCarouselSection";
+import QualityPromiseSection from "./components/QualityPromiseSection";
+import CuratedShowcaseSection from "./components/CuratedShowcaseSection";
 import ComparisonFactorySection from "./components/ComparisonFactorySection";
 import ScienceStatsSection from "./components/ScienceStatsSection";
 import JourneyTimelineSection from "./components/JourneyTimelineSection";
@@ -14,6 +20,7 @@ import FaqSection from "./components/FaqSection";
 import TrustAppBanner from "./components/TrustAppBanner";
 import MarqueeStrip from "./components/MarqueeStrip";
 import WhatsAppBot from "./components/WhatsAppBot";
+import MobileBottomNav from "./components/MobileBottomNav";
 import Footer from "./components/Footer";
 import SeoManager from "./components/SeoManager";
 import { initAnalytics } from "./utils/analytics";
@@ -75,9 +82,15 @@ function MainContent() {
         <>
           <CategoryStoriesStrip />
           <HeroSection />
+          <IconicBrandsSection />
+          <OffersAndDealsSection />
           <RootCausesSection />
           <ComboHighlightSection />
+          <MissionTrustGridSection />
+          <ShopByConcernSection />
           <ProductCarouselSection />
+          <QualityPromiseSection />
+          <CuratedShowcaseSection />
           <ComparisonFactorySection />
           <ScienceStatsSection />
           <JourneyTimelineSection />
@@ -159,6 +172,7 @@ function MainContent() {
       </main>
       <Footer />
       <WhatsAppBot />
+      <MobileBottomNav />
       <Suspense fallback={null}>
         <Drawers />
       </Suspense>
