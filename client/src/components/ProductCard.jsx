@@ -60,6 +60,12 @@ const ProductCard = memo(function ProductCard({
   const isCombo = Boolean(product.isCombo || product.categorySlug === "combos");
   const purposeTag = getProductPurposeTag(product);
   const productHref = `/products/${product.slug}`;
+  const regularNum = Number(product.regularPrice) || 0;
+  const saleNum = Number(product.salePrice) || 0;
+  const discountPct =
+    regularNum > saleNum && regularNum > 0
+      ? Math.round(((regularNum - saleNum) / regularNum) * 100)
+      : Math.round(Number(product.discountPercentage) || 0);
 
   const handleLinkNav = (e) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -76,58 +82,71 @@ const ProductCard = memo(function ProductCard({
           : "w-[285px] md:w-[370px] shrink-0 snap-start p-4 md:p-5"
       } bg-white rounded-[8px] border border-[#e7e8ec] flex flex-col shadow-[0_4px_16px_rgba(30,31,36,0.04)] relative`}
     >
-      {isCombo && (
-        <div
-          className={`absolute z-10 inline-flex items-center gap-1 rounded-[4px] bg-[#ffd816] text-[#1e1f24] font-bold uppercase tracking-wide ${
+      <div className="relative w-full">
+        {isCombo && (
+          <div
+            className={`absolute z-10 inline-flex items-center gap-1 rounded-[4px] bg-[#ffd816] text-[#1e1f24] font-bold uppercase tracking-wide ${
+              fluid
+                ? "left-1.5 top-1.5 sm:left-2 sm:top-2 px-1.5 py-0.5 text-[9px] sm:text-[10px]"
+                : "left-2 top-2 px-2 py-0.5 text-[10px]"
+            }`}
+          >
+            <Sparkles className="w-2.5 h-2.5 text-[#36851b]" />
+            <span>Combo</span>
+          </div>
+        )}
+        {discountPct > 0 && (
+          <span
+            className={`absolute z-10 right-1.5 top-1.5 sm:right-2 sm:top-2 rounded-[5px] bg-[#c8e1aa] text-[#15240e] font-bold tracking-[0.2px] uppercase shadow-xs ${
+              fluid
+                ? "px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-[11px]"
+                : "px-2 py-0.5 text-[11px]"
+            }`}
+          >
+            {discountPct}% OFF
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={() => onToggleWishlist(product)}
+          aria-label="Toggle wishlist"
+          className={`absolute z-10 bottom-1.5 right-1.5 sm:bottom-2 sm:right-2 rounded-full bg-white/90 border border-[#e7e8ec] flex items-center justify-center text-[#1e1f24] hover:border-[#75ba4b] transition-colors shadow-xs ${
             fluid
-              ? "left-3.5 top-3.5 sm:left-6 sm:top-6 px-1.5 py-0.5 text-[9px] sm:text-[10px]"
-              : "left-6 top-6 px-2 py-0.5 text-[10px]"
+              ? "w-7 h-7 sm:w-8 sm:h-8"
+              : "w-8 h-8"
           }`}
         >
-          <Sparkles className="w-2.5 h-2.5 text-[#36851b]" />
-          <span>Combo</span>
-        </div>
-      )}
-      <button
-        type="button"
-        onClick={() => onToggleWishlist(product)}
-        aria-label="Toggle wishlist"
-        className={`absolute z-10 rounded-full bg-white/90 border border-[#e7e8ec] flex items-center justify-center text-[#1e1f24] hover:border-[#75ba4b] transition-colors ${
-          fluid
-            ? "right-3.5 top-3.5 sm:right-6 sm:top-6 w-7 h-7 sm:w-8 sm:h-8"
-            : "right-6 top-6 w-8 h-8"
-        }`}
-      >
-        <Heart
-          className={`${
-            fluid ? "w-3.5 h-3.5 sm:w-4 sm:h-4" : "w-4 h-4"
-          } ${wishlisted ? "fill-[#ef4444] text-[#ef4444]" : ""}`}
-        />
-      </button>
+          <Heart
+            className={`${
+              fluid ? "w-3.5 h-3.5 sm:w-4 sm:h-4" : "w-4 h-4"
+            } ${wishlisted ? "fill-[#ef4444] text-[#ef4444]" : ""}`}
+          />
+        </button>
 
-      <a
-        href={productHref}
-        onClick={handleLinkNav}
-        className={`${
-          fluid ? "h-[155px] sm:h-[225px] md:h-[245px]" : "h-[235px] md:h-[275px]"
-        } ${
-          isCombo ? "p-0 bg-[#daf0c6]" : fluid ? "p-2 sm:p-3 bg-[#f8faf6]" : "p-3 bg-[#f8faf6]"
-        } w-full rounded-[6px] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
-      >
-        <img
-          src={optimizeImageUrl(product.primaryImage, { width: 640 })}
-          alt={`${product.name} — ${product.categoryName} by Tatsam Ayurved`}
-          width={320}
-          height={275}
-          loading="lazy"
-          decoding="async"
-          className={
-            isCombo
-              ? "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-              : "max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
-          }
-        />
-      </a>
+        <a
+          href={productHref}
+          onClick={handleLinkNav}
+          className={`${
+            fluid ? "h-[155px] sm:h-[225px] md:h-[245px]" : "h-[235px] md:h-[275px]"
+          } ${
+            isCombo ? "p-0 bg-[#daf0c6]" : fluid ? "p-2 sm:p-3 bg-[#f8faf6]" : "p-3 bg-[#f8faf6]"
+          } w-full rounded-[6px] border border-[#efefef] overflow-hidden flex items-center justify-center group`}
+        >
+          <img
+            src={optimizeImageUrl(product.primaryImage, { width: 640 })}
+            alt={`${product.name} — ${product.categoryName} by Tatsam Ayurved`}
+            width={320}
+            height={275}
+            loading="lazy"
+            decoding="async"
+            className={
+              isCombo
+                ? "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                : "max-h-full max-w-full object-contain mix-blend-multiply transition-transform duration-300 group-hover:scale-105"
+            }
+          />
+        </a>
+      </div>
 
       <div className={`${fluid ? "mt-3 sm:mt-4" : "mt-4"} flex-1 flex flex-col min-w-0`}>
         <span
@@ -177,15 +196,6 @@ const ProductCard = memo(function ProductCard({
           >
             ₹{product.regularPrice}
           </span>
-          {product.discountPercentage > 0 && (
-            <span
-              className={`${
-                fluid ? "text-[11px] sm:text-xs" : "text-xs"
-              } font-semibold text-[#36851b]`}
-            >
-              {product.discountPercentage}% Off
-            </span>
-          )}
         </div>
 
         {/* Cream-Yellow Product Purpose / Benefit Pill (for every product) */}

@@ -103,6 +103,13 @@ export default function ComboHighlightSection() {
               .replace(/^save\s*/i, "save ")
               .trim();
 
+            const regularNum = Number(combo.regularPrice) || 0;
+            const saleNum = Number(combo.salePrice) || 0;
+            const discountPct =
+              regularNum > saleNum && regularNum > 0
+                ? Math.round(((regularNum - saleNum) / regularNum) * 100)
+                : Math.round(Number(combo.discountPercentage) || 0);
+
             return (
               <article key={combo.slug} className="flex flex-col min-w-0">
                 {/* Clean Full-Bleed Generated Combo Studio Image Frame */}
@@ -111,6 +118,11 @@ export default function ComboHighlightSection() {
                   onClick={(e) => go(e, productHref)}
                   className="group relative w-full aspect-square rounded-[12px] overflow-hidden bg-[#daf0c6] block"
                 >
+                  {discountPct > 0 && (
+                    <span className="absolute z-10 right-2 top-2 rounded-[5px] bg-[#c8e1aa] text-[#15240e] font-bold text-[10px] sm:text-[11px] px-1.5 sm:px-2 py-0.5 tracking-[0.2px] uppercase shadow-xs">
+                      {discountPct}% OFF
+                    </span>
+                  )}
                   <img
                     src={optimizeImageUrl(combo.primaryImage, { width: 520 })}
                     alt={`${combo.name} — Value Combo by Tatsam Ayurved`}
