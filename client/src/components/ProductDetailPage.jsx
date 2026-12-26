@@ -249,6 +249,11 @@ export default function ProductDetailPage({ slug }) {
         {/* Left Gallery */}
         <div>
           <div className="aspect-square w-full rounded-[8px] bg-[#f8faf6] border border-[#efefef] flex items-center justify-center p-6 md:p-10 overflow-hidden relative">
+            {discountPct > 0 && (
+              <span className="absolute left-4 top-4 z-10 rounded-[6px] bg-[#c8e1aa] text-[#15240e] text-xs md:text-sm font-bold px-2.5 py-1 tracking-[0.2px] uppercase shadow-xs">
+                {Math.round(discountPct)}% OFF
+              </span>
+            )}
             <img
               key={`${product.slug}-${activeImageIdx}`}
               src={optimizeImageUrl(gallery[activeImageIdx] || product.primaryImage, { width: 1000 })}

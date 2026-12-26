@@ -865,8 +865,15 @@ export default function App() {
                       </td>
                       <td className="p-3">{p.categoryName}</td>
                       <td className="p-3">
-                        <strong>₹{p.salePrice}</strong>{" "}
-                        <span className="line-through text-[#80828d]">₹{p.regularPrice}</span>
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <strong>₹{p.salePrice}</strong>
+                          <span className="line-through text-[#80828d]">₹{p.regularPrice}</span>
+                          {Number(p.regularPrice) > Number(p.salePrice) && (
+                            <span className="px-1.5 py-0.5 rounded bg-[#c8e1aa] text-[#15240e] text-[10px] font-bold uppercase">
+                              {Math.round(((Number(p.regularPrice) - Number(p.salePrice)) / Number(p.regularPrice)) * 100)}% OFF
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="p-3">{p.stockQuantity}</td>
                       <td className="p-3">
@@ -1879,6 +1886,16 @@ export default function App() {
                 placeholder="Sale Price"
                 className="h-10 px-3 rounded border border-[#d8d9e0]"
               />
+              <div className="sm:col-span-2 flex items-center gap-2 text-xs text-[#515151] bg-[#f6f9f2] border border-[#dbe8cc] rounded px-3 py-2">
+                <span>Auto Storefront Discount Badge:</span>
+                {Number(productModal.regularPrice) > Number(productModal.salePrice) && Number(productModal.regularPrice) > 0 ? (
+                  <span className="px-2 py-0.5 rounded bg-[#c8e1aa] text-[#15240e] font-bold uppercase">
+                    {Math.round(((Number(productModal.regularPrice) - Number(productModal.salePrice)) / Number(productModal.regularPrice)) * 100)}% OFF
+                  </span>
+                ) : (
+                  <span className="text-[#80828d] font-medium">No discount (MRP ≤ Sale Price)</span>
+                )}
+              </div>
               <input
                 type="number"
                 required
