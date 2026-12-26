@@ -6,7 +6,7 @@ const STORY_ITEMS = [
     label: "Combos",
     slug: "combos",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308392/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-2200.jpg",
   },
   {
     label: "Bestsellers",

@@ -14,7 +14,7 @@ const DEAL_CARDS = [
     ctaBar: "SHOP SKIN KIT @ ₹2,399",
     href: "/products/allerzen-complete-skin-combo",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308395/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-2399.jpg",
     barBg: "bg-[#225824]",
   },
   {
@@ -38,7 +38,7 @@ const DEAL_CARDS = [
     ctaBar: "EXPLORE WOMEN'S TRIO @ ₹2,199",
     href: "/products/luco-21-womens-wellness-combo",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308392/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-2200.jpg",
     barBg: "bg-[#365f1b]",
   },
   {
@@ -50,7 +50,7 @@ const DEAL_CARDS = [
     ctaBar: "SHOP VITALITY PACK @ ₹7,199",
     href: "/products/purush-ratna-vitality-combo",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308396/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-6199.jpg",
     barBg: "bg-[#1a4314]",
   },
 ];
