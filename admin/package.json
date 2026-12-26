@@ -18,5 +18,8 @@
     "@vitejs/plugin-react": "^4.4.1",
     "tailwindcss": "^4.1.8",
     "vite": "^6.3.5"
+  },
+  "overrides": {
+    "esbuild": "^0.28.1"
   }
 }
