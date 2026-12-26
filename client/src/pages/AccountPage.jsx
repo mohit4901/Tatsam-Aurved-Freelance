@@ -179,8 +179,8 @@ export default function AccountPage({ initialTab = "profile" }) {
               </p>
             </div>
           </div>
-          <p className="text-xs text-[#515151]">
-            10 Coins = ₹1 • &lt;₹1,000 → 100 coins • ₹1,000+ → 200 • ₹2,000+ → 300 (+100 per ₹1,000)
+          <p className="text-xs font-semibold text-[#515151]">
+            10 Coins = ₹1
           </p>
         </div>
 
