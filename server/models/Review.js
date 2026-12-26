@@ -10,7 +10,7 @@ const reviewSchema = new mongoose.Schema(
     title: { type: String, default: "", trim: true, maxlength: 120 },
     comment: { type: String, required: true, trim: true, maxlength: 1200 },
     verifiedPurchase: { type: Boolean, default: false },
-    isApproved: { type: Boolean, default: true },
+    isApproved: { type: Boolean, default: false },
   },
   { timestamps: true }
 );

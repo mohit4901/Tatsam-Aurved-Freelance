@@ -85,7 +85,7 @@ export const reviewService = {
           title,
           comment,
           verifiedPurchase: Boolean(paidOrder),
-          isApproved: true,
+          isApproved: false,
         },
       },
       { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
@@ -93,7 +93,12 @@ export const reviewService = {
 
     bumpCatalogEpoch();
     const listData = await this.listProductReviews(cleanSlug);
-    return { review, ...listData };
+    return {
+      review,
+      pendingApproval: true,
+      message: "Thank you! Your review has been submitted for approval.",
+      ...listData,
+    };
   },
 
   async listAllReviewsAdmin() {

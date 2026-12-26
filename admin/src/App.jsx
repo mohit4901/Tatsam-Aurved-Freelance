@@ -1863,10 +1863,10 @@ export default function App() {
                             className={`px-2 py-0.5 rounded text-[10px] font-bold ${
                               r.isApproved
                                 ? "bg-[#f2f9eb] text-[#36851b]"
-                                : "bg-gray-100 text-gray-500"
+                                : "bg-[#fef7e0] text-[#7c5200]"
                             }`}
                           >
-                            {r.isApproved ? "Visible" : "Hidden"}
+                            {r.isApproved ? "Published" : "Pending"}
                           </span>
                         </td>
                         <td className="p-3">
@@ -1877,9 +1877,13 @@ export default function App() {
                                 await adminApi.toggleReview(r._id, !r.isApproved);
                                 loadTabData();
                               }}
-                              className="px-2.5 py-1 rounded border border-[#d8d9e0] hover:bg-[#f5f5f5]"
+                              className={`px-2.5 py-1 rounded border text-[11px] font-semibold ${
+                                r.isApproved
+                                  ? "border-[#d8d9e0] hover:bg-[#f5f5f5]"
+                                  : "border-[#75ba4b] bg-[#f2f9eb] text-[#36851b] hover:bg-[#dff1d2]"
+                              }`}
                             >
-                              {r.isApproved ? "Hide" : "Show"}
+                              {r.isApproved ? "Hide" : "Approve & Publish"}
                             </button>
                             <button
                               type="button"

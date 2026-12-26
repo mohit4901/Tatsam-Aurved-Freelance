@@ -76,7 +76,10 @@ export default function ProductReviewsSection({ slug, productName }) {
       setComment("");
       setRating(5);
       setShowForm(false);
-      setSuccessMsg("Thank you! Your review has been published.");
+      setSuccessMsg(
+        res.message ||
+          "Thank you! Your review has been submitted and is pending approval."
+      );
     } catch (err) {
       setError(err.message || "Could not submit review");
     } finally {
