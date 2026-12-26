@@ -29,23 +29,23 @@ export default function ComboTickerStrip() {
           {
             slug: "",
             label: "AllerZen 3-Step Skin Care Kit",
-            highlight: "Save ₹475",
-            salePrice: 1049,
-            discount: 31,
+            highlight: "Save ₹600",
+            salePrice: 2399,
+            discount: 20,
           },
           {
             slug: "",
             label: "LUCO-21 Women's Wellness Trio",
-            highlight: "Save ₹398",
-            salePrice: 949,
-            discount: 30,
+            highlight: "Save ₹550",
+            salePrice: 2199,
+            discount: 20,
           },
           {
             slug: "",
             label: "Purush Ratna Vitality Combo",
-            highlight: "Save ₹599",
-            salePrice: 1449,
-            discount: 29,
+            highlight: "Save ₹1,100",
+            salePrice: 4499,
+            discount: 20,
           },
         ];
 

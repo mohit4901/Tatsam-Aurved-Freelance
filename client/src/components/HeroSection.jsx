@@ -53,11 +53,11 @@ export default function HeroSection() {
             href="/categories/combos"
             onClick={(e) => handleLinkClick(e, "/categories/combos")}
             className="block w-1/2 h-full shrink-0"
-            aria-label="Tatsam Value Combos — 2-Pack @ ₹699, 3-in-1 Kit @ ₹949"
+            aria-label="Tatsam Value Combos — Up to 30% Off Combined MRP"
           >
             <img
               src={BRAND_ASSETS.heroBanner2}
-              alt="Tatsam Value Combos — 2-Pack @ ₹699, 3-in-1 Kit @ ₹949 — Up to 31% Off Combined MRP"
+              alt="Tatsam Value Combos — Up to 30% Off Combined MRP"
               width={1881}
               height={836}
               decoding="async"
@@ -86,7 +86,7 @@ export default function HeroSection() {
       <div className="w-full bg-[#7ecb38] text-[#14200d] py-1.5 px-3 sm:px-6 text-[10px] sm:text-xs font-semibold flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-center">
         <span>① Pick any remedy or discounted combo</span>
         <span className="hidden sm:inline">•</span>
-        <span>② Save up to 31% on Value Packs + Free Shipping &gt; ₹399</span>
+        <span>② Save up to 30% on Value Packs + Free Shipping &gt; ₹399</span>
         <span className="hidden sm:inline">•</span>
         <span>③ Fast checkout via UPI, Card or COD</span>
       </div>
