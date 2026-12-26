@@ -82,4 +82,30 @@ export const adminApi = {
     }),
   deleteReview: (id) =>
     request(`/api/admin/reviews/${id}`, { method: "DELETE" }),
+  getBackupSummary: () => request("/api/admin/backups/summary"),
+  pruneOldOrders: () =>
+    request("/api/admin/backups/prune-older-than-1y", { method: "POST" }),
+  downloadCsv: async (path, fallbackName) => {
+    const token = getAdminToken();
+    const res = await fetch(`${API_BASE}${path}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) {
+      const j = await res.json().catch(() => ({}));
+      throw new Error(j.error || `Download failed (${res.status})`);
+    }
+    const blob = await res.blob();
+    const cd = res.headers.get("Content-Disposition") || "";
+    const match = cd.match(/filename="([^"]+)"/);
+    const filename = match?.[1] || fallbackName;
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return filename;
+  },
 };

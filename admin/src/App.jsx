@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   AlertTriangle,
   Boxes,
+  Download,
   FolderTree,
   Layers,
   LayoutDashboard,
@@ -32,6 +33,7 @@ const TABS = [
   { id: "shipping", label: "Shipping", icon: Truck },
   { id: "partners", label: "Delivery Partners", icon: Users },
   { id: "reviews", label: "Reviews", icon: Star },
+  { id: "backups", label: "Backups", icon: Download },
 ];
 
 function isPaymentUnpaidOrFailed(order) {
@@ -80,6 +82,8 @@ export default function App() {
   const [shipments, setShipments] = useState([]);
   const [partners, setPartners] = useState([]);
   const [reviews, setReviews] = useState([]);
+  const [backupSummary, setBackupSummary] = useState(null);
+  const [backupMsg, setBackupMsg] = useState("");
 
   const [productModal, setProductModal] = useState(null);
   const [catForm, setCatForm] = useState({
@@ -148,6 +152,8 @@ export default function App() {
         setPartners((await adminApi.getPartners()).partners || []);
       } else if (tab === "reviews") {
         setReviews((await adminApi.getReviews()).reviews || []);
+      } else if (tab === "backups") {
+        setBackupSummary(await adminApi.getBackupSummary());
       }
     } catch (err) {
       setError(err.message);
@@ -1903,6 +1909,139 @@ export default function App() {
                 </table>
               </div>
             )}
+          </div>
+        )}
+
+        {!loading && tab === "backups" && (
+          <div className="space-y-5">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-4">
+                <p className="text-[11px] font-semibold uppercase text-[#62636c]">Total Orders in DB</p>
+                <p className="mt-1 text-2xl font-bold text-[#1e1f24]">{backupSummary?.totalOrders ?? 0}</p>
+              </div>
+              <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-4">
+                <p className="text-[11px] font-semibold uppercase text-[#62636c]">Last 1 Year Orders</p>
+                <p className="mt-1 text-2xl font-bold text-[#36851b]">{backupSummary?.recentOneYearOrders ?? 0}</p>
+              </div>
+              <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-4">
+                <p className="text-[11px] font-semibold uppercase text-[#62636c]">Older Than 1 Year</p>
+                <p className="mt-1 text-2xl font-bold text-[#b45309]">{backupSummary?.olderThanOneYear ?? 0}</p>
+              </div>
+              <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-4">
+                <p className="text-[11px] font-semibold uppercase text-[#62636c]">MongoDB Retention</p>
+                <p className="mt-1 text-lg font-bold text-[#1e1f24]">12 Months</p>
+              </div>
+            </div>
+
+            {backupMsg && (
+              <div className="p-3 rounded-[6px] bg-[#f2f9eb] border border-[#cde5b8] text-xs font-medium text-[#2f661b]">
+                {backupMsg}
+              </div>
+            )}
+
+            <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-base font-bold text-[#1e1f24]">Excel / CSV Order Backups</h2>
+                <p className="text-xs text-[#62636c] mt-0.5">
+                  Tiny UTF-8 CSV files that open directly in Microsoft Excel &amp; Google Sheets. Only the last 1 year stays in MongoDB Atlas.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      const fn = await adminApi.downloadCsv(
+                        "/api/admin/backups/yearly-csv",
+                        "tatsam-orders-last-1-year.csv"
+                      );
+                      setBackupMsg(`Downloaded ${fn} successfully.`);
+                      loadTabData();
+                    } catch (err) {
+                      setError(err.message);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 h-9 px-4 rounded bg-[#75ba4b] text-white text-xs font-semibold hover:opacity-90"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Last 1 Year (Excel)</span>
+                </button>
+                <button
+                  type="button"
+                  disabled={!backupSummary?.olderThanOneYear}
+                  onClick={async () => {
+                    if (
+                      !window.confirm(
+                        `Archive ${backupSummary.olderThanOneYear} orders older than 1 year to a backup CSV and remove them from MongoDB?`
+                      )
+                    ) {
+                      return;
+                    }
+                    try {
+                      const res = await adminApi.pruneOldOrders();
+                      setBackupMsg(res.message);
+                      loadTabData();
+                    } catch (err) {
+                      setError(err.message);
+                    }
+                  }}
+                  className="h-9 px-4 rounded border border-amber-300 bg-amber-50 text-[#92400e] text-xs font-semibold disabled:opacity-40"
+                >
+                  Archive &amp; Clean &gt;1 Year Old
+                </button>
+              </div>
+            </div>
+
+            <div className="bg-white border border-[#e7e8ec] rounded-[8px] overflow-hidden">
+              <div className="px-5 py-4 border-b border-[#efefef]">
+                <h3 className="text-sm font-bold text-[#1e1f24]">Monthly Order Breakdown</h3>
+              </div>
+              {!backupSummary?.months?.length ? (
+                <p className="p-8 text-center text-sm text-[#62636c]">
+                  No orders yet. Once orders arrive, each month&apos;s compact Excel (CSV) download will appear here.
+                </p>
+              ) : (
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#f9f9fb] text-[#62636c] border-b border-[#efefef]">
+                    <tr>
+                      <th className="p-3">Month</th>
+                      <th className="p-3">Orders</th>
+                      <th className="p-3">Revenue (INR)</th>
+                      <th className="p-3">Export</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#efefef]">
+                    {backupSummary.months.map((m) => (
+                      <tr key={m.key}>
+                        <td className="p-3 font-semibold text-[#1e1f24]">{m.key}</td>
+                        <td className="p-3">{m.orders}</td>
+                        <td className="p-3">₹{m.revenue}</td>
+                        <td className="p-3">
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              try {
+                                const fn = await adminApi.downloadCsv(
+                                  `/api/admin/backups/monthly-csv?year=${m.year}&month=${m.month}`,
+                                  `tatsam-orders-${m.key}.csv`
+                                );
+                                setBackupMsg(`Saved & downloaded ${fn}`);
+                              } catch (err) {
+                                setError(err.message);
+                              }
+                            }}
+                            className="inline-flex items-center gap-1 px-3 py-1 rounded border border-[#75ba4b] text-[#36851b] font-semibold hover:bg-[#f2f9eb]"
+                          >
+                            <Download className="w-3 h-3" />
+                            <span>Excel (CSV)</span>
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+            </div>
           </div>
         )}
       </div>

@@ -1,6 +1,7 @@
 import express from "express";
 import { adminController } from "../controllers/adminController.js";
 import { reviewService } from "../services/reviewService.js";
+import { backupService } from "../services/backupService.js";
 import { requireAdmin, requireDB, requireRole } from "../middleware/auth.js";
 import { noStoreCache } from "../middleware/cache.js";
 import { createRateLimiter } from "../middleware/rateLimit.js";
@@ -71,6 +72,49 @@ router.delete("/reviews/:id", async (req, res, next) => {
   try {
     const data = await reviewService.deleteReviewAdmin(req.params.id);
     return res.json(data);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get("/backups/summary", async (_req, res, next) => {
+  try {
+    const summary = await backupService.getSummary();
+    return res.json(summary);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get("/backups/monthly-csv", async (req, res, next) => {
+  try {
+    const nowIst = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Kolkata" }));
+    const year = Number(req.query.year) || nowIst.getFullYear();
+    const month = Number(req.query.month) || nowIst.getMonth() + 1;
+    const result = await backupService.exportMonthlyOrdersCsv({ year, month, persist: true });
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="${result.filename}"`);
+    return res.send(result.csv);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.get("/backups/yearly-csv", async (_req, res, next) => {
+  try {
+    const result = await backupService.exportLastOneYearOrdersCsv({ persist: true });
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader("Content-Disposition", `attachment; filename="${result.filename}"`);
+    return res.send(result.csv);
+  } catch (err) {
+    return next(err);
+  }
+});
+
+router.post("/backups/prune-older-than-1y", requireRole("SUPER_ADMIN"), async (_req, res, next) => {
+  try {
+    const result = await backupService.archiveAndPruneOlderThanOneYear({ days: 365 });
+    return res.json(result);
   } catch (err) {
     return next(err);
   }

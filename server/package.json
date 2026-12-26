@@ -9,6 +9,7 @@
     "build": "node --check index.js",
     "seed": "node scripts/seedProducts.js",
     "backup": "node scripts/exportBackup.js",
+    "backup:monthly": "node scripts/exportMonthlyBackup.js",
     "test": "node --test tests/*.test.js",
     "seo:generate": "node scripts/generateStaticSeoFiles.js",
     "seo:audit": "node scripts/seoAudit.js"
