@@ -67,9 +67,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "Detox • Protect • Regenerate — Ayurvedic proprietary liver care syrup (500 ml / 200 ml).",
     fullDescription:
       "Tatsam Ayurved Liv Pure DS Syrup is a 100% Ayurvedic proprietary medicine formulated with Bhringraj, Kutki, Kakamachi, Kalmegh, Arjuna, Amla, and Punarnava. It supports healthy liver function, aids natural detoxification, improves sluggish appetite and digestion, and promotes everyday energy and well-being.",
-    regularPrice: 1249,
+    regularPrice: 1999,
     salePrice: 999,
-    discountPercentage: 20,
+    discountPercentage: 50,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
@@ -79,7 +79,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797847/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-4.webp",
     ],
     variants: [
-      { label: "500 ml", sku: "TAT-LIV-500", regularPrice: 1249, salePrice: 999, stock: 80, isDefault: true },
+      { label: "500 ml", sku: "TAT-LIV-500", regularPrice: 1999, salePrice: 999, stock: 80, isDefault: true },
       { label: "200 ml", sku: "TAT-LIV-200", regularPrice: 299, salePrice: 249, stock: 60, isDefault: false },
     ],
     sizeQuantity: "500 ml",
@@ -315,9 +315,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "Exceptional strength every day — eliminate weakness with Ashwagandha, Shatavari, Gokshura & Amla.",
     fullDescription:
       "Tatsam Ayurved Immuno Plus+ Syrup (500 ml) is crafted to eliminate everyday weakness and support natural immunity, strength, and energy. Powered by Ashwagandha, Shatavari, Gokshura, and Amla.",
-    regularPrice: 1899,
-    salePrice: 1499,
-    discountPercentage: 21,
+    regularPrice: 2599,
+    salePrice: 1699,
+    discountPercentage: 35,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/primary.webp",
@@ -326,7 +326,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797847/tatsam-ayurved/images/products/immuno-plus-syrup/gallery-3.webp",
     ],
     variants: [
-      { label: "500 ml", sku: "TAT-IMM-500", regularPrice: 1899, salePrice: 1499, stock: 70, isDefault: true },
+      { label: "500 ml", sku: "TAT-IMM-500", regularPrice: 2599, salePrice: 1699, stock: 70, isDefault: true },
     ],
     sizeQuantity: "500 ml",
     ingredients: [
@@ -365,8 +365,8 @@ export const PRODUCTS_CATALOG = [
     fullDescription:
       "Tatsam Ayurved Relex Forte Syrup (500 ml) is formulated to support cardiovascular wellness. It strengthens heart muscles, improves blood circulation, helps maintain healthy blood pressure, and reduces stress on the heart.",
     regularPrice: 2499,
-    salePrice: 1999,
-    discountPercentage: 20,
+    salePrice: 1699,
+    discountPercentage: 32,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
@@ -375,7 +375,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/gallery-3.webp",
     ],
     variants: [
-      { label: "500 ml", sku: "TAT-REL-500", regularPrice: 2499, salePrice: 1999, stock: 55, isDefault: true },
+      { label: "500 ml", sku: "TAT-REL-500", regularPrice: 2499, salePrice: 1699, stock: 55, isDefault: true },
     ],
     sizeQuantity: "500 ml",
     ingredients: [
@@ -967,9 +967,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "20 gm — 100% Pure Himalayan Shudh Shilajit enriched with Pure Gold (Swarna) & fulvic acid.",
     fullDescription:
       "Tatsam Ayurved Shudh Shilajit Gold (20 gm) brings pure Himalayan Shilajit resin enriched with Swarna (Gold) and natural fulvic acid & trace minerals—helping boost strength, stamina, vitality, natural energy, and immunity.",
-    regularPrice: 1629,
-    salePrice: 1299,
-    discountPercentage: 20,
+    regularPrice: 2999,
+    salePrice: 1199,
+    discountPercentage: 60,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
@@ -977,7 +977,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/gallery-2.webp",
     ],
     variants: [
-      { label: "20 gm", sku: "TAT-SHL-20", regularPrice: 1629, salePrice: 1299, stock: 50, isDefault: true },
+      { label: "20 gm", sku: "TAT-SHL-20", regularPrice: 2999, salePrice: 1199, stock: 50, isDefault: true },
     ],
     sizeQuantity: "20 gm",
     ingredients: [
@@ -1014,9 +1014,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "3-in-1 Women's Pack — LUCO-21 Syrup (500 ml) + Churna Powder (50 gm) + Daily Tablets (30 Tabs).",
     fullDescription:
       "Tatsam Ayurved's holistic women's balance combo bundling LUCO-21 Syrup, LUCO-21 Balance Churna Powder, and LUCO-21 Daily Tablets into a discounted monthly regimen.",
-    regularPrice: 2749,
-    salePrice: 2199,
-    discountPercentage: 20,
+    regularPrice: 4799,
+    salePrice: 2200,
+    discountPercentage: 54,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg",
@@ -1024,7 +1024,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-syrup/gallery-4.webp",
     ],
     variants: [
-      { label: "3-in-1 Women's Pack", sku: "TAT-CMB-03", regularPrice: 2749, salePrice: 2199, stock: 30, isDefault: true },
+      { label: "3-in-1 Women's Pack", sku: "TAT-CMB-03", regularPrice: 4799, salePrice: 2200, stock: 30, isDefault: true },
     ],
     sizeQuantity: "3-in-1 Women's Pack",
     ingredients: [
@@ -1046,7 +1046,7 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isCombo: true,
-    comboHighlight: "Save ₹550",
+    comboHighlight: "Save ₹2,599",
     comboItems: [
       {
         slug: "luco-21-syrup",
@@ -1080,9 +1080,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "500 ml Syrup + 200 gm Herbal Tea — Cardex Forte Syrup & Cardex Forte Herbal Tea Value Pack.",
     fullDescription:
       "Support everyday cardiovascular wellness with Cardex Forte Syrup (500 ml) paired alongside refreshing Cardex Forte Herbal Tea (200 gm) — brewed for daily circulatory balance and heart care.",
-    regularPrice: 1148,
-    salePrice: 799,
-    discountPercentage: 30,
+    regularPrice: 3799,
+    salePrice: 1899,
+    discountPercentage: 50,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920645/tatsam-ayurved/images/combos/healthy-heart-cardex-combo.jpg",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920645/tatsam-ayurved/images/combos/healthy-heart-cardex-combo.jpg",
@@ -1090,7 +1090,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-4.webp",
     ],
     variants: [
-      { label: "Syrup + Tea Duo", sku: "TAT-CMB-05", regularPrice: 1148, salePrice: 799, stock: 40, isDefault: true },
+      { label: "Syrup + Tea Duo", sku: "TAT-CMB-05", regularPrice: 3799, salePrice: 1899, stock: 40, isDefault: true },
     ],
     sizeQuantity: "500 ml + 200 gm Pack",
     ingredients: [
@@ -1111,7 +1111,7 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isCombo: true,
-    comboHighlight: "Save ₹349 • Cardex Syrup + Herbal Tea",
+    comboHighlight: "Save ₹1,900",
     comboItems: [
       {
         slug: "cardex-forte-syrup",
@@ -1139,9 +1139,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "Avleh (150 gm) + Capsules (30s) + Tablets (30s) + Oil (20 ml) — Our flagship strength & stamina pack.",
     fullDescription:
       "The complete Purush Ratna vitality system combining nutrient-rich Purush Ratna Avleh, concentrated Endurance Capsules, Daily Strength Tablets, and external Herbal Massage Oil in one deeply discounted value pack.",
-    regularPrice: 9999,
-    salePrice: 7199,
-    discountPercentage: 28,
+    regularPrice: 9899,
+    salePrice: 6199,
+    discountPercentage: 37,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
@@ -1149,7 +1149,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp",
     ],
     variants: [
-      { label: "4-Product Complete Combo", sku: "TAT-CMB-04", regularPrice: 9999, salePrice: 7199, stock: 30, isDefault: true },
+      { label: "4-Product Complete Combo", sku: "TAT-CMB-04", regularPrice: 9899, salePrice: 6199, stock: 30, isDefault: true },
     ],
     sizeQuantity: "4-Item Vitality Pack",
     ingredients: [
@@ -1172,7 +1172,7 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isCombo: true,
-    comboHighlight: "Save ₹2,800",
+    comboHighlight: "Save ₹3,700",
     comboItems: [
       {
         slug: "purush-ratna-avleh",
@@ -1212,9 +1212,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "3-Step Kit — AllerZen Syrup (500 ml) + 60 Capsules + Soothing Cream (60 gm) for inside-out skin comfort.",
     fullDescription:
       "Complete 3-step internal and topical Ayurvedic skin wellness pack combining AllerZen Syrup, AllerZen Capsules, and AllerZen Cream to purify from within and calm sensitive, allergy-prone skin externally.",
-    regularPrice: 2999,
+    regularPrice: 4499,
     salePrice: 2399,
-    discountPercentage: 20,
+    discountPercentage: 47,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg",
@@ -1222,7 +1222,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
     ],
     variants: [
-      { label: "3-Product Complete Kit", sku: "TAT-CMB-02", regularPrice: 2999, salePrice: 2399, stock: 35, isDefault: true },
+      { label: "3-Product Complete Kit", sku: "TAT-CMB-02", regularPrice: 4499, salePrice: 2399, stock: 35, isDefault: true },
     ],
     sizeQuantity: "3-Product Complete Kit",
     ingredients: [
@@ -1245,7 +1245,7 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isCombo: true,
-    comboHighlight: "Save ₹600",
+    comboHighlight: "Save ₹2,100",
     comboItems: [
       {
         slug: "allerzen-syrup",

@@ -1,4 +1,4 @@
-import { Headphones, PhoneCall, Truck } from "lucide-react";
+import { Headphones, Instagram, PhoneCall, Truck } from "lucide-react";
 import {
   BRAND_ASSETS,
   FOOTER_CATEGORIES,
@@ -97,14 +97,29 @@ export default function Footer() {
               spanning liver care, digestive health, skin relief, heart
               wellness, daily immunity, and women&apos;s care.
             </p>
-            <button
-              type="button"
-              onClick={() => navigate("/shop")}
-              className="mt-6 inline-flex items-center justify-center h-12 md:h-14 px-6 gap-2 rounded-[4px] bg-white/10 text-[#f2f9eb] text-sm sm:text-base font-semibold tracking-[-0.4px] hover:bg-white/15 transition-colors"
-            >
-              <span>Browse All Remedies |</span>
-              <ArrowRightIcon className="w-4 h-4 text-[#75ba4b]" />
-            </button>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={() => navigate("/shop")}
+                className="inline-flex items-center justify-center h-12 md:h-14 px-6 gap-2 rounded-[4px] bg-white/10 text-[#f2f9eb] text-sm sm:text-base font-semibold tracking-[-0.4px] hover:bg-white/15 transition-colors"
+              >
+                <span>Browse All Remedies |</span>
+                <ArrowRightIcon className="w-4 h-4 text-[#75ba4b]" />
+              </button>
+              <a
+                href={
+                  businessConfig?.instagram ||
+                  "https://www.instagram.com/tatsum_ayurveda_official/"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Follow Tatsum Ayurveda on Instagram"
+                className="inline-flex items-center justify-center h-12 md:h-14 px-4 gap-2 rounded-[4px] border border-white/15 bg-white/[0.06] text-white text-sm font-semibold hover:bg-white/15 transition-colors"
+              >
+                <Instagram className="w-4 h-4 text-[#e1306c]" />
+                <span>Instagram</span>
+              </a>
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-6 lg:contents">
@@ -239,7 +254,18 @@ export default function Footer() {
             <p>
               Contact: {businessConfig?.supportPhone || "+91 98963 00893"} | Email:{" "}
               {businessConfig?.supportEmail || "tatsumayurveda@gmail.com"} | Website:{" "}
-              {businessConfig?.website || "www.tatsumayurveda.com"}
+              {businessConfig?.website || "www.tatsumayurveda.com"} |{" "}
+              <a
+                href={
+                  businessConfig?.instagram ||
+                  "https://www.instagram.com/tatsum_ayurveda_official/"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/80 hover:text-white underline underline-offset-2"
+              >
+                Instagram
+              </a>
             </p>
           </div>
 

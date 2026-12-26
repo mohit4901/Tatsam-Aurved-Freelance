@@ -29,23 +29,30 @@ export default function ComboTickerStrip() {
           {
             slug: "",
             label: "AllerZen 3-Step Skin Care Kit",
-            highlight: "Save ₹600",
+            highlight: "Save ₹2,100",
             salePrice: 2399,
-            discount: 20,
+            discount: 47,
           },
           {
             slug: "",
             label: "LUCO-21 Women's Wellness Trio",
-            highlight: "Save ₹550",
-            salePrice: 2199,
-            discount: 20,
+            highlight: "Save ₹2,599",
+            salePrice: 2200,
+            discount: 54,
           },
           {
             slug: "",
             label: "Purush Ratna Vitality Combo",
-            highlight: "Save ₹2,800",
-            salePrice: 7199,
-            discount: 28,
+            highlight: "Save ₹3,700",
+            salePrice: 6199,
+            discount: 37,
+          },
+          {
+            slug: "",
+            label: "Healthy Heart Cardex Forte Combo",
+            highlight: "Save ₹1,900",
+            salePrice: 1899,
+            discount: 50,
           },
         ];
 

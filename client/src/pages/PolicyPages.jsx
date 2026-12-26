@@ -383,6 +383,7 @@ export default function PolicyPages({ page }) {
             `Contact No.: ${supportPhone}`,
             `Email: ${supportEmail}`,
             `Website: ${website}`,
+            `Instagram: ${businessConfig?.instagram || "https://www.instagram.com/tatsum_ayurveda_official/"}`,
             `Support Hours: ${supportHours}`,
           ].filter(Boolean),
         },

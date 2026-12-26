@@ -104,6 +104,7 @@ function normalizePath(pathname = "/") {
 
 function buildOrgJsonLd(siteUrl, businessConfig) {
   const address = businessConfig?.registeredAddress || "";
+  const sameAs = [businessConfig?.instagram].filter(Boolean);
   return {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
@@ -121,6 +122,7 @@ function buildOrgJsonLd(siteUrl, businessConfig) {
       "Tatsam Ayurved (Tatsum Ayurveda) offers authentic Ayurvedic proprietary formulations including pure Himalayan Shudh Shilajit Gold resin, liver detox care, digestive syrups, skin allergy relief, heart care, immunity, vitality, and women's wellness.",
     email: businessConfig?.supportEmail || undefined,
     telephone: businessConfig?.supportPhone || undefined,
+    sameAs: sameAs.length ? sameAs : undefined,
     address: address
       ? {
           "@type": "PostalAddress",
