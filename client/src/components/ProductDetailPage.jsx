@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   Check,
   ChevronLeft,
-  Coins,
   Heart,
   Leaf,
   Minus,
@@ -14,6 +13,7 @@ import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
 import { trackViewItem } from "../utils/analytics";
 import { calculateCoinsEarned } from "../utils/coins";
+import EarnCoinsBadge from "./EarnCoinsBadge";
 
 const ACCORDION_SECTIONS = [
   { key: "benefits", label: "Benefits" },
@@ -339,12 +339,12 @@ export default function ProductDetailPage({ slug }) {
             )}
           </div>
 
-          <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-[6px] bg-[#fef7e0] border border-[#f5dfa0] text-[#7c5200] text-xs sm:text-sm font-semibold">
-            <Coins className="w-4 h-4 text-[#d99100] shrink-0" />
-            <span>
-              Earn <strong>{calculateCoinsEarned(currentVariant.salePrice)} Tatsam Coins</strong>{" "}
-              (Worth ₹{calculateCoinsEarned(currentVariant.salePrice) / 10} off next order)
-            </span>
+          <div className="mt-3">
+            <EarnCoinsBadge
+              amount={currentVariant.salePrice}
+              size="md"
+              suffix={`(Worth ₹${calculateCoinsEarned(currentVariant.salePrice) / 10} off next order)`}
+            />
           </div>
 
           {/* Badges */}
