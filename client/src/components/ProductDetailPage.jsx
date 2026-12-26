@@ -16,6 +16,85 @@ import { calculateCoinsEarned } from "../utils/coins";
 import EarnCoinsBadge from "./EarnCoinsBadge";
 import ProductReviewsSection from "./ProductReviewsSection";
 
+const INDIA_POST_REGIONS = {
+  11: "Delhi",
+  12: "Haryana",
+  13: "Haryana",
+  14: "Punjab",
+  15: "Punjab",
+  16: "Chandigarh / Punjab",
+  17: "Himachal Pradesh",
+  18: "Jammu & Kashmir",
+  19: "Jammu & Kashmir / Ladakh",
+  20: "Uttar Pradesh",
+  21: "Uttar Pradesh",
+  22: "Uttar Pradesh",
+  23: "Uttar Pradesh",
+  24: "Uttarakhand / Uttar Pradesh",
+  25: "Uttar Pradesh",
+  26: "Uttarakhand / Uttar Pradesh",
+  27: "Uttar Pradesh",
+  28: "Uttar Pradesh",
+  30: "Rajasthan",
+  31: "Rajasthan",
+  32: "Rajasthan",
+  33: "Rajasthan",
+  34: "Rajasthan",
+  36: "Gujarat",
+  37: "Gujarat",
+  38: "Gujarat",
+  39: "Gujarat / Daman & Diu",
+  40: "Maharashtra / Goa",
+  41: "Maharashtra",
+  42: "Maharashtra",
+  43: "Maharashtra",
+  44: "Maharashtra",
+  45: "Madhya Pradesh",
+  46: "Madhya Pradesh",
+  47: "Madhya Pradesh",
+  48: "Madhya Pradesh",
+  49: "Chhattisgarh",
+  50: "Telangana",
+  51: "Andhra Pradesh",
+  52: "Andhra Pradesh",
+  53: "Andhra Pradesh",
+  56: "Karnataka",
+  57: "Karnataka",
+  58: "Karnataka",
+  59: "Karnataka",
+  60: "Tamil Nadu / Puducherry",
+  61: "Tamil Nadu",
+  62: "Tamil Nadu",
+  63: "Tamil Nadu",
+  64: "Tamil Nadu",
+  67: "Kerala / Lakshadweep",
+  68: "Kerala",
+  69: "Kerala",
+  70: "West Bengal",
+  71: "West Bengal",
+  72: "West Bengal",
+  73: "West Bengal / Sikkim",
+  74: "West Bengal / Andaman & Nicobar",
+  75: "Odisha",
+  76: "Odisha",
+  77: "Odisha",
+  78: "Assam",
+  79: "North East India",
+  80: "Bihar",
+  81: "Bihar / Jharkhand",
+  82: "Jharkhand",
+  83: "Jharkhand",
+  84: "Bihar",
+  85: "Bihar",
+};
+
+function getRegionFromPincode(pin) {
+  const prefix = Number(pin.slice(0, 2));
+  if (INDIA_POST_REGIONS[prefix]) return INDIA_POST_REGIONS[prefix];
+  if (prefix >= 90 && prefix <= 99) return "Army Postal Service (India)";
+  return null;
+}
+
 const ACCORDION_SECTIONS = [
   { key: "benefits", label: "Benefits" },
   { key: "usageInstructions", label: "How to Use" },
@@ -181,17 +260,65 @@ export default function ProductDetailPage({ slug }) {
     },
   ];
 
-  const handleCheckPincode = (e) => {
+  const handleCheckPincode = async (e) => {
     e.preventDefault();
-    const clean = pincode.trim();
-    if (/^\d{6}$/.test(clean)) {
-      setDeliveryStatus(
-        `Serviceable for ${clean} • Estimated delivery: ${
-          businessConfig?.shipping?.estimatedDeliveryTime || "3–7 business days"
-        }`
-      );
+    const clean = pincode.replace(/\D/g, "").slice(0, 6);
+    setPincode(clean);
+
+    if (!/^[1-9]\d{5}$/.test(clean)) {
+      setDeliveryStatus({
+        ok: false,
+        text: "Please enter a valid 6-digit Indian pincode (e.g. 110001, 132103).",
+      });
+      return;
+    }
+
+    const est = businessConfig?.shipping?.estimatedDeliveryTime || "3–7 business days";
+    const freeThreshold = businessConfig?.shipping?.freeShippingThresholdInr ?? 399;
+    const regionFallback = getRegionFromPincode(clean);
+
+    setDeliveryStatus({ ok: true, loading: true, text: `Checking delivery for ${clean}...` });
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    try {
+      const res = await fetch(`https://api.postalpincode.in/pincode/${clean}`, {
+        signal: controller.signal,
+      });
+      const json = await res.json();
+      const first = Array.isArray(json) ? json[0] : null;
+      if (first?.Status === "Success" && first?.PostOffice?.length) {
+        const po = first.PostOffice[0];
+        const loc = [po.District || po.Name, po.State].filter(Boolean).join(", ");
+        setDeliveryStatus({
+          ok: true,
+          text: `Delivery available to ${loc} (${clean}) • Est. ${est} • Free Shipping above ₹${freeThreshold}`,
+        });
+        return;
+      }
+      if (first?.Status === "Error") {
+        setDeliveryStatus({
+          ok: false,
+          text: `Pincode ${clean} was not found in India Post records. Please double-check and try again.`,
+        });
+        return;
+      }
+    } catch {
+      // Network/API fallback to official India Post 2-digit sorting region map
+    } finally {
+      clearTimeout(timer);
+    }
+
+    if (regionFallback) {
+      setDeliveryStatus({
+        ok: true,
+        text: `Pan-India delivery available to ${regionFallback} (${clean}) • Est. ${est} • Free Shipping above ₹${freeThreshold}`,
+      });
     } else {
-      setDeliveryStatus("Please enter a valid 6-digit Indian pincode.");
+      setDeliveryStatus({
+        ok: true,
+        text: `Pan-India delivery available to pincode ${clean} • Est. ${est} • Free Shipping above ₹${freeThreshold}`,
+      });
     }
   };
 
@@ -485,23 +612,33 @@ export default function ProductDetailPage({ slug }) {
             >
               <input
                 type="text"
+                inputMode="numeric"
                 maxLength={6}
                 value={pincode}
-                onChange={(e) => setPincode(e.target.value)}
+                onChange={(e) => setPincode(e.target.value.replace(/\D/g, "").slice(0, 6))}
                 placeholder="Enter 6-digit pincode (e.g. 110001)"
                 className="flex-1 h-11 px-4 text-sm text-[#1e1f24] outline-none"
               />
               <button
                 type="submit"
-                className="h-11 px-5 text-sm font-semibold text-[#1e1f24] hover:bg-[#f5f5f5]"
+                disabled={Boolean(deliveryStatus?.loading)}
+                className="h-11 px-5 text-sm font-semibold text-[#1e1f24] hover:bg-[#f5f5f5] disabled:opacity-60"
               >
-                Check
+                {deliveryStatus?.loading ? "Checking..." : "Check"}
               </button>
             </form>
             {deliveryStatus && (
-              <div className="mt-2 flex items-center gap-2 text-xs font-medium text-[#36851b]">
-                <Truck className="w-4 h-4 shrink-0" />
-                <span>{deliveryStatus}</span>
+              <div
+                className={`mt-2 flex items-start gap-2 text-xs font-medium ${
+                  typeof deliveryStatus === "object" && deliveryStatus.ok === false
+                    ? "text-[#dc2626]"
+                    : "text-[#36851b]"
+                }`}
+              >
+                <Truck className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>
+                  {typeof deliveryStatus === "object" ? deliveryStatus.text : deliveryStatus}
+                </span>
               </div>
             )}
           </div>
