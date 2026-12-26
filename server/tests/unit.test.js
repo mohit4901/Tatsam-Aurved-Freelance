@@ -21,13 +21,13 @@ import { sanitizeValue } from "../middleware/security.js";
 import { sanitizeProductPayload } from "../validators/adminValidator.js";
 import { validateAddressInput, validateRegisterInput } from "../validators/authValidator.js";
 
-test("catalogService returns verified Tatsam Ayurved categories & 25 active products (19 + 6 combos)", async () => {
+test("catalogService returns verified Tatsam Ayurved categories & 26 active products (20 + 6 combos)", async () => {
   const { categories } = await getCategories();
   assert.ok(categories.length >= 6);
 
   const list = await listProducts({ limit: 50 });
-  assert.equal(list.total, 25);
-  assert.equal(list.products.length, 25);
+  assert.equal(list.total, 26);
+  assert.equal(list.products.length, 26);
 
   const combosList = await listProducts({ combo: "true", limit: 20 });
   assert.equal(combosList.total, 6);

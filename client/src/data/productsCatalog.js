@@ -521,7 +521,6 @@ export const PRODUCTS_CATALOG = [
     ],
     variants: [
       { label: "500 gm", sku: "TAT-SWR-500", regularPrice: 16999, salePrice: 11999, stockQuantity: 50, isDefault: true },
-      { label: "1 gm", sku: "TAT-SWR-1G", regularPrice: 99999, salePrice: 81000, stockQuantity: 20, isDefault: false },
     ],
     sizeQuantity: "500 gm",
     ingredients: [
@@ -547,6 +546,54 @@ export const PRODUCTS_CATALOG = [
     isActive: true,
     seoTitle: "Tatsum Swarn Shakti Bhasam (500 gm) — Tatsam Ayurved",
     seoDescription: "Traditional Ayurvedic vitality and immunity formulation by Tatsam Ayurved.",
+  },
+  {
+    name: "Tatsum Swarn Shakti Bhasam (1 gm) — Pure Gold Formulation",
+    slug: "swarn-shakti-bhasam-1g",
+    sku: "TAT-SWR-1G",
+    categorySlug: "immunity-and-vitality",
+    categoryName: "Immunity & Vitality",
+    shortDescription: "1 gm — Classical high-potency pure gold Ayurvedic bhasam for vitality, stamina, and rejuvenation.",
+    fullDescription:
+      "Tatsum Swarn Shakti Bhasam (1 gm) is a classical, high-potency Ayurvedic gold formulation (Swarn Bhasam blend) crafted in small batches to support deep vitality, stamina, immunity, and holistic rejuvenation.",
+    regularPrice: 99999,
+    salePrice: 81000,
+    discountPercentage: 19,
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
+    galleryImages: [
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-1.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-2.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797863/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-3.webp",
+    ],
+    variants: [
+      { label: "1 gm", sku: "TAT-SWR-1G", regularPrice: 99999, salePrice: 81000, stockQuantity: 20, isDefault: true },
+    ],
+    sizeQuantity: "1 gm",
+    ingredients: [
+      { name: "Classical Rejuvenating Herbs", role: "Rasayana Blend", detail: "Traditional Ayurvedic botanicals supporting energy and immunity." },
+      { name: "Purified Ayurvedic Swarn Bhasam", role: "High-Potency Tonic", detail: "Prepared classically to aid stamina and bodily rejuvenation." },
+    ],
+    benefits: [
+      "Supports strength, stamina & deep energy",
+      "Classical pure gold bhasam formulation",
+      "Promotes immunity & overall rejuvenation",
+      "Authentic small-batch traditional preparation",
+    ],
+    usageInstructions: "Dosage: As strictly directed by a qualified Ayurvedic physician.",
+    specifications: [
+      { key: "Form", value: "Pure Bhasam" },
+      { key: "Net Quantity", value: "1 gm" },
+      { key: "Dosage", value: "As directed by physician" },
+    ],
+    badges: ["1 gm Pack", "Pure Gold Bhasam", "Immunity & Vitality", "Traditional Formula"],
+    stockQuantity: 20,
+    isBestseller: false,
+    isFeatured: true,
+    isCombo: false,
+    isActive: true,
+    seoTitle: "Tatsum Swarn Shakti Bhasam (1 gm) — Pure Gold Formulation | Tatsam Ayurved",
+    seoDescription: "Buy Tatsum Swarn Shakti Bhasam (1 gm) pure Ayurvedic gold bhasam formulation for vitality, stamina, and rejuvenation at Tatsam Ayurved.",
   },
   {
     name: "LUCO-21 Syrup — Women's Wellness Care",
