@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Lock, MapPin, ShieldCheck } from "lucide-react";
+import { CheckCircle2, Coins, Lock, MapPin, ShieldCheck } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import { trackBeginCheckout, trackPurchase } from "../utils/analytics";
+import { calculateCoinRedemption, calculateCoinsEarned } from "../utils/coins";
 
 function loadRazorpayScript() {
   return new Promise((resolve) => {
@@ -46,6 +47,18 @@ export default function CheckoutPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [confirmedOrder, setConfirmedOrder] = useState(null);
+  const [useCoins, setUseCoins] = useState(false);
+
+  const userCoinsBalance = Number(user?.coinsBalance || 0);
+  const { coinsRedeemed: redeemableCoins, coinDiscountInr: redeemableInr } =
+    calculateCoinRedemption({
+      availableCoins: userCoinsBalance,
+      subtotal: totals.subtotal,
+    });
+  const appliedCoins = useCoins && user && redeemableCoins >= 10 ? redeemableCoins : 0;
+  const appliedCoinDiscount = appliedCoins / 10;
+  const finalPayable = Math.max(1, totals.totalAmount - appliedCoinDiscount);
+  const earnedCoinsPreview = calculateCoinsEarned(totals.subtotal);
   const [checkoutKey] = useState(() =>
     typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
@@ -93,6 +106,16 @@ export default function CheckoutPage() {
           <p className="font-bold text-[#1e1f24]">
             Total Amount: ₹{confirmedOrder.totalAmount}
           </p>
+          {confirmedOrder.coinsRedeemed > 0 && (
+            <p className="text-[#7c5200] font-semibold">
+              Coins Redeemed: -{confirmedOrder.coinsRedeemed} coins (Saved ₹{confirmedOrder.coinDiscountInr})
+            </p>
+          )}
+          {confirmedOrder.coinsEarned > 0 && (
+            <p className="text-[#36851b] font-semibold">
+              Tatsam Coins Earned: +{confirmedOrder.coinsEarned} coins (Worth ₹{confirmedOrder.coinsEarned / 10} on your next order!)
+            </p>
+          )}
           <p className="text-[#515151]">
             Delivering to: {confirmedOrder.shippingAddress.fullName},{" "}
             {confirmedOrder.shippingAddress.line1},{" "}
@@ -175,7 +198,11 @@ export default function CheckoutPage() {
       trackBeginCheckout(cart, totals.totalAmount);
 
       // Razorpay verified prepaid flow (orders are confirmed strictly after payment capture)
-      const rpOrder = await api.createRazorpayOrder({ items: itemsPayload });
+      const rpOrder = await api.createRazorpayOrder({
+        items: itemsPayload,
+        useCoins: appliedCoins > 0,
+        coinsToRedeem: appliedCoins,
+      });
       const loaded = await loadRazorpayScript();
       if (!loaded) {
         throw new Error("Failed to load Razorpay Checkout SDK");
@@ -206,6 +233,7 @@ export default function CheckoutPage() {
               response.razorpay_order_id
             );
             clearCart();
+            await refreshUser().catch(() => {});
             trackPurchase(verifyRes.order);
             setConfirmedOrder(verifyRes.order);
           } catch (vErr) {
@@ -408,7 +436,7 @@ export default function CheckoutPage() {
           >
             {submitting
               ? "Opening Razorpay..."
-              : `Pay ₹${totals.totalAmount} Online via Razorpay`}
+              : `Pay ₹${finalPayable} Online via Razorpay`}
           </button>
         </form>
 
@@ -436,6 +464,38 @@ export default function CheckoutPage() {
             ))}
           </div>
 
+          {/* Tatsam Coins Redemption Card */}
+          <div className="p-3.5 rounded-[8px] bg-[#fef7e0] border border-[#f5dfa0] space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#7c5200]">
+                <Coins className="w-4 h-4 text-[#d99100]" />
+                <span>Tatsam Coins Wallet</span>
+              </div>
+              <span className="text-xs font-bold text-[#1e1f24]">
+                {user ? `${userCoinsBalance} coins (₹${userCoinsBalance / 10})` : "Sign in to use"}
+              </span>
+            </div>
+
+            {user && redeemableCoins >= 10 ? (
+              <label className="flex items-center gap-2 text-xs text-[#1e1f24] cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  checked={useCoins}
+                  onChange={(e) => setUseCoins(e.target.checked)}
+                  className="w-4 h-4 accent-[#36851b]"
+                />
+                <span>
+                  Use <strong>{redeemableCoins} coins</strong> to get{" "}
+                  <strong className="text-[#36851b]">₹{redeemableInr} OFF</strong> on this order
+                </span>
+              </label>
+            ) : (
+              <p className="text-[11px] text-[#7c5200]/80">
+                10 coins = ₹1 discount. {user ? "Complete an order to earn coins for next time!" : "Log in to redeem coins."}
+              </p>
+            )}
+          </div>
+
           <div className="pt-3 border-t border-[#efefef] space-y-2 text-sm">
             <div className="flex justify-between text-[#62636c]">
               <span>Subtotal</span>
@@ -445,10 +505,24 @@ export default function CheckoutPage() {
               <span>Shipping</span>
               <span>{totals.shippingCharge === 0 ? "FREE" : `₹${totals.shippingCharge}`}</span>
             </div>
+            {appliedCoinDiscount > 0 && (
+              <div className="flex justify-between text-[#36851b] font-semibold">
+                <span>Coins Discount ({appliedCoins} coins)</span>
+                <span>-₹{appliedCoinDiscount}</span>
+              </div>
+            )}
             <div className="flex justify-between text-base font-bold text-[#1e1f24] pt-2 border-t border-[#efefef]">
               <span>Total Payable</span>
-              <span>₹{totals.totalAmount}</span>
+              <span>₹{finalPayable}</span>
             </div>
+          </div>
+
+          <div className="p-3 rounded bg-[#f2f9eb] border border-[#cde5b8] text-xs text-[#2f661b] flex items-center gap-2">
+            <Coins className="w-4 h-4 text-[#d99100] shrink-0" />
+            <span>
+              You&apos;ll earn <strong>+{earnedCoinsPreview} Tatsam Coins</strong> (worth{" "}
+              <strong>₹{earnedCoinsPreview / 10}</strong>) for your next order!
+            </span>
           </div>
 
           <div className="p-3 rounded bg-[#f2f9eb] text-xs text-[#2f661b] flex items-center gap-2">

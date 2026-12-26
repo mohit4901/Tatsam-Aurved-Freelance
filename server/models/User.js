@@ -15,6 +15,17 @@ const addressSchema = new mongoose.Schema(
   { _id: true }
 );
 
+const coinLedgerSchema = new mongoose.Schema(
+  {
+    type: { type: String, enum: ["EARNED", "REDEEMED", "REFUNDED"], required: true },
+    coins: { type: Number, required: true },
+    orderNumber: { type: String, default: "" },
+    note: { type: String, default: "" },
+    createdAt: { type: Date, default: Date.now },
+  },
+  { _id: false }
+);
+
 const userSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
@@ -23,6 +34,8 @@ const userSchema = new mongoose.Schema(
     passwordHash: { type: String, required: true },
     addresses: [addressSchema],
     wishlist: [{ type: mongoose.Schema.Types.ObjectId, ref: "Product" }],
+    coinsBalance: { type: Number, default: 0, min: 0 },
+    coinsHistory: [coinLedgerSchema],
   },
   { timestamps: true }
 );

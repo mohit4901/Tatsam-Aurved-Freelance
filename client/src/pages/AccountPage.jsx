@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Heart, LogOut, MapPin, Package, Trash2, User } from "lucide-react";
+import { Coins, Heart, LogOut, MapPin, Package, Trash2, User } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 
@@ -161,11 +161,35 @@ export default function AccountPage({ initialTab = "profile" }) {
           </button>
         </div>
 
+        {/* Tatsam Coins Wallet Summary Strip */}
+        <div className="mt-5 rounded-[10px] bg-gradient-to-r from-[#fef7e0] via-[#fffbec] to-[#f2f9eb] border border-[#f2dca0] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-11 h-11 rounded-full bg-[#ffd816]/35 border border-[#e6be00] flex items-center justify-center shrink-0">
+              <Coins className="w-6 h-6 text-[#b37400]" />
+            </div>
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#7c5200]">
+                Tatsam Coins Balance
+              </p>
+              <p className="text-xl font-black text-[#1e1f24] leading-tight">
+                {Number(user.coinsBalance || 0)} Coins{" "}
+                <span className="text-sm font-semibold text-[#36851b]">
+                  (Worth ₹{Number(user.coinsBalance || 0) / 10} off)
+                </span>
+              </p>
+            </div>
+          </div>
+          <p className="text-xs text-[#515151]">
+            10 Coins = ₹1 • &lt;₹1,000 → 100 coins • ₹1,000+ → 200 • ₹2,000+ → 300 (+100 per ₹1,000)
+          </p>
+        </div>
+
         {/* Account Tabs */}
         <div className="mt-6 flex flex-wrap gap-2">
           {[
             { id: "profile", label: "Profile & Addresses", icon: User },
             { id: "orders", label: "My Orders", icon: Package },
+            { id: "coins", label: `Rewards (${Number(user.coinsBalance || 0)} Coins)`, icon: Coins },
             { id: "wishlist", label: `Wishlist (${user.wishlist?.length || 0})`, icon: Heart },
           ].map(({ id, label, icon: Icon }) => (
             <button
@@ -376,6 +400,20 @@ export default function AccountPage({ initialTab = "profile" }) {
                       </span>
                     </div>
                   </div>
+                  {(order.coinsEarned > 0 || order.coinsRedeemed > 0) && (
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {order.coinsEarned > 0 && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#f2f9eb] border border-[#cde5b8] text-[#36851b] font-semibold">
+                          <Coins className="w-3 h-3" />+{order.coinsEarned} coins earned
+                        </span>
+                      )}
+                      {order.coinsRedeemed > 0 && (
+                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-[#fef7e0] border border-[#f5dfa0] text-[#7c5200] font-semibold">
+                          -{order.coinsRedeemed} coins redeemed (₹{order.coinDiscountInr} off)
+                        </span>
+                      )}
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div className="space-y-2">
@@ -417,6 +455,66 @@ export default function AccountPage({ initialTab = "profile" }) {
                 </div>
               ))
             )}
+          </div>
+        )}
+
+        {tab === "coins" && (
+          <div className="mt-6 space-y-6">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {[
+                { range: "Under ₹1,000", coins: "100 Coins", value: "₹10 Off" },
+                { range: "₹1,000 – ₹1,999", coins: "200 Coins", value: "₹20 Off" },
+                { range: "₹2,000 – ₹2,999", coins: "300 Coins", value: "₹30 Off" },
+                { range: "Every +₹1,000", coins: "+100 Coins", value: "+₹10 Off" },
+              ].map((tier) => (
+                <div
+                  key={tier.range}
+                  className="bg-white border border-[#e7e8ec] rounded-[8px] p-4 text-center"
+                >
+                  <p className="text-xs font-medium text-[#62636c]">{tier.range}</p>
+                  <p className="mt-1 text-lg font-bold text-[#1e1f24]">{tier.coins}</p>
+                  <p className="text-xs font-semibold text-[#36851b]">{tier.value}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="bg-white border border-[#e7e8ec] rounded-[8px] p-6">
+              <h2 className="text-base font-bold text-[#1e1f24] mb-4">
+                Tatsam Coins History
+              </h2>
+              {!user.coinsHistory?.length ? (
+                <p className="text-sm text-[#62636c]">
+                  No coin transactions yet. Place an order to start earning coins automatically!
+                </p>
+              ) : (
+                <div className="divide-y divide-[#efefef]">
+                  {[...user.coinsHistory].reverse().map((entry, idx) => (
+                    <div
+                      key={`${entry.orderNumber}-${idx}`}
+                      className="py-3 flex items-center justify-between gap-4 text-sm"
+                    >
+                      <div>
+                        <p className="font-semibold text-[#1e1f24]">
+                          {entry.note || entry.type}
+                        </p>
+                        <p className="text-xs text-[#62636c]">
+                          {entry.createdAt
+                            ? new Date(entry.createdAt).toLocaleString()
+                            : ""}
+                        </p>
+                      </div>
+                      <span
+                        className={`font-bold shrink-0 ${
+                          entry.coins >= 0 ? "text-[#36851b]" : "text-[#b37400]"
+                        }`}
+                      >
+                        {entry.coins >= 0 ? `+${entry.coins}` : entry.coins} coins
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         )}
 

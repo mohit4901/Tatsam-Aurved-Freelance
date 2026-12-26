@@ -10,6 +10,8 @@ import {
   getProductDetailBySlug,
 } from "../services/catalogService.js";
 import {
+  calculateCoinRedemption,
+  calculateCoinsEarned,
   calculateShippingAndTotals,
   verifyRazorpaySignature,
   verifyWebhookSignature,
@@ -113,6 +115,31 @@ test("Razorpay payment and webhook HMAC-SHA256 signatures verify safely", () => 
   const webhookSig = crypto.createHmac("sha256", secret).update(rawBody).digest("hex");
   assert.equal(verifyWebhookSignature({ rawBody, signature: webhookSig, webhookSecret: secret }), true);
   assert.equal(verifyWebhookSignature({ rawBody, signature: "tampered", webhookSecret: secret }), false);
+});
+
+test("Tatsam Coins earning slabs and redemption math match rules (10 coins = ₹1)", () => {
+  assert.equal(calculateCoinsEarned(0), 0);
+  assert.equal(calculateCoinsEarned(499), 100);
+  assert.equal(calculateCoinsEarned(999), 100);
+  assert.equal(calculateCoinsEarned(1000), 200);
+  assert.equal(calculateCoinsEarned(1999), 200);
+  assert.equal(calculateCoinsEarned(2000), 300);
+  assert.equal(calculateCoinsEarned(4499), 500);
+  assert.equal(calculateCoinsEarned(12999), 1300);
+
+  assert.deepEqual(
+    calculateCoinRedemption({ useCoins: true, availableCoins: 255, subtotal: 500 }),
+    { coinsRedeemed: 250, coinDiscountInr: 25 }
+  );
+  // Caps at subtotal - 1 so Razorpay payable amount stays >= ₹1
+  assert.deepEqual(
+    calculateCoinRedemption({ useCoins: true, availableCoins: 5000, subtotal: 100 }),
+    { coinsRedeemed: 990, coinDiscountInr: 99 }
+  );
+  assert.deepEqual(
+    calculateCoinRedemption({ useCoins: false, availableCoins: 500, subtotal: 500 }),
+    { coinsRedeemed: 0, coinDiscountInr: 0 }
+  );
 });
 
 test("order state transitions reject illegal jumps and allow valid forward transitions", () => {

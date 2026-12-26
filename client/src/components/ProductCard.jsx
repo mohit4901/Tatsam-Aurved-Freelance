@@ -1,7 +1,8 @@
 import { memo } from "react";
-import { Check, Heart, Minus, Plus, Sparkles } from "lucide-react";
+import { Check, Coins, Heart, Minus, Plus, Sparkles } from "lucide-react";
 import { ArrowRightIcon } from "./Icons";
 import { optimizeImageUrl } from "../utils/imageUrl";
+import { calculateCoinsEarned } from "../utils/coins";
 
 const CONCERN_BY_SLUG = {
   "liv-pure-ds-syrup": "liver-detox-care",
@@ -198,10 +199,16 @@ const ProductCard = memo(function ProductCard({
           </span>
         </div>
 
-        {/* Cream-Yellow Product Purpose / Benefit Pill (for every product) */}
-        <div className="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#f6f3d6] text-[#1e1f24] text-[10px] sm:text-[11px] font-medium w-fit max-w-full">
-          <Check className="w-3 h-3 text-[#36851b] stroke-[2.5] shrink-0" />
-          <span className="truncate">{purposeTag}</span>
+        {/* Cream-Yellow Product Purpose / Benefit Pill + Earn Coins Pill */}
+        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#f6f3d6] text-[#1e1f24] text-[10px] sm:text-[11px] font-medium max-w-full">
+            <Check className="w-3 h-3 text-[#36851b] stroke-[2.5] shrink-0" />
+            <span className="truncate">{purposeTag}</span>
+          </div>
+          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] bg-[#fef7e0] border border-[#f5dfa0] text-[#7c5200] text-[10px] font-semibold shrink-0">
+            <Coins className="w-3 h-3 text-[#d99100] shrink-0" />
+            <span>+{calculateCoinsEarned(saleNum)} coins</span>
+          </div>
         </div>
 
         <div className={`mt-auto ${fluid ? "pt-3.5 sm:pt-4" : "pt-4"}`}>

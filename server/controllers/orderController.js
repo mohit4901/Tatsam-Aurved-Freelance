@@ -17,7 +17,12 @@ export const orderController = {
 
   async createRazorpay(req, res, next) {
     try {
-      const data = await orderService.createRazorpayOrder({ items: req.body.items });
+      const data = await orderService.createRazorpayOrder({
+        userId: req.user.id,
+        items: req.body.items,
+        useCoins: Boolean(req.body.useCoins),
+        coinsToRedeem: req.body.coinsToRedeem,
+      });
       return res.json(data);
     } catch (err) {
       return next(err);

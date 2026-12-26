@@ -16,6 +16,8 @@ function serializeUser(user) {
     phone: user.phone,
     addresses: user.addresses || [],
     wishlist: user.wishlist || [],
+    coinsBalance: Number(user.coinsBalance || 0),
+    coinsHistory: user.coinsHistory || [],
   };
 }
 

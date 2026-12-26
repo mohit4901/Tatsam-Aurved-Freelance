@@ -3,6 +3,7 @@ import Order from "../models/Order.js";
 import Product from "../models/Product.js";
 import Inventory from "../models/Inventory.js";
 import Shipment from "../models/Shipment.js";
+import User from "../models/User.js";
 import WebhookEvent from "../models/WebhookEvent.js";
 
 export const orderRepository = {
@@ -104,6 +105,60 @@ export const orderRepository = {
 
   createOrder(payload) {
     return Order.create(payload);
+  },
+
+  getUserCoinsBalance(userId) {
+    return User.findById(userId).select("coinsBalance").lean();
+  },
+
+  async deductUserCoinsAtomic({ userId, coins, orderNumber }) {
+    if (!coins || coins <= 0) return true;
+    const res = await User.findOneAndUpdate(
+      { _id: userId, coinsBalance: { $gte: coins } },
+      {
+        $inc: { coinsBalance: -coins },
+        $push: {
+          coinsHistory: {
+            $each: [
+              {
+                type: "REDEEMED",
+                coins: -coins,
+                orderNumber,
+                note: `Redeemed ₹${coins / 10} discount on Order ${orderNumber}`,
+                createdAt: new Date(),
+              },
+            ],
+            $slice: -100,
+          },
+        },
+      },
+      { returnDocument: "after" }
+    );
+    return Boolean(res);
+  },
+
+  async creditUserCoins({ userId, coins, orderNumber, type = "EARNED", note }) {
+    if (!coins || coins <= 0) return;
+    await User.updateOne(
+      { _id: userId },
+      {
+        $inc: { coinsBalance: coins },
+        $push: {
+          coinsHistory: {
+            $each: [
+              {
+                type,
+                coins,
+                orderNumber,
+                note: note || `Earned on Order ${orderNumber}`,
+                createdAt: new Date(),
+              },
+            ],
+            $slice: -100,
+          },
+        },
+      }
+    );
   },
 
   createInitialShipment({ orderId, orderNumber, estimate }) {
