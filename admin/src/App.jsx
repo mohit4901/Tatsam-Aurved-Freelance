@@ -9,6 +9,7 @@ import {
   Package,
   Plus,
   ShoppingCart,
+  Star,
   Truck,
   Users,
   X,
@@ -30,6 +31,7 @@ const TABS = [
   { id: "orders", label: "Orders", icon: ShoppingCart },
   { id: "shipping", label: "Shipping", icon: Truck },
   { id: "partners", label: "Delivery Partners", icon: Users },
+  { id: "reviews", label: "Reviews", icon: Star },
 ];
 
 function isPaymentUnpaidOrFailed(order) {
@@ -77,6 +79,7 @@ export default function App() {
   const [orders, setOrders] = useState([]);
   const [shipments, setShipments] = useState([]);
   const [partners, setPartners] = useState([]);
+  const [reviews, setReviews] = useState([]);
 
   const [productModal, setProductModal] = useState(null);
   const [catForm, setCatForm] = useState({
@@ -143,6 +146,8 @@ export default function App() {
         setShipments((await adminApi.getShipments()).shipments || []);
       } else if (tab === "partners") {
         setPartners((await adminApi.getPartners()).partners || []);
+      } else if (tab === "reviews") {
+        setReviews((await adminApi.getReviews()).reviews || []);
       }
     } catch (err) {
       setError(err.message);
@@ -1809,6 +1814,91 @@ export default function App() {
                 Save Partner
               </button>
             </form>
+          </div>
+        )}
+
+        {!loading && tab === "reviews" && (
+          <div className="bg-white border border-[#e7e8ec] rounded-[8px] overflow-hidden">
+            <div className="px-5 py-4 border-b border-[#efefef] flex items-center justify-between">
+              <h2 className="text-base font-bold text-[#1e1f24]">
+                Customer Reviews ({reviews.length})
+              </h2>
+            </div>
+            {reviews.length === 0 ? (
+              <p className="p-8 text-center text-sm text-[#62636c]">
+                No customer reviews submitted yet.
+              </p>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-xs">
+                  <thead className="bg-[#f9f9fb] text-[#62636c] border-b border-[#efefef]">
+                    <tr>
+                      <th className="p-3">Product</th>
+                      <th className="p-3">Reviewer</th>
+                      <th className="p-3">Rating</th>
+                      <th className="p-3">Review</th>
+                      <th className="p-3">Status</th>
+                      <th className="p-3">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#efefef]">
+                    {reviews.map((r) => (
+                      <tr key={r._id}>
+                        <td className="p-3 font-medium text-[#1e1f24]">{r.productSlug}</td>
+                        <td className="p-3">
+                          <div className="font-semibold">{r.reviewerName}</div>
+                          {r.verifiedPurchase && (
+                            <span className="inline-block mt-0.5 px-1.5 py-0.5 rounded bg-[#f2f9eb] text-[#36851b] text-[10px] font-semibold">
+                              Verified Buyer
+                            </span>
+                          )}
+                        </td>
+                        <td className="p-3 font-bold text-[#b45309]">{r.rating} ★</td>
+                        <td className="p-3 max-w-[320px]">
+                          {r.title && <p className="font-semibold text-[#1e1f24]">{r.title}</p>}
+                          <p className="text-[#515151] line-clamp-2">{r.comment}</p>
+                        </td>
+                        <td className="p-3">
+                          <span
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                              r.isApproved
+                                ? "bg-[#f2f9eb] text-[#36851b]"
+                                : "bg-gray-100 text-gray-500"
+                            }`}
+                          >
+                            {r.isApproved ? "Visible" : "Hidden"}
+                          </span>
+                        </td>
+                        <td className="p-3">
+                          <div className="flex gap-2">
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await adminApi.toggleReview(r._id, !r.isApproved);
+                                loadTabData();
+                              }}
+                              className="px-2.5 py-1 rounded border border-[#d8d9e0] hover:bg-[#f5f5f5]"
+                            >
+                              {r.isApproved ? "Hide" : "Show"}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                await adminApi.deleteReview(r._id);
+                                loadTabData();
+                              }}
+                              className="px-2.5 py-1 rounded border border-red-200 text-[#ef4444] hover:bg-red-50"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
       </div>

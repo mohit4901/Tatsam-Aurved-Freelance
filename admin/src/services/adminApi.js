@@ -74,4 +74,12 @@ export const adminApi = {
     request(`/api/admin/delivery-partners/${id}/toggle`, { method: "PATCH" }),
   partnerHistory: (id) =>
     request(`/api/admin/delivery-partners/${id}/history`),
+  getReviews: () => request("/api/admin/reviews"),
+  toggleReview: (id, isApproved) =>
+    request(`/api/admin/reviews/${id}`, {
+      method: "PATCH",
+      body: JSON.stringify({ isApproved }),
+    }),
+  deleteReview: (id) =>
+    request(`/api/admin/reviews/${id}`, { method: "DELETE" }),
 };

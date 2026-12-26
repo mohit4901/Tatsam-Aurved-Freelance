@@ -10,6 +10,7 @@ import {
   getProductDetailBySlug,
   listProducts,
 } from "./catalogService.js";
+import { reviewService } from "./reviewService.js";
 import { AppError } from "../middleware/errorHandler.js";
 
 const DEFAULT_LOGO =
@@ -146,7 +147,7 @@ function buildBreadcrumbJsonLd(siteUrl, crumbs) {
   };
 }
 
-function buildProductJsonLd(siteUrl, product, businessConfig) {
+function buildProductJsonLd(siteUrl, product, businessConfig, reviewData = null) {
   const productUrl = `${siteUrl}/products/${product.slug}`;
   const threshold = businessConfig?.shipping?.freeShippingThresholdInr ?? 399;
   const shippingFee = product.salePrice >= threshold ? 0 : businessConfig?.shipping?.standardShippingChargeInr ?? 49;
@@ -155,7 +156,7 @@ function buildProductJsonLd(siteUrl, product, businessConfig) {
   nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
   const priceValidUntil = nextYearDate.toISOString().split("T")[0];
 
-  return {
+  const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
@@ -222,6 +223,32 @@ function buildProductJsonLd(siteUrl, product, businessConfig) {
       },
     },
   };
+
+  // Emit AggregateRating & Review schema ONLY for genuine verified MongoDB reviews
+  if (reviewData?.summary?.totalReviews > 0) {
+    jsonLd.aggregateRating = {
+      "@type": "AggregateRating",
+      ratingValue: String(reviewData.summary.averageRating),
+      reviewCount: String(reviewData.summary.totalReviews),
+    };
+    jsonLd.review = (reviewData.reviews || []).slice(0, 5).map((r) => ({
+      "@type": "Review",
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(r.rating),
+        bestRating: "5",
+      },
+      author: {
+        "@type": "Person",
+        name: r.reviewerName || "Customer",
+      },
+      name: r.title || undefined,
+      reviewBody: r.comment,
+      datePublished: r.createdAt ? new Date(r.createdAt).toISOString().split("T")[0] : undefined,
+    }));
+  }
+
+  return jsonLd;
 }
 
 export async function resolvePageSeo({ pathname = "/", query = {}, req = null }) {
@@ -423,7 +450,10 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
     const slug = path.replace("/products/", "").trim().toLowerCase();
     requireDbSafely();
     try {
-      const { product, related } = await getProductDetailBySlug(slug);
+      const [{ product, related }, reviewData] = await Promise.all([
+        getProductDetailBySlug(slug),
+        reviewService.listProductReviews(slug).catch(() => null),
+      ]);
       const ingredientsHtml = (product.ingredients || [])
         .map((ing) => `<li><strong>${escapeHtml(ing.name)}</strong>: ${escapeHtml(ing.detail || ing.role || "")}</li>`)
         .join("");
@@ -440,7 +470,7 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
         ogImage: product.primaryImage || DEFAULT_HERO,
         ogType: "product",
         jsonLd: [
-          buildProductJsonLd(siteUrl, product, businessConfig),
+          buildProductJsonLd(siteUrl, product, businessConfig, reviewData),
           buildBreadcrumbJsonLd(siteUrl, [
             { name: "Home", path: "/" },
             { name: product.categoryName, path: `/categories/${product.categorySlug}` },
@@ -607,7 +637,8 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
 export function injectSeoIntoHtml(templateHtml, seo) {
   let html = templateHtml;
 
-  // Replace default title & description cleanly
+  // Replace default title, description & strip any static canonical before injecting route canonical
+  html = html.replace(/<link\s+rel="canonical"[\s\S]*?\/>/gi, "");
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(seo.title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"[\s\S]*?\/>/i,

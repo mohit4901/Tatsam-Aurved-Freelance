@@ -80,6 +80,13 @@ export const api = {
     request(`/api/products/suggest?q=${encodeURIComponent(q)}`, {}, { withAuth: false }),
   getProductBySlug: (slug) =>
     request(`/api/products/${encodeURIComponent(slug)}`, {}, { withAuth: false, cachePublic: true }),
+  getProductReviews: (slug) =>
+    request(`/api/products/${encodeURIComponent(slug)}/reviews`, {}, { withAuth: false }),
+  submitProductReview: (slug, payload) =>
+    request(`/api/products/${encodeURIComponent(slug)}/reviews`, {
+      method: "POST",
+      body: JSON.stringify(payload),
+    }),
 
   register: (payload) =>
     request("/api/auth/register", { method: "POST", body: JSON.stringify(payload) }, { withAuth: false }),

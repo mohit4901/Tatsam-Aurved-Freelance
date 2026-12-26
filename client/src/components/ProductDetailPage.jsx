@@ -14,6 +14,7 @@ import { optimizeImageUrl } from "../utils/imageUrl";
 import { trackViewItem } from "../utils/analytics";
 import { calculateCoinsEarned } from "../utils/coins";
 import EarnCoinsBadge from "./EarnCoinsBadge";
+import ProductReviewsSection from "./ProductReviewsSection";
 
 const ACCORDION_SECTIONS = [
   { key: "benefits", label: "Benefits" },
@@ -635,6 +636,9 @@ export default function ProductDetailPage({ slug }) {
           ))}
         </div>
       </section>
+
+      {/* Customer Reviews */}
+      <ProductReviewsSection slug={product.slug} productName={product.name} />
 
       {/* Related Products */}
       {related.length > 0 && (

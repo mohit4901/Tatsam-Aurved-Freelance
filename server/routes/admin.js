@@ -1,5 +1,6 @@
 import express from "express";
 import { adminController } from "../controllers/adminController.js";
+import { reviewService } from "../services/reviewService.js";
 import { requireAdmin, requireDB, requireRole } from "../middleware/auth.js";
 import { noStoreCache } from "../middleware/cache.js";
 import { createRateLimiter } from "../middleware/rateLimit.js";
@@ -49,5 +50,30 @@ router.post("/delivery-partners", adminController.createPartner);
 router.put("/delivery-partners/:id", adminController.updatePartner);
 router.patch("/delivery-partners/:id/toggle", adminController.togglePartner);
 router.get("/delivery-partners/:id/history", adminController.partnerHistory);
+
+router.get("/reviews", async (_req, res, next) => {
+  try {
+    const data = await reviewService.listAllReviewsAdmin();
+    return res.json(data);
+  } catch (err) {
+    return next(err);
+  }
+});
+router.patch("/reviews/:id", async (req, res, next) => {
+  try {
+    const data = await reviewService.toggleApprovalAdmin(req.params.id, req.body?.isApproved);
+    return res.json(data);
+  } catch (err) {
+    return next(err);
+  }
+});
+router.delete("/reviews/:id", async (req, res, next) => {
+  try {
+    const data = await reviewService.deleteReviewAdmin(req.params.id);
+    return res.json(data);
+  } catch (err) {
+    return next(err);
+  }
+});
 
 export default router;
