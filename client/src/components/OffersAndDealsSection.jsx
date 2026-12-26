@@ -45,12 +45,12 @@ const DEAL_CARDS = [
     id: "vitality-kit",
     badge: "Strength & Stamina Kit",
     eyebrow: "PURUSH RATNA 4-ITEM PACK",
-    headline: "SAVE ₹1,100",
+    headline: "SAVE ₹2,800",
     subtext: "Avleh + Cap + Tab + Oil",
-    ctaBar: "SHOP VITALITY PACK @ ₹4,499",
+    ctaBar: "SHOP VITALITY PACK @ ₹7,199",
     href: "/products/purush-ratna-vitality-combo",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
     barBg: "bg-[#1a4314]",
   },
 ];

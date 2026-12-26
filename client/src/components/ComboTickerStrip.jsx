@@ -43,9 +43,9 @@ export default function ComboTickerStrip() {
           {
             slug: "",
             label: "Purush Ratna Vitality Combo",
-            highlight: "Save ₹1,100",
-            salePrice: 4499,
-            discount: 20,
+            highlight: "Save ₹2,800",
+            salePrice: 7199,
+            discount: 28,
           },
         ];
 

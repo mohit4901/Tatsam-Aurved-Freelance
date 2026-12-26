@@ -509,9 +509,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "500 gm — Pure Ayurvedic vitality formulation enriched with natural herbs & traditional bhasam.",
     fullDescription:
       "Tatsum Swarn Shakti Bhasam (500 gm) is a traditional high-potency Ayurvedic vitality formulation enriched with classical herbs and bhasams to restore strength, stamina, energy, immunity, and whole-body rejuvenation.",
-    regularPrice: 15999,
-    salePrice: 12999,
-    discountPercentage: 19,
+    regularPrice: 16999,
+    salePrice: 11999,
+    discountPercentage: 29,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
@@ -520,7 +520,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797863/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-3.webp",
     ],
     variants: [
-      { label: "500 gm", sku: "TAT-SWR-500", regularPrice: 15999, salePrice: 12999, stockQuantity: 50, isDefault: true },
+      { label: "500 gm", sku: "TAT-SWR-500", regularPrice: 16999, salePrice: 11999, stockQuantity: 50, isDefault: true },
       { label: "1 gm", sku: "TAT-SWR-1G", regularPrice: 99999, salePrice: 81000, stockQuantity: 20, isDefault: false },
     ],
     sizeQuantity: "500 gm",
@@ -698,9 +698,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "500 gm — Classical Ayurvedic Pak supporting vigour, stamina, and daily strength.",
     fullDescription:
       "Tatsam Ayurved Purushottam Pak (500 gm) is a rich traditional Ayurvedic preparation formulated with nourishing dry fruits, roots, and botanicals to rebuild everyday stamina, vigour, and bodily strength.",
-    regularPrice: 5549,
-    salePrice: 4449,
-    discountPercentage: 20,
+    regularPrice: 11999,
+    salePrice: 5250,
+    discountPercentage: 56,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797860/tatsam-ayurved/images/products/purushottam-pak/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797860/tatsam-ayurved/images/products/purushottam-pak/primary.webp",
@@ -709,7 +709,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797860/tatsam-ayurved/images/products/purushottam-pak/gallery-3.webp",
     ],
     variants: [
-      { label: "500 gm", sku: "TAT-PRP-500", regularPrice: 5549, salePrice: 4449, stock: 50, isDefault: true },
+      { label: "500 gm", sku: "TAT-PRP-500", regularPrice: 11999, salePrice: 5250, stock: 50, isDefault: true },
     ],
     sizeQuantity: "500 gm",
     ingredients: [
@@ -1094,17 +1094,17 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "Avleh (150 gm) + Capsules (30s) + Tablets (30s) + Oil (20 ml) — Our flagship strength & stamina pack.",
     fullDescription:
       "The complete Purush Ratna vitality system combining nutrient-rich Purush Ratna Avleh, concentrated Endurance Capsules, Daily Strength Tablets, and external Herbal Massage Oil in one deeply discounted value pack.",
-    regularPrice: 5599,
-    salePrice: 4499,
-    discountPercentage: 20,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
+    regularPrice: 9999,
+    salePrice: 7199,
+    discountPercentage: 28,
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-3.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp",
     ],
     variants: [
-      { label: "4-Product Complete Combo", sku: "TAT-CMB-04", regularPrice: 5599, salePrice: 4499, stock: 30, isDefault: true },
+      { label: "4-Product Complete Combo", sku: "TAT-CMB-04", regularPrice: 9999, salePrice: 7199, stock: 30, isDefault: true },
     ],
     sizeQuantity: "4-Item Vitality Pack",
     ingredients: [
@@ -1127,7 +1127,7 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isCombo: true,
-    comboHighlight: "Save ₹1,100",
+    comboHighlight: "Save ₹2,800",
     comboItems: [
       {
         slug: "purush-ratna-avleh",
@@ -1481,9 +1481,9 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 2697,
     salePrice: 1849,
     discountPercentage: 31,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798279824/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-7199.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-3.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp",
     ],
