@@ -957,8 +957,8 @@ export const PRODUCTS_CATALOG = [
     isBestseller: true,
     isFeatured: true,
     isActive: true,
-    seoTitle: "Shudh Shilajit Gold (20 gm) — Tatsam Ayurved",
-    seoDescription: "100% pure Himalayan Shudh Shilajit Gold resin by Tatsam Ayurved for strength, stamina, and immunity.",
+    seoTitle: "Shudh Shilajit Gold (20 gm) — Pure Himalayan Shilajit Resin | Tatsam Ayurved",
+    seoDescription: "Buy Tatsam Ayurved Shudh Shilajit Gold (20 gm) — 100% pure Himalayan Shilajit resin enriched with Swarna (Gold) & natural fulvic acid for daily strength, stamina & energy. Free shipping above ₹399.",
   },
   {
     name: "LUCO-21 Complete Women's Wellness Trio",

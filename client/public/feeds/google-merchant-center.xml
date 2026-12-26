@@ -6,7 +6,7 @@
     <description>Active Ayurvedic formulations and value combos by Tatsam Ayurved</description>
     <item>
       <g:id>TAT-LIV-500</g:id>
-      <g:title>Liv Pure DS Syrup — Complete Liver Care</g:title>
+      <g:title>Liv Pure DS Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic liver detox syrup with Kalmegh, Kutki, Bhringraj, Punarnava, and Amla by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/liv-pure-ds-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp</g:image_link>
@@ -18,15 +18,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-LIV-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Liver Care</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-GAS-500</g:id>
-      <g:title>Gastro Syrup — Digestive &amp; Gut Health</g:title>
+      <g:title>Gastro Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Natural digestive and gut health Ayurvedic syrup by Tatsam Ayurved to help reduce gas and bloating.</g:description>
       <g:link>https://tatsumayurveda.com/products/gastro-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp</g:image_link>
@@ -38,15 +41,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-GAS-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Gut &amp; Digestion</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-ALZ-SYR-500</g:id>
-      <g:title>AllerZen Syrup — Skin Allergy Relief</g:title>
+      <g:title>AllerZen Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic skin allergy syrup by Tatsam Ayurved to help relieve itching, rashes, and purify blood.</g:description>
       <g:link>https://tatsumayurveda.com/products/allerzen-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp</g:image_link>
@@ -58,15 +64,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-ALZ-SYR-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Skin &amp; Allergy Care</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-ALZ-CAP-60</g:id>
-      <g:title>AllerZen Capsule — Internal Skin Care</g:title>
+      <g:title>AllerZen Capsule (60 Cap.) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic skin allergy relief capsules by Tatsam Ayurved for healthy skin from within.</g:description>
       <g:link>https://tatsumayurveda.com/products/allerzen-capsule</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/primary.webp</g:image_link>
@@ -78,15 +87,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-ALZ-CAP-60</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Skin &amp; Allergy Care</g:product_type>
+      <g:custom_label_0>skin-and-allergy-care</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-ALZ-CRM-60</g:id>
-      <g:title>AllerZen Cream — Soothing Skin Cream</g:title>
+      <g:title>AllerZen Cream (60 gm) — Tatsam Ayurved</g:title>
       <g:description>Soothing Ayurvedic skin cream by Tatsam Ayurved for itching, rashes, and redness.</g:description>
       <g:link>https://tatsumayurveda.com/products/allerzen-cream</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp</g:image_link>
@@ -98,15 +110,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-ALZ-CRM-60</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Skin &amp; Allergy Care</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>49.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-IMM-500</g:id>
-      <g:title>Immuno Plus+ Syrup — Strength, Immunity &amp; Energy</g:title>
+      <g:title>Immuno Plus+ Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic immunity and daily strength syrup with Ashwagandha, Shatavari, Gokshura, and Amla.</g:description>
       <g:link>https://tatsumayurveda.com/products/immuno-plus-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/primary.webp</g:image_link>
@@ -118,15 +133,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-IMM-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-REL-500</g:id>
-      <g:title>Relex Forte Syrup — Complete Heart Care</g:title>
+      <g:title>Relex Forte Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Complete Ayurvedic heart care syrup with Arjuna, Pushkarmool, Jatamansi, Ashwagandha, Punarnava, and Brahmi.</g:description>
       <g:link>https://tatsumayurveda.com/products/relex-forte-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp</g:image_link>
@@ -138,15 +156,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-REL-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Heart &amp; Cardiovascular</g:product_type>
+      <g:custom_label_0>heart-and-cardiovascular</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CRX-SYR-500</g:id>
-      <g:title>Cardex Forte Syrup — Cardiovascular Support</g:title>
+      <g:title>Cardex Forte Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic heart care syrup by Tatsam Ayurved to strengthen heart muscles and support circulation.</g:description>
       <g:link>https://tatsumayurveda.com/products/cardex-forte-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797842/tatsam-ayurved/images/products/cardex-forte-syrup/primary.webp</g:image_link>
@@ -158,15 +179,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CRX-SYR-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Heart &amp; Cardiovascular</g:product_type>
+      <g:custom_label_0>heart-and-cardiovascular</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CRX-TEA-200</g:id>
-      <g:title>Cardex Forte Tea — Refreshing Herbal Heart Tonic</g:title>
+      <g:title>Cardex Forte Tea (200 gm) — Tatsam Ayurved</g:title>
       <g:description>Refreshing Ayurvedic herbal heart tonic tea by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/cardex-forte-tea</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797844/tatsam-ayurved/images/products/cardex-forte-tea/primary.webp</g:image_link>
@@ -178,15 +202,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CRX-TEA-200</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Heart &amp; Cardiovascular</g:product_type>
+      <g:custom_label_0>heart-and-cardiovascular</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-SWR-500</g:id>
-      <g:title>Tatsum Swarn Shakti Bhasam — Vitality &amp; Rejuvenation</g:title>
+      <g:title>Tatsum Swarn Shakti Bhasam (500 gm) — Tatsam Ayurved</g:title>
       <g:description>Traditional Ayurvedic vitality and immunity formulation by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/swarn-shakti-bhasam</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp</g:image_link>
@@ -198,15 +225,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-SWR-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-LUC-SYR-500</g:id>
-      <g:title>LUCO-21 Syrup — Women&apos;s Wellness Care</g:title>
+      <g:title>LUCO-21 Syrup (500 ml) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic women&apos;s wellness syrup with Ashoka, Lodhra, Shatavari, and Neem by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/luco-21-syrup</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797855/tatsam-ayurved/images/products/luco-21-syrup/primary.webp</g:image_link>
@@ -218,15 +248,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-LUC-SYR-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Women&apos;s Health</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-LUC-PWD-50</g:id>
-      <g:title>LUCO-21 Powder — Women&apos;s Balance Churna</g:title>
+      <g:title>LUCO-21 Powder (50 gm) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic women&apos;s care powder by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/luco-21-powder</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/luco-21-powder/primary.webp</g:image_link>
@@ -238,15 +271,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-LUC-PWD-50</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Women&apos;s Health</g:product_type>
+      <g:custom_label_0>womens-health</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>49.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-LUC-TAB-30</g:id>
-      <g:title>LUCO-21 Tablet — Daily Women&apos;s Care</g:title>
+      <g:title>LUCO-21 Tablet (30 Tab.) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic women&apos;s care tablets by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/luco-21-tablet</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/primary.webp</g:image_link>
@@ -258,15 +294,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-LUC-TAB-30</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Women&apos;s Health</g:product_type>
+      <g:custom_label_0>womens-health</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>49.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-PRP-500</g:id>
-      <g:title>Purushottam Pak — Ayurvedic Strength &amp; Vitality Tonic</g:title>
+      <g:title>Purushottam Pak (500 gm) — Tatsam Ayurved</g:title>
       <g:description>Traditional Ayurvedic strength and vitality Pak by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purushottam-pak</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797860/tatsam-ayurved/images/products/purushottam-pak/primary.webp</g:image_link>
@@ -278,15 +317,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-PRP-500</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-PRA-150</g:id>
-      <g:title>Purush Ratna Avleh — Strength, Stamina &amp; Vitality</g:title>
+      <g:title>Purush Ratna Avleh (150 gm) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic strength, stamina, and vitality avleh by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purush-ratna-avleh</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/primary.webp</g:image_link>
@@ -298,15 +340,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-PRA-150</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-PRC-30</g:id>
-      <g:title>Purush Ratna Capsules — Endurance &amp; Vitality</g:title>
+      <g:title>Purush Ratna Capsules (30 Cap.) — Tatsam Ayurved</g:title>
       <g:description>Ayurvedic endurance and vitality capsules by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purush-ratna-capsule</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/primary.webp</g:image_link>
@@ -318,15 +363,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-PRC-30</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-PRT-30</g:id>
-      <g:title>Purush Ratna Tablet — Energy &amp; Strength</g:title>
+      <g:title>Purush Ratna Tablet (30 Tab.) — Tatsam Ayurved</g:title>
       <g:description>Natural Ayurvedic vitality tablets by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purush-ratna-tablet</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797859/tatsam-ayurved/images/products/purush-ratna-tablet/primary.webp</g:image_link>
@@ -338,15 +386,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-PRT-30</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-PRO-20</g:id>
-      <g:title>Purush Ratna Oil — Herbal Massage Oil</g:title>
+      <g:title>Purush Ratna Oil (20 ml) — Tatsam Ayurved</g:title>
       <g:description>Premium herbal massage oil by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purush-ratna-oil</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-oil/primary.webp</g:image_link>
@@ -358,16 +409,19 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-PRO-20</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>immunity-and-vitality</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-SHL-20</g:id>
-      <g:title>Shudh Shilajit Gold — Pure Himalayan Resin</g:title>
-      <g:description>100% pure Himalayan Shudh Shilajit Gold resin by Tatsam Ayurved for strength, stamina, and immunity.</g:description>
+      <g:title>Shudh Shilajit Gold (20 gm) — Pure Himalayan Shilajit Resin</g:title>
+      <g:description>Buy Tatsam Ayurved Shudh Shilajit Gold (20 gm) — 100% pure Himalayan Shilajit resin enriched with Swarna (Gold) &amp; natural fulvic acid for daily strength, stamina &amp; energy. Free shipping above ₹399.</g:description>
       <g:link>https://tatsumayurveda.com/products/shudh-shilajit-gold</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp</g:image_link>
       <g:additional_image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/shudh-shilajit-gold/gallery-1.webp</g:additional_image_link>
@@ -378,15 +432,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-SHL-20</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Immunity &amp; Vitality</g:product_type>
+      <g:custom_label_0>bestseller</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-03</g:id>
-      <g:title>LUCO-21 Complete Women&apos;s Wellness Trio</g:title>
+      <g:title>LUCO-21 Complete Women&apos;s Wellness Trio — Tatsam Ayurved</g:title>
       <g:description>LUCO-21 Syrup, Churna Powder, and Tablet combo by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/luco-21-womens-wellness-combo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920647/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo.jpg</g:image_link>
@@ -398,15 +455,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-03</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-05</g:id>
-      <g:title>Healthy Heart Cardex Forte Combo (Syrup + Tea)</g:title>
+      <g:title>Healthy Heart Cardex Forte Combo — Tatsam Ayurved</g:title>
       <g:description>Cardex Forte Syrup and Cardex Forte Herbal Tea combo by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/healthy-heart-cardex-combo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920645/tatsam-ayurved/images/combos/healthy-heart-cardex-combo.jpg</g:image_link>
@@ -418,15 +478,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-05</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-04</g:id>
-      <g:title>Purush Ratna Ultimate Vitality Combo</g:title>
+      <g:title>Purush Ratna Ultimate Vitality Combo — Tatsam Ayurved</g:title>
       <g:description>Complete Purush Ratna Avleh, Capsules, Tablet, and Oil value combo by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/purush-ratna-vitality-combo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920646/tatsam-ayurved/images/combos/purush-ratna-vitality-combo.jpg</g:image_link>
@@ -438,15 +501,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-04</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-02</g:id>
-      <g:title>AllerZen Complete 3-Step Skin Care Kit</g:title>
+      <g:title>AllerZen Complete 3-Step Skin Care Kit — Tatsam Ayurved</g:title>
       <g:description>Complete AllerZen Syrup, Capsule, and Cream combo pack by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/allerzen-complete-skin-combo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920649/tatsam-ayurved/images/combos/allerzen-complete-skin-combo.jpg</g:image_link>
@@ -458,15 +524,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-02</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-06</g:id>
-      <g:title>AllerZen Capsule + Cream Dual Skin Relief Duo</g:title>
+      <g:title>AllerZen Capsule + Cream Skin Duo — Tatsam Ayurved</g:title>
       <g:description>AllerZen Capsule and AllerZen Cream value combo by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/allerzen-capsule-cream-duo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920650/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo.jpg</g:image_link>
@@ -478,15 +547,18 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-06</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
     <item>
       <g:id>TAT-CMB-01</g:id>
-      <g:title>Liver &amp; Digestive Reset Combo (Liv Pure DS + Gastro)</g:title>
+      <g:title>Liver &amp; Digestive Reset Combo — Tatsam Ayurved</g:title>
       <g:description>Value combo of Liv Pure DS Syrup and Gastro Syrup by Tatsam Ayurved.</g:description>
       <g:link>https://tatsumayurveda.com/products/liver-digestive-combo</g:link>
       <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920651/tatsam-ayurved/images/combos/liver-digestive-combo.jpg</g:image_link>
@@ -498,9 +570,12 @@
       <g:condition>new</g:condition>
       <g:mpn>TAT-CMB-01</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>Combos &amp; Value Packs</g:product_type>
+      <g:custom_label_0>combo</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>

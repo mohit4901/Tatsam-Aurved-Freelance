@@ -156,6 +156,47 @@ export const JOURNAL_ARTICLES = [
     relatedCategorySlug: "combos",
     relatedProductSlugs: ["purush-ratna-vitality-combo", "luco-21-womens-wellness-combo", "shudh-shilajit-gold"],
   },
+  {
+    slug: "how-to-use-pure-himalayan-shilajit-resin",
+    title: "Pure Himalayan Shilajit Resin: How to Use, Dissolve & Store Properly",
+    seoTitle: "Pure Himalayan Shilajit Gold Resin — Usage, Dosage & Storage Guide | Tatsam Ayurved",
+    seoDescription:
+      "Complete guide to pure Himalayan Shilajit Gold resin: how to dissolve a pea-sized dose in warm water or milk, what fulvic acid does, best time to take it, and storage tips.",
+    category: "Immunity & Vitality",
+    publishedAt: "2026-12-26",
+    updatedAt: "2026-12-26",
+    readingTime: "4 min read",
+    author: "Tatsam Ayurved Editorial Desk",
+    image:
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
+    excerpt:
+      "Everything you need to know about incorporating purified Himalayan Shilajit Gold resin into a consistent daily vitality routine.",
+    sections: [
+      {
+        heading: "What Makes Pure Himalayan Shilajit Resin Different",
+        paragraphs: [
+          "Authentic Shudh Shilajit is a purified mineral-rich resin sourced from high-altitude Himalayan rocks. Unlike heavily processed powders, resin form naturally retains fulvic acid and trace minerals.",
+          "Tatsam Ayurved Shudh Shilajit Gold (20 gm) combines purified Himalayan Shilajit resin with Swarna (Gold) in accordance with classical Ayurvedic Rasayana traditions to support daily strength, stamina, and energy.",
+        ],
+      },
+      {
+        heading: "Step-by-Step: How to Take Shilajit Resin",
+        paragraphs: [
+          "Use the clean spoon provided (or a dry stainless steel spoon) to scoop a small pea-sized portion (approximately 250–500 mg).",
+          "Dissolve it completely in a cup of lukewarm water or warm milk until the liquid turns a uniform golden-brown tint. Stir gently and consume once or twice daily, preferably after meals or as directed by your Ayurvedic physician.",
+        ],
+      },
+      {
+        heading: "Checking Texture & Storing Your Jar",
+        paragraphs: [
+          "Pure resin naturally becomes slightly firmer in cold winter weather and softer in warm summer weather—this is a normal physical characteristic of authentic resin.",
+          "Always tighten the lid securely after each use, avoid dipping a wet spoon inside the jar, and keep it stored in a cool, dry place away from direct sunlight. Consult a qualified physician before use if you have existing medical conditions or take regular medication.",
+        ],
+      },
+    ],
+    relatedCategorySlug: "immunity-and-vitality",
+    relatedProductSlugs: ["shudh-shilajit-gold", "purush-ratna-avleh", "purush-ratna-vitality-combo"],
+  },
 ];
 
 export function getJournalBySlug(slug) {

@@ -107,12 +107,17 @@ function buildOrgJsonLd(siteUrl, businessConfig) {
     "@context": "https://schema.org",
     "@type": "OnlineStore",
     name: businessConfig?.brandName || "Tatsam Ayurved",
-    alternateName: businessConfig?.legalBusinessName || "TATSUM AYURVEDA",
+    alternateName: [
+      businessConfig?.legalBusinessName || "TATSUM AYURVEDA",
+      "Tatsum Ayurveda",
+      "Tatsam Ayurveda",
+      "Tatsam Ayurved",
+    ],
     url: `${siteUrl}/`,
     logo: DEFAULT_LOGO,
     image: DEFAULT_HERO,
     description:
-      "Tatsam Ayurved offers Ayurvedic proprietary formulations spanning liver care, digestive wellness, skin allergy relief, cardiovascular care, immunity, vitality, and women's health.",
+      "Tatsam Ayurved (Tatsum Ayurveda) offers authentic Ayurvedic proprietary formulations including pure Himalayan Shudh Shilajit Gold resin, liver detox care, digestive syrups, skin allergy relief, heart care, immunity, vitality, and women's wellness.",
     email: businessConfig?.supportEmail || undefined,
     telephone: businessConfig?.supportPhone || undefined,
     address: address
@@ -146,6 +151,9 @@ function buildProductJsonLd(siteUrl, product, businessConfig) {
   const threshold = businessConfig?.shipping?.freeShippingThresholdInr ?? 399;
   const shippingFee = product.salePrice >= threshold ? 0 : businessConfig?.shipping?.standardShippingChargeInr ?? 49;
   const images = (product.galleryImages?.length ? product.galleryImages : [product.primaryImage]).filter(Boolean);
+  const nextYearDate = new Date();
+  nextYearDate.setFullYear(nextYearDate.getFullYear() + 1);
+  const priceValidUntil = nextYearDate.toISOString().split("T")[0];
 
   return {
     "@context": "https://schema.org",
@@ -165,11 +173,17 @@ function buildProductJsonLd(siteUrl, product, businessConfig) {
       url: productUrl,
       priceCurrency: "INR",
       price: String(product.salePrice),
+      priceValidUntil,
       availability:
         product.stockQuantity > 0
           ? "https://schema.org/InStock"
           : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
+      seller: {
+        "@type": "Organization",
+        name: businessConfig?.brandName || "Tatsam Ayurved",
+        url: `${siteUrl}/`,
+      },
       shippingDetails: {
         "@type": "OfferShippingDetails",
         shippingRate: {
@@ -181,12 +195,30 @@ function buildProductJsonLd(siteUrl, product, businessConfig) {
           "@type": "DefinedRegion",
           addressCountry: "IN",
         },
+        deliveryTime: {
+          "@type": "ShippingDeliveryTime",
+          handlingTime: {
+            "@type": "QuantitativeValue",
+            minValue: 0,
+            maxValue: 2,
+            unitCode: "DAY",
+          },
+          transitTime: {
+            "@type": "QuantitativeValue",
+            minValue: 3,
+            maxValue: 7,
+            unitCode: "DAY",
+          },
+        },
       },
       hasMerchantReturnPolicy: {
         "@type": "MerchantReturnPolicy",
         applicableCountry: "IN",
+        returnPolicyCountry: "IN",
         returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
         merchantReturnDays: businessConfig?.returnsAndRefunds?.returnEligibilityWindowDays ?? 7,
+        returnMethod: "https://schema.org/ReturnByMail",
+        returnFees: "https://schema.org/FreeReturn",
       },
     },
   };
@@ -222,14 +254,13 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
   if (path === "/") {
     const [{ categories }, { products }] = await Promise.all([
       getCategories().catch(() => ({ categories: CATEGORIES_SEED })),
-      listProducts({ limit: 12 }).catch(() => ({ products: PRODUCTS_CATALOG.slice(0, 12) })),
+      listProducts({ limit: 30 }).catch(() => ({ products: PRODUCTS_CATALOG })),
     ]);
 
     const catLinks = categories
       .map((c) => `<li><a href="/categories/${escapeHtml(c.slug)}">${escapeHtml(c.name)}</a></li>`)
       .join("");
     const prodLinks = products
-      .slice(0, 8)
       .map(
         (p) =>
           `<li><a href="/products/${escapeHtml(p.slug)}">${escapeHtml(p.name)} — ₹${p.salePrice}</a></li>`
@@ -240,9 +271,9 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
       status: 200,
       robots: "index, follow",
       canonicalUrl: `${siteUrl}/`,
-      title: "Tatsam Ayurved — Pure Ayurvedic Formulations & Herbal Wellness Store",
+      title: "Tatsam Ayurved (Tatsum Ayurveda) — Pure Himalayan Shilajit & Ayurvedic Care",
       description:
-        "Shop authentic Tatsam Ayurved proprietary remedies for liver care, gut & digestion, skin allergy relief, cardiovascular care, immunity, vitality & women's health.",
+        "Shop authentic Tatsam Ayurved (Tatsum Ayurveda) formulations: pure Himalayan Shudh Shilajit Gold resin, liver detox care, digestive syrups, skin allergy relief, heart care, immunity, vitality & women's health.",
       ogImage: DEFAULT_HERO,
       ogType: "website",
       jsonLd: [
@@ -251,6 +282,7 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "Tatsam Ayurved",
+          alternateName: "Tatsum Ayurveda",
           url: `${siteUrl}/`,
           potentialAction: {
             "@type": "SearchAction",
@@ -258,8 +290,38 @@ export async function resolvePageSeo({ pathname = "/", query = {}, req = null })
             "query-input": "required name=search_term_string",
           },
         },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: [
+            {
+              "@type": "Question",
+              name: "What categories of products does Tatsam Ayurved offer?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Tatsam Ayurved offers Ayurvedic proprietary formulations across Liver Care, Gut & Digestion, Skin & Allergy Care, Heart Care, Immunity & Vitality (including Shudh Shilajit Gold resin & Purush Ratna), and Women's Health (LUCO-21).",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "How do I use Tatsam Ayurved Shudh Shilajit Gold resin?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Dissolve a small pea-sized portion (about 250–500 mg) of Shudh Shilajit Gold resin in lukewarm water or warm milk once or twice daily, or as directed by your Ayurvedic physician.",
+              },
+            },
+            {
+              "@type": "Question",
+              name: "Does Tatsam Ayurved offer free shipping and rewards?",
+              acceptedAnswer: {
+                "@type": "Answer",
+                text: "Yes, shipping is free on orders above ₹399 across India, and every order earns Tatsam Coins redeemable for instant discounts on future purchases (10 coins = ₹1).",
+              },
+            },
+          ],
+        },
       ],
-      ssrHtml: `<main><h1>Six Everyday Wellness Areas by Tatsam Ayurved. Which One Needs Care?</h1><p>Explore 100% Ayurvedic proprietary formulations crafted for liver detox, gut digestion, skin relief, cardiovascular balance, immunity, and women's health.</p><nav aria-label="Categories"><ul>${catLinks}</ul></nav><section><h2>Featured Ayurvedic Formulations</h2><ul>${prodLinks}</ul></section><nav aria-label="Information"><a href="/about">About Us</a> | <a href="/journal">Ayurvedic Journal</a> | <a href="/contact">Contact Us</a></nav></main>`,
+      ssrHtml: `<main><h1>Six Everyday Wellness Areas by Tatsam Ayurved. Which One Needs Care?</h1><p>Explore 100% Ayurvedic proprietary formulations crafted by Tatsam Ayurved (Tatsum Ayurveda) including pure Himalayan Shudh Shilajit Gold resin, liver detox care, gut digestion, skin relief, cardiovascular balance, immunity, and women's health.</p><nav aria-label="Categories"><ul>${catLinks}</ul></nav><section><h2>Featured Ayurvedic Formulations</h2><ul>${prodLinks}</ul></section><nav aria-label="Information"><a href="/about">About Us</a> | <a href="/journal">Ayurvedic Journal</a> | <a href="/journal/how-to-use-pure-himalayan-shilajit-resin">Shilajit Guide</a> | <a href="/contact">Contact Us</a></nav></main>`,
     };
   }
 
@@ -723,7 +785,7 @@ export async function generateMerchantFeedXml(req = null) {
 
       return `    <item>
       <g:id>${escapeXml(p.sku)}</g:id>
-      <g:title>${escapeXml(p.name)}</g:title>
+      <g:title>${escapeXml(p.seoTitle ? p.seoTitle.split("|")[0].trim() : p.name)}</g:title>
       <g:description>${escapeXml(p.seoDescription || p.shortDescription || p.fullDescription)}</g:description>
       <g:link>${escapeXml(link)}</g:link>
       <g:image_link>${escapeXml(p.primaryImage)}</g:image_link>
@@ -735,9 +797,12 @@ export async function generateMerchantFeedXml(req = null) {
       <g:condition>new</g:condition>
       <g:mpn>${escapeXml(p.sku)}</g:mpn>
       <g:identifier_exists>no</g:identifier_exists>
+      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
       <g:product_type>${escapeXml(p.categoryName)}</g:product_type>
+      <g:custom_label_0>${escapeXml(p.isCombo ? "combo" : p.isBestseller ? "bestseller" : p.categorySlug || "ayurveda")}</g:custom_label_0>
       <g:shipping>
         <g:country>IN</g:country>
+        <g:service>Standard Domestic Shipping</g:service>
         <g:price>${shipCost.toFixed(2)} INR</g:price>
       </g:shipping>
     </item>`;
