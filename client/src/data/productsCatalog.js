@@ -559,12 +559,9 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 99999,
     salePrice: 81000,
     discountPercentage: 19,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798301635/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/primary.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-1.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797863/tatsam-ayurved/images/products/swarn-shakti-bhasam/gallery-3.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798301635/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/primary.jpg",
     ],
     variants: [
       { label: "1 gm", sku: "TAT-SWR-1G", regularPrice: 99999, salePrice: 81000, stockQuantity: 20, isDefault: true },
