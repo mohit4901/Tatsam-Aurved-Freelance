@@ -59,6 +59,13 @@ export function createApp({ distDir = defaultDistDir } = {}) {
       req.path || ""
     );
 
+    const allowedOrigins = new Set([
+      "https://tatsumayurveda.com",
+      "https://www.tatsumayurveda.com",
+      "https://tatsamaurveda.vercel.app",
+      ...ENV.CORS_ORIGINS.map((o) => o.toLowerCase()),
+    ]);
+
     return cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
@@ -70,7 +77,7 @@ export function createApp({ distDir = defaultDistDir } = {}) {
             normOrigin === `https://${reqHost}` ||
             (ENV.PUBLIC_SITE_URL && normOrigin === ENV.PUBLIC_SITE_URL.toLowerCase()));
         if (isSameOrigin) return callback(null, true);
-        if (ENV.CORS_ORIGINS.map((o) => o.toLowerCase()).includes(normOrigin)) {
+        if (allowedOrigins.has(normOrigin)) {
           return callback(null, true);
         }
         if (!ENV.IS_PROD && ENV.CORS_ORIGINS.length === 0) return callback(null, true);

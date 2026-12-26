@@ -133,7 +133,7 @@ async function runAudit() {
           hostname: "127.0.0.1",
           port,
           path: "/shop",
-          headers: { Host: "www.tatsamaurveda.com" },
+          headers: { Host: "www.tatsumayurveda.com" },
         },
         (resp) => {
           resp.resume();
@@ -143,14 +143,14 @@ async function runAudit() {
       r.on("error", reject);
     });
     assert.equal(wwwRes.status, 301, `Expected 301 redirect on www host, got ${wwwRes.status}`);
-    assert.match(wwwRes.location, /^https:\/\/tatsamaurveda\.com\/shop/);
+    assert.match(wwwRes.location, /^https:\/\/tatsumayurveda\.com\/shop/);
 
     // 5. robots.txt, sitemap.xml, and Google Merchant feed validation
     const robotsRes = await fetch(`${baseUrl}/robots.txt`);
     assert.equal(robotsRes.status, 200);
     const robotsTxt = await robotsRes.text();
     assert.match(robotsTxt, /Disallow:\s*\/checkout/);
-    assert.match(robotsTxt, /Sitemap:\s*https:\/\/tatsamaurveda\.com\/sitemap\.xml/);
+    assert.match(robotsTxt, /Sitemap:\s*https:\/\/tatsumayurveda\.com\/sitemap\.xml/);
 
     const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
     assert.equal(sitemapRes.status, 200);

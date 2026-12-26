@@ -5,7 +5,7 @@ import { getJournalBySlug } from "../data/journalData";
 import { trackPageView } from "../utils/analytics";
 
 const CANONICAL_ORIGIN = (
-  import.meta.env.VITE_PUBLIC_SITE_URL || "https://tatsamaurveda.com"
+  import.meta.env.VITE_PUBLIC_SITE_URL || "https://tatsumayurveda.com"
 )
   .trim()
   .replace(/\/+$/, "");

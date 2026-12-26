@@ -11,4 +11,4 @@ Disallow: /orders
 Disallow: /wishlist
 Disallow: /cart
 
-Sitemap: https://tatsamaurveda.com/sitemap.xml
+Sitemap: https://tatsumayurveda.com/sitemap.xml

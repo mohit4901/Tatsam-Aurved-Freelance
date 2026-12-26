@@ -93,7 +93,7 @@ export function escapeXml(str = "") {
 function getSiteOrigin(req = null) {
   if (ENV.PUBLIC_SITE_URL) return ENV.PUBLIC_SITE_URL;
   if (req) return `${req.protocol}://${req.get("host")}`;
-  return "https://tatsamaurveda.com";
+  return "https://tatsumayurveda.com";
 }
 
 function normalizePath(pathname = "/") {

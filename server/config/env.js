@@ -10,7 +10,7 @@ export const ENV = {
   NODE_ENV: process.env.NODE_ENV || "development",
   IS_PROD: process.env.NODE_ENV === "production",
   PORT: Number(process.env.PORT) || 5000,
-  PUBLIC_SITE_URL: (process.env.PUBLIC_SITE_URL || "https://tatsamaurveda.com")
+  PUBLIC_SITE_URL: (process.env.PUBLIC_SITE_URL || "https://tatsumayurveda.com")
     .trim()
     .replace(/\/+$/, ""),
   MONGODB_URI: process.env.MONGODB_URI || "",
