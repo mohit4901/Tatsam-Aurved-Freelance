@@ -37,7 +37,7 @@ export const JOURNAL_ARTICLES = [
       },
     ],
     relatedCategorySlug: "liver-care",
-    relatedProductSlugs: ["liv-pure-ds-syrup", "gastro-syrup", "liver-digestive-combo"],
+    relatedProductSlugs: ["liv-pure-ds-syrup", "gastro-syrup"],
   },
   {
     slug: "inside-out-skin-care-habits",
@@ -76,7 +76,7 @@ export const JOURNAL_ARTICLES = [
       },
     ],
     relatedCategorySlug: "skin-and-allergy-care",
-    relatedProductSlugs: ["allerzen-syrup", "allerzen-capsule", "allerzen-cream", "allerzen-complete-skin-combo"],
+    relatedProductSlugs: ["allerzen-complete-skin-combo", "allerzen-capsule-cream-duo"],
   },
   {
     slug: "heart-healthy-lifestyle-herbal-infusions",
@@ -115,7 +115,7 @@ export const JOURNAL_ARTICLES = [
       },
     ],
     relatedCategorySlug: "heart-and-cardiovascular",
-    relatedProductSlugs: ["relex-forte-syrup", "cardex-forte-syrup", "cardex-forte-tea", "healthy-heart-cardex-combo"],
+    relatedProductSlugs: ["relex-forte-syrup", "healthy-heart-cardex-combo"],
   },
   {
     slug: "choosing-ayurvedic-dosage-forms",
@@ -195,7 +195,7 @@ export const JOURNAL_ARTICLES = [
       },
     ],
     relatedCategorySlug: "immunity-and-vitality",
-    relatedProductSlugs: ["shudh-shilajit-gold", "purush-ratna-avleh", "purush-ratna-vitality-combo"],
+    relatedProductSlugs: ["shudh-shilajit-gold", "purush-ratna-vitality-combo"],
   },
 ];
 

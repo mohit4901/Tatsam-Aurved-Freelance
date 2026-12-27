@@ -52,7 +52,7 @@ export const ROOT_CAUSES = [
   {
     id: "skin",
     title: "Skin Allergy Relief",
-    productSlug: "allerzen-syrup",
+    productSlug: "allerzen-complete-skin-combo",
     productName: "AllerZen Syrup, Capsule & Cream",
     image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
     description:
@@ -70,7 +70,7 @@ export const ROOT_CAUSES = [
   {
     id: "vitality",
     title: "Strength & Vitality",
-    productSlug: "purush-ratna-avleh",
+    productSlug: "purush-ratna-vitality-combo",
     productName: "Purush Ratna Range & Shilajit Gold",
     image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/primary.webp",
     description:
@@ -79,7 +79,7 @@ export const ROOT_CAUSES = [
   {
     id: "womens",
     title: "Women's Wellness",
-    productSlug: "luco-21-syrup",
+    productSlug: "luco-21-womens-wellness-combo",
     productName: "LUCO-21 Syrup, Powder & Tablet",
     image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797855/tatsam-ayurved/images/products/luco-21-syrup/primary.webp",
     description:

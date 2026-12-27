@@ -21,13 +21,6 @@ export default function ComboTickerStrip() {
       : [
           {
             slug: "",
-            label: "Liver & Digestive Reset Combo",
-            highlight: "Save ₹299",
-            salePrice: 799,
-            discount: 27,
-          },
-          {
-            slug: "",
             label: "AllerZen 3-Step Skin Care Kit",
             highlight: "Save ₹2,100",
             salePrice: 2399,

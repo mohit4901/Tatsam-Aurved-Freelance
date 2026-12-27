@@ -126,7 +126,12 @@ export async function listProducts(query = {}) {
 
   if (!isDBReady()) {
     let list = PRODUCTS_CATALOG.filter((p) => p.isActive);
-    if (category && category !== "all") list = list.filter((p) => p.categorySlug === category);
+    if (category && category !== "all") {
+      list =
+        category === "combos"
+          ? list.filter((p) => p.isCombo)
+          : list.filter((p) => p.categorySlug === category);
+    }
     if (bestseller === "true") list = list.filter((p) => p.isBestseller);
     if (featured === "true") list = list.filter((p) => p.isFeatured);
     if (combo === "true") list = list.filter((p) => p.isCombo);
@@ -156,7 +161,10 @@ export async function listProducts(query = {}) {
   }
 
   const filter = { isActive: true };
-  if (category && category !== "all") filter.categorySlug = category;
+  if (category && category !== "all") {
+    if (category === "combos") filter.isCombo = true;
+    else filter.categorySlug = category;
+  }
   if (bestseller === "true") filter.isBestseller = true;
   if (featured === "true") filter.isFeatured = true;
   if (combo === "true") filter.isCombo = true;

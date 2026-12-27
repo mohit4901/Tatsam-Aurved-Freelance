@@ -3,7 +3,6 @@ import { StoreProvider, useStore } from "./context/StoreContext";
 import Header from "./components/Header";
 import CategoryStoriesStrip from "./components/CategoryStoriesStrip";
 import HeroSection from "./components/HeroSection";
-import IconicBrandsSection from "./components/IconicBrandsSection";
 import OffersAndDealsSection from "./components/OffersAndDealsSection";
 import RootCausesSection from "./components/RootCausesSection";
 import ComboHighlightSection from "./components/ComboHighlightSection";
@@ -82,7 +81,6 @@ function MainContent() {
         <>
           <CategoryStoriesStrip />
           <HeroSection />
-          <IconicBrandsSection />
           <OffersAndDealsSection />
           <RootCausesSection />
           <ComboHighlightSection />

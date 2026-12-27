@@ -1,12 +1,10 @@
-import { useRef } from "react";
-import { Check, ChevronLeft, ChevronRight, Minus, Plus } from "lucide-react";
+import { Check, Minus, Plus } from "lucide-react";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
 import { ArrowRightIcon } from "./Icons";
 import EarnCoinsBadge from "./EarnCoinsBadge";
 
 export default function ComboHighlightSection() {
-  const trackRef = useRef(null);
   const {
     products,
     catalogLoading,
@@ -30,13 +28,6 @@ export default function ComboHighlightSection() {
     }
   };
 
-  const scrollTrack = (dir) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = Math.max(220, Math.round(el.clientWidth * 0.8));
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  };
-
   return (
     <section
       id="combos-section"
@@ -48,41 +39,18 @@ export default function ComboHighlightSection() {
             Bestselling combos
           </h2>
 
-          <div className="flex items-center gap-2.5 shrink-0">
-            <div className="flex xl:hidden items-center gap-1.5">
-              <button
-                type="button"
-                onClick={() => scrollTrack(-1)}
-                aria-label="Previous combos"
-                className="w-8 h-8 rounded-full border border-[#d8d9e0] bg-white text-[#1e1f24] hover:border-[#36851b] hover:text-[#36851b] flex items-center justify-center transition-colors"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => scrollTrack(1)}
-                aria-label="Next combos"
-                className="w-8 h-8 rounded-full border border-[#d8d9e0] bg-white text-[#1e1f24] hover:border-[#36851b] hover:text-[#36851b] flex items-center justify-center transition-colors"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-            <a
-              href="/categories/combos"
-              onClick={(e) => go(e, "/categories/combos")}
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#36851b] hover:underline shrink-0"
-            >
-              <span>View all ({combos.length})</span>
-              <ArrowRightIcon className="w-3.5 h-3.5" />
-            </a>
-          </div>
+          <a
+            href="/categories/combos"
+            onClick={(e) => go(e, "/categories/combos")}
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#36851b] hover:underline shrink-0"
+          >
+            <span>View all ({combos.length})</span>
+            <ArrowRightIcon className="w-3.5 h-3.5" />
+          </a>
         </div>
 
-        {/* Mobile 2-row horizontal peek scroll & clean desktop row */}
-        <div
-          ref={trackRef}
-          className="mt-5 grid grid-rows-2 grid-flow-col auto-cols-[164px] sm:auto-cols-[205px] lg:grid-rows-1 lg:grid-flow-row lg:grid-cols-3 xl:grid-cols-6 gap-3 sm:gap-4 overflow-x-auto no-scrollbar scroll-smooth pb-2"
-        >
+        {/* Clean vertical grid: 2 products per row on mobile/tablet (3 rows), full balanced row on desktop */}
+        <div className="mt-5 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
           {combos.map((combo) => {
             const defaultVariant =
               combo.variants?.find((v) => v.isDefault) ||

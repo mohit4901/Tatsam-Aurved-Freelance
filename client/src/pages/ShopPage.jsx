@@ -106,7 +106,12 @@ export default function ShopPage({ categorySlugProp = null }) {
 
   const computeLocalMatch = (list, cat, qStr, best, sortBy, pg) => {
     let filtered = (list || []).filter((p) => p.isActive !== false);
-    if (cat && cat !== "all") filtered = filtered.filter((p) => p.categorySlug === cat);
+    if (cat && cat !== "all") {
+      filtered =
+        cat === "combos"
+          ? filtered.filter((p) => p.isCombo)
+          : filtered.filter((p) => p.categorySlug === cat);
+    }
     if (best) filtered = filtered.filter((p) => p.isBestseller);
     if (qStr) {
       const q = qStr.toLowerCase();
