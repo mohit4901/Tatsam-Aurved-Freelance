@@ -22,16 +22,16 @@ import { sanitizeValue } from "../middleware/security.js";
 import { sanitizeProductPayload } from "../validators/adminValidator.js";
 import { validateAddressInput, validateRegisterInput } from "../validators/authValidator.js";
 
-test("catalogService returns verified Tatsam Ayurved categories & 13 active products (8 + 5 combos)", async () => {
+test("catalogService returns verified Tatsam Ayurved categories & 12 active products (8 + 4 combos)", async () => {
   const { categories } = await getCategories();
   assert.ok(categories.length >= 6);
 
   const list = await listProducts({ limit: 50 });
-  assert.equal(list.total, 13);
-  assert.equal(list.products.length, 13);
+  assert.equal(list.total, 12);
+  assert.equal(list.products.length, 12);
 
   const combosList = await listProducts({ combo: "true", limit: 20 });
-  assert.equal(combosList.total, 5);
+  assert.equal(combosList.total, 4);
   for (const c of combosList.products) {
     assert.equal(c.isCombo, true);
   }
@@ -45,7 +45,7 @@ test("catalogService returns verified Tatsam Ayurved categories & 13 active prod
 test("catalogService pagination, category filter, sorting & suggestions work accurately", async () => {
   const page1 = await listProducts({ page: 1, limit: 6, sort: "price-asc" });
   assert.equal(page1.products.length, 6);
-  assert.equal(page1.pages, 3);
+  assert.equal(page1.pages, 2);
   for (let i = 1; i < page1.products.length; i++) {
     assert.ok(page1.products[i].salePrice >= page1.products[i - 1].salePrice);
   }

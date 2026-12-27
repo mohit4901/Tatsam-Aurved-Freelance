@@ -280,28 +280,5 @@
         <g:price>0.00 INR</g:price>
       </g:shipping>
     </item>
-    <item>
-      <g:id>TAT-CMB-06</g:id>
-      <g:title>AllerZen Capsule + Cream Skin Duo — Tatsam Ayurved</g:title>
-      <g:description>AllerZen Capsule and AllerZen Cream value combo by Tatsam Ayurved.</g:description>
-      <g:link>https://tatsumayurveda.com/products/allerzen-capsule-cream-duo</g:link>
-      <g:image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367836/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo-clean.jpg</g:image_link>
-      <g:additional_image_link>https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp</g:additional_image_link>
-      <g:availability>in_stock</g:availability>
-      <g:price>974.00 INR</g:price>
-      <g:sale_price>699.00 INR</g:sale_price>
-      <g:brand>Tatsam Ayurved</g:brand>
-      <g:condition>new</g:condition>
-      <g:mpn>TAT-CMB-06</g:mpn>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:google_product_category>Health &amp; Beauty &gt; Health Care &gt; Fitness &amp; Nutrition &gt; Vitamins &amp; Supplements</g:google_product_category>
-      <g:product_type>Skin &amp; Allergy Care</g:product_type>
-      <g:custom_label_0>combo</g:custom_label_0>
-      <g:shipping>
-        <g:country>IN</g:country>
-        <g:service>Standard Domestic Shipping</g:service>
-        <g:price>0.00 INR</g:price>
-      </g:shipping>
-    </item>
   </channel>
 </rss>

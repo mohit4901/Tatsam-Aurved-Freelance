@@ -76,7 +76,7 @@ export const JOURNAL_ARTICLES = [
       },
     ],
     relatedCategorySlug: "skin-and-allergy-care",
-    relatedProductSlugs: ["allerzen-complete-skin-combo", "allerzen-capsule-cream-duo"],
+    relatedProductSlugs: ["allerzen-complete-skin-combo"],
   },
   {
     slug: "heart-healthy-lifestyle-herbal-infusions",

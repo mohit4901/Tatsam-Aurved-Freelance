@@ -49,8 +49,8 @@ export default function ComboHighlightSection() {
           </a>
         </div>
 
-        {/* Clean vertical grid: 2 products per row on mobile/tablet (3 rows), full balanced row on desktop */}
-        <div className="mt-5 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+        {/* Clean vertical grid: 2×2 on mobile/tablet, even 4-column row on desktop */}
+        <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {combos.map((combo) => {
             const defaultVariant =
               combo.variants?.find((v) => v.isDefault) ||
