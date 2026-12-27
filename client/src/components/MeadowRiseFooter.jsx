@@ -1027,14 +1027,13 @@ const MRF_CSS = `
 .mrf-dev-wa {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
   border-radius: 999px;
-  border: 1px solid rgba(117, 186, 75, 0.35);
+  border: 1px solid rgba(117, 186, 75, 0.4);
   background: rgba(117, 186, 75, 0.14);
   color: #eef1e6;
-  font-size: 11px;
-  font-weight: 600;
   text-decoration: none;
   transition: background 250ms ease, transform 250ms ease;
 }
