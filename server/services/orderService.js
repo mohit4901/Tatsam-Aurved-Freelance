@@ -35,7 +35,11 @@ export function calculateCouponDiscount(code, subtotal = 0) {
 export function calculateCoinsEarned(amount) {
   const clean = Math.max(0, Number(amount) || 0);
   if (clean <= 0) return 0;
-  return (Math.floor(clean / 1000) + 1) * 100;
+  if (clean >= 10000) return 1100;
+  if (clean >= 5000) return 850;
+  if (clean >= 3000) return 600;
+  if (clean >= 1000) return 350;
+  return 60;
 }
 
 export function calculateCoinRedemption({

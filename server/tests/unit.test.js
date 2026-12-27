@@ -120,13 +120,17 @@ test("Razorpay payment and webhook HMAC-SHA256 signatures verify safely", () => 
 
 test("Tatsam Coins earning slabs and redemption math match rules (10 coins = ₹1)", () => {
   assert.equal(calculateCoinsEarned(0), 0);
-  assert.equal(calculateCoinsEarned(499), 100);
-  assert.equal(calculateCoinsEarned(999), 100);
-  assert.equal(calculateCoinsEarned(1000), 200);
-  assert.equal(calculateCoinsEarned(1999), 200);
-  assert.equal(calculateCoinsEarned(2000), 300);
-  assert.equal(calculateCoinsEarned(4499), 500);
-  assert.equal(calculateCoinsEarned(12999), 1300);
+  assert.equal(calculateCoinsEarned(499), 60);
+  assert.equal(calculateCoinsEarned(999), 60);
+  assert.equal(calculateCoinsEarned(1000), 350);
+  assert.equal(calculateCoinsEarned(1999), 350);
+  assert.equal(calculateCoinsEarned(2000), 350);
+  assert.equal(calculateCoinsEarned(3000), 600);
+  assert.equal(calculateCoinsEarned(4499), 600);
+  assert.equal(calculateCoinsEarned(5000), 850);
+  assert.equal(calculateCoinsEarned(9999), 850);
+  assert.equal(calculateCoinsEarned(10000), 1100);
+  assert.equal(calculateCoinsEarned(12999), 1100);
 
   assert.deepEqual(
     calculateCoinRedemption({ useCoins: true, availableCoins: 255, subtotal: 500 }),
