@@ -12,161 +12,262 @@ function clamp(val, min, max) {
   return Math.min(max, Math.max(min, val));
 }
 
-function ZoomableCanvas({ src, alt, imgClassName = "", isLightbox = false, onOpenLightbox }) {
+function ZoomableCanvas({
+  src,
+  alt,
+  imgClassName = "",
+  isLightbox = false,
+  externalScale = null,
+  onScaleChange,
+  onOpenLightbox,
+}) {
   const containerRef = useRef(null);
-  const [scale, setScale] = useState(1);
-  const [offset, setOffset] = useState({ x: 0, y: 0 });
-  const [hoverOrigin, setHoverOrigin] = useState({ x: 50, y: 50 });
-  const [isHovering, setIsHovering] = useState(false);
+  const imgRef = useRef(null);
+  const scaleRef = useRef(1);
+  const offsetRef = useRef({ x: 0, y: 0 });
+  const hoverOriginRef = useRef({ x: 50, y: 50 });
+  const hoveringRef = useRef(false);
+  const [zoomed, setZoomed] = useState(false);
 
-  const gestureRef = useRef({
-    pinching: false,
-    panning: false,
-    startDist: 0,
-    startScale: 1,
-    startX: 0,
-    startY: 0,
-    startOx: 0,
-    startOy: 0,
-    lastTap: 0,
-  });
+  const applyTransform = (animate = false) => {
+    const img = imgRef.current;
+    const container = containerRef.current;
+    if (!img) return;
+    const s = scaleRef.current;
+    const { x, y } = offsetRef.current;
+    const hover = !isLightbox && hoveringRef.current && s <= 1.02;
 
+    img.style.transition = animate ? "transform 180ms ease-out" : "none";
+    if (s > 1.02) {
+      img.style.transformOrigin = "center center";
+      img.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s})`;
+    } else if (hover) {
+      img.style.transformOrigin = `${hoverOriginRef.current.x}% ${hoverOriginRef.current.y}%`;
+      img.style.transform = "scale(1.9)";
+    } else {
+      img.style.transformOrigin = "center center";
+      img.style.transform = "scale(1)";
+    }
+
+    if (container) {
+      container.style.touchAction = s > 1.02 ? "none" : "pan-y";
+    }
+  };
+
+  // Reset cleanly on image change
   useEffect(() => {
-    setScale(1);
-    setOffset({ x: 0, y: 0 });
-    setIsHovering(false);
+    scaleRef.current = 1;
+    offsetRef.current = { x: 0, y: 0 };
+    hoveringRef.current = false;
+    setZoomed(false);
+    applyTransform(false);
+    if (onScaleChange) onScaleChange(1);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [src]);
 
-  // Attach non-passive touch listeners so 2-finger pinch zooms ONLY the photo, never the page
+  // Sync external +/-/Reset button scale changes in Lightbox
+  useEffect(() => {
+    if (externalScale === null) return;
+    const clamped = clamp(externalScale, 1, 3.5);
+    scaleRef.current = clamped;
+    if (clamped <= 1.02) {
+      offsetRef.current = { x: 0, y: 0 };
+      setZoomed(false);
+    } else {
+      setZoomed(true);
+    }
+    applyTransform(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalScale]);
+
+  // Attach native non-passive touch & iOS gesture listeners ONCE (never detached mid-pinch!)
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
 
-    const handleTouchStart = (e) => {
-      const g = gestureRef.current;
-      if (e.touches.length === 2) {
+    const g = {
+      pinching: false,
+      panning: false,
+      startDist: 0,
+      startScale: 1,
+      startX: 0,
+      startY: 0,
+      startOx: 0,
+      startOy: 0,
+      lastTap: 0,
+    };
+
+    const clampOffset = (nx, ny, s) => {
+      const rect = el.getBoundingClientRect();
+      const maxX = ((s - 1) * rect.width) / 2;
+      const maxY = ((s - 1) * rect.height) / 2;
+      return { x: clamp(nx, -maxX, maxX), y: clamp(ny, -maxY, maxY) };
+    };
+
+    const onGesture = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches.length >= 2) {
         e.preventDefault();
+        e.stopPropagation();
         g.pinching = true;
         g.panning = false;
         g.startDist = getDistance(e.touches[0], e.touches[1]);
-        g.startScale = scale;
-      } else if (e.touches.length === 1) {
+        g.startScale = scaleRef.current;
+        return;
+      }
+
+      if (e.touches.length === 1) {
         const now = Date.now();
         if (now - g.lastTap < 280) {
           e.preventDefault();
+          e.stopPropagation();
           g.lastTap = 0;
-          if (scale > 1.05) {
-            setScale(1);
-            setOffset({ x: 0, y: 0 });
+          if (scaleRef.current > 1.05) {
+            scaleRef.current = 1;
+            offsetRef.current = { x: 0, y: 0 };
+            setZoomed(false);
+            if (onScaleChange) onScaleChange(1);
           } else {
             const rect = el.getBoundingClientRect();
             const tapX = e.touches[0].clientX - rect.left - rect.width / 2;
             const tapY = e.touches[0].clientY - rect.top - rect.height / 2;
-            const nextScale = 2.2;
-            setScale(nextScale);
-            setOffset({ x: -tapX * 0.7, y: -tapY * 0.7 });
+            const nextScale = 2.25;
+            scaleRef.current = nextScale;
+            offsetRef.current = clampOffset(-tapX * 0.75, -tapY * 0.75, nextScale);
+            setZoomed(true);
+            if (onScaleChange) onScaleChange(nextScale);
           }
+          applyTransform(true);
           return;
         }
         g.lastTap = now;
-        if (scale > 1.05) {
+
+        if (scaleRef.current > 1.05) {
           g.panning = true;
           g.startX = e.touches[0].clientX;
           g.startY = e.touches[0].clientY;
-          g.startOx = offset.x;
-          g.startOy = offset.y;
+          g.startOx = offsetRef.current.x;
+          g.startOy = offsetRef.current.y;
         }
       }
     };
 
-    const handleTouchMove = (e) => {
-      const g = gestureRef.current;
-      if (g.pinching && e.touches.length === 2) {
+    const onTouchMove = (e) => {
+      if (g.pinching || e.touches.length >= 2) {
         e.preventDefault();
-        const dist = getDistance(e.touches[0], e.touches[1]);
-        const nextScale = clamp((dist / Math.max(1, g.startDist)) * g.startScale, 1, 3.5);
-        setScale(nextScale);
-        if (nextScale <= 1.02) setOffset({ x: 0, y: 0 });
-      } else if (g.panning && e.touches.length === 1 && scale > 1.05) {
+        e.stopPropagation();
+        if (e.touches.length >= 2) {
+          const dist = getDistance(e.touches[0], e.touches[1]);
+          if (g.startDist <= 0) {
+            g.startDist = dist;
+            g.startScale = scaleRef.current;
+          }
+          const nextScale = clamp((dist / Math.max(1, g.startDist)) * g.startScale, 1, 3.5);
+          scaleRef.current = nextScale;
+          if (nextScale <= 1.02) {
+            offsetRef.current = { x: 0, y: 0 };
+          } else {
+            offsetRef.current = clampOffset(offsetRef.current.x, offsetRef.current.y, nextScale);
+          }
+          applyTransform(false);
+        }
+        return;
+      }
+
+      if (g.panning && e.touches.length === 1 && scaleRef.current > 1.05) {
         e.preventDefault();
-        const rect = el.getBoundingClientRect();
-        const maxX = ((scale - 1) * rect.width) / 2;
-        const maxY = ((scale - 1) * rect.height) / 2;
-        const nx = clamp(g.startOx + (e.touches[0].clientX - g.startX), -maxX, maxX);
-        const ny = clamp(g.startOy + (e.touches[0].clientY - g.startY), -maxY, maxY);
-        setOffset({ x: nx, y: ny });
+        e.stopPropagation();
+        const nx = g.startOx + (e.touches[0].clientX - g.startX);
+        const ny = g.startOy + (e.touches[0].clientY - g.startY);
+        offsetRef.current = clampOffset(nx, ny, scaleRef.current);
+        applyTransform(false);
       }
     };
 
-    const handleTouchEnd = (e) => {
-      const g = gestureRef.current;
-      if (e.touches.length < 2) g.pinching = false;
+    const onTouchEnd = (e) => {
+      if (e.touches.length < 2) {
+        g.pinching = false;
+        g.startDist = 0;
+      }
       if (e.touches.length === 0) {
         g.panning = false;
-        if (scale < 1.06) {
-          setScale(1);
-          setOffset({ x: 0, y: 0 });
+        if (scaleRef.current < 1.06) {
+          scaleRef.current = 1;
+          offsetRef.current = { x: 0, y: 0 };
+          setZoomed(false);
+          applyTransform(true);
+        } else {
+          setZoomed(true);
         }
+        if (onScaleChange) onScaleChange(Number(scaleRef.current.toFixed(2)));
       }
     };
 
-    el.addEventListener("touchstart", handleTouchStart, { passive: false });
-    el.addEventListener("touchmove", handleTouchMove, { passive: false });
-    el.addEventListener("touchend", handleTouchEnd);
-    el.addEventListener("touchcancel", handleTouchEnd);
+    el.addEventListener("gesturestart", onGesture, { passive: false });
+    el.addEventListener("gesturechange", onGesture, { passive: false });
+    el.addEventListener("gestureend", onGesture, { passive: false });
+    el.addEventListener("touchstart", onTouchStart, { passive: false });
+    el.addEventListener("touchmove", onTouchMove, { passive: false });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+
     return () => {
-      el.removeEventListener("touchstart", handleTouchStart);
-      el.removeEventListener("touchmove", handleTouchMove);
-      el.removeEventListener("touchend", handleTouchEnd);
-      el.removeEventListener("touchcancel", handleTouchEnd);
+      el.removeEventListener("gesturestart", onGesture);
+      el.removeEventListener("gesturechange", onGesture);
+      el.removeEventListener("gestureend", onGesture);
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchmove", onTouchMove);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
     };
-  }, [scale, offset.x, offset.y]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const handleMouseMove = (e) => {
-    if (isLightbox || scale > 1.05) return;
+    if (isLightbox || scaleRef.current > 1.05 || !hoveringRef.current) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = clamp(((e.clientX - rect.left) / rect.width) * 100, 0, 100);
-    const y = clamp(((e.clientY - rect.top) / rect.height) * 100, 0, 100);
-    setHoverOrigin({ x, y });
+    hoverOriginRef.current = {
+      x: clamp(((e.clientX - rect.left) / rect.width) * 100, 0, 100),
+      y: clamp(((e.clientY - rect.top) / rect.height) * 100, 0, 100),
+    };
+    applyTransform(false);
   };
-
-  const showHoverZoom = !isLightbox && isHovering && scale <= 1.05;
-  const activeTransform =
-    scale > 1.05
-      ? `translate3d(${offset.x}px, ${offset.y}px, 0) scale(${scale})`
-      : showHoverZoom
-      ? "scale(1.9)"
-      : "scale(1)";
 
   return (
     <div
       ref={containerRef}
       onMouseEnter={() => {
-        if (!isLightbox && window.matchMedia("(pointer: fine)").matches) setIsHovering(true);
+        if (!isLightbox && window.matchMedia("(pointer: fine)").matches) {
+          hoveringRef.current = true;
+          applyTransform(true);
+        }
       }}
-      onMouseLeave={() => setIsHovering(false)}
+      onMouseLeave={() => {
+        hoveringRef.current = false;
+        applyTransform(true);
+      }}
       onMouseMove={handleMouseMove}
       onClick={() => {
-        if (!isLightbox && scale <= 1.05 && onOpenLightbox) onOpenLightbox();
+        if (!isLightbox && !zoomed && scaleRef.current <= 1.05 && onOpenLightbox) {
+          onOpenLightbox();
+        }
       }}
-      style={{ touchAction: scale > 1.05 ? "none" : "pan-y" }}
+      style={{ touchAction: zoomed ? "none" : "pan-y" }}
       className={`w-full h-full flex items-center justify-center overflow-hidden select-none ${
         !isLightbox ? "cursor-zoom-in" : ""
       }`}
     >
       <img
+        ref={imgRef}
         src={src}
         alt={alt}
         draggable={false}
         decoding="async"
-        style={{
-          transform: activeTransform,
-          transformOrigin: scale > 1.05 ? "center center" : `${hoverOrigin.x}% ${hoverOrigin.y}%`,
-          transition: gestureRef.current.pinching || gestureRef.current.panning
-            ? "none"
-            : "transform 180ms ease-out",
-        }}
         className={`max-h-full max-w-full object-contain will-change-transform ${imgClassName}`}
       />
     </div>
@@ -210,7 +311,7 @@ export default function ProductZoomImage({
         {topRightSlot}
 
         <ZoomableCanvas
-          key={activeUrl}
+          key={`inline-${activeUrl}`}
           src={optimizeImageUrl(activeUrl, { width: 1000 })}
           alt={alt}
           imgClassName="mix-blend-multiply"
@@ -236,7 +337,8 @@ export default function ProductZoomImage({
           role="dialog"
           aria-modal="true"
           aria-label="Zoomed product photo"
-          className="fixed inset-0 z-[100] bg-black/92 flex flex-col"
+          style={{ touchAction: "none" }}
+          className="fixed inset-0 z-[100] bg-black/94 flex flex-col overscroll-none"
         >
           {/* Top Bar */}
           <div className="flex items-center justify-between px-4 py-3 text-white shrink-0">
@@ -284,18 +386,16 @@ export default function ProductZoomImage({
             </div>
           </div>
 
-          {/* Zoomable Full-Screen Area */}
-          <div className="flex-1 min-h-0 flex items-center justify-center p-3 overflow-auto">
-            <img
+          {/* Pinch / Double-Tap Zoomable Full-Screen HD Area */}
+          <div className="flex-1 min-h-0 flex items-center justify-center p-3 overflow-hidden">
+            <ZoomableCanvas
+              key={`lb-${activeUrl}`}
               src={hdUrl}
               alt={alt}
-              draggable={false}
-              style={{
-                transform: `scale(${lbScale})`,
-                transformOrigin: "center center",
-                transition: "transform 180ms ease-out",
-              }}
-              className="max-h-full max-w-full object-contain rounded-[6px] bg-white p-2 will-change-transform"
+              isLightbox
+              externalScale={lbScale}
+              onScaleChange={setLbScale}
+              imgClassName="rounded-[6px] bg-white p-2"
             />
           </div>
 
@@ -325,7 +425,7 @@ export default function ProductZoomImage({
               </div>
             )}
             <p className="text-[11px] text-white/60">
-              Use + / − buttons to zoom HD photo • Tap × to close
+              Pinch or double-tap photo to zoom • Tap × to close
             </p>
           </div>
         </div>

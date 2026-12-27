@@ -66,6 +66,44 @@ function MainContent() {
 
   useEffect(() => {
     initAnalytics();
+
+    // Prevent browser/viewport pinch-zoom on iOS Safari & Android Chrome while allowing photo zoom inside ProductZoomImage
+    const blockGesture = (e) => e.preventDefault();
+    const blockPagePinch = (e) => {
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+      }
+    };
+    const blockCtrlWheel = (e) => {
+      if (e.ctrlKey) e.preventDefault();
+    };
+    let lastTouchEnd = 0;
+    const blockDoubleTapPageZoom = (e) => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 280) {
+        const interactive = e.target?.closest?.("button, a, input, textarea, select, label");
+        if (!interactive) {
+          e.preventDefault();
+        }
+      }
+      lastTouchEnd = now;
+    };
+
+    document.addEventListener("gesturestart", blockGesture, { passive: false });
+    document.addEventListener("gesturechange", blockGesture, { passive: false });
+    document.addEventListener("gestureend", blockGesture, { passive: false });
+    document.addEventListener("touchmove", blockPagePinch, { passive: false });
+    document.addEventListener("touchend", blockDoubleTapPageZoom, { passive: false });
+    document.addEventListener("wheel", blockCtrlWheel, { passive: false });
+
+    return () => {
+      document.removeEventListener("gesturestart", blockGesture);
+      document.removeEventListener("gesturechange", blockGesture);
+      document.removeEventListener("gestureend", blockGesture);
+      document.removeEventListener("touchmove", blockPagePinch);
+      document.removeEventListener("touchend", blockDoubleTapPageZoom);
+      document.removeEventListener("wheel", blockCtrlWheel);
+    };
   }, []);
 
   useLayoutEffect(() => {
