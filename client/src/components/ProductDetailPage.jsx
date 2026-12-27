@@ -11,6 +11,7 @@ import {
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import { optimizeImageUrl } from "../utils/imageUrl";
+import ProductZoomImage from "./ProductZoomImage";
 import { trackViewItem } from "../utils/analytics";
 import { calculateCoinsEarned } from "../utils/coins";
 import EarnCoinsBadge from "./EarnCoinsBadge";
@@ -378,32 +379,37 @@ export default function ProductDetailPage({ slug }) {
       <section className="max-w-[1358px] mx-auto px-4 lg:px-14 py-6 md:py-10 grid grid-cols-1 lg:grid-cols-[1.05fr_1fr] gap-8 lg:gap-12 items-start">
         {/* Left Gallery */}
         <div>
-          <div className="aspect-square w-full rounded-[8px] bg-[#f8faf6] border border-[#efefef] flex items-center justify-center p-6 md:p-10 overflow-hidden relative">
-            {discountPct > 0 && (
-              <span className="absolute left-4 top-4 z-10 rounded-[6px] bg-[#c8e1aa] text-[#15240e] text-xs md:text-sm font-bold px-2.5 py-1 tracking-[0.2px] uppercase shadow-xs">
-                {Math.round(discountPct)}% OFF
-              </span>
-            )}
-            <img
-              key={`${product.slug}-${activeImageIdx}`}
-              src={optimizeImageUrl(gallery[activeImageIdx] || product.primaryImage, { width: 1000 })}
-              alt={product.name}
-              decoding="async"
-              className="animate-spotlight-in max-h-full max-w-full object-contain mix-blend-multiply"
-            />
-            <button
-              type="button"
-              onClick={() => toggleWishlist(product)}
-              aria-label="Toggle wishlist"
-              className="absolute right-4 top-4 w-10 h-10 rounded-full bg-white border border-[#d8d9e0] flex items-center justify-center shadow-sm hover:border-[#75ba4b]"
-            >
-              <Heart
-                className={`w-5 h-5 ${
-                  wishlisted ? "fill-[#ef4444] text-[#ef4444]" : "text-[#1e1f24]"
-                }`}
-              />
-            </button>
-          </div>
+          <ProductZoomImage
+            src={product.primaryImage}
+            alt={product.name}
+            gallery={gallery}
+            activeIndex={activeImageIdx}
+            onChangeIndex={setActiveImageIdx}
+            topLeftSlot={
+              discountPct > 0 ? (
+                <span className="absolute left-4 top-4 z-20 rounded-[6px] bg-[#c8e1aa] text-[#15240e] text-xs md:text-sm font-bold px-2.5 py-1 tracking-[0.2px] uppercase shadow-xs pointer-events-none">
+                  {Math.round(discountPct)}% OFF
+                </span>
+              ) : null
+            }
+            topRightSlot={
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleWishlist(product);
+                }}
+                aria-label="Toggle wishlist"
+                className="absolute right-4 top-4 z-20 w-10 h-10 rounded-full bg-white border border-[#d8d9e0] flex items-center justify-center shadow-sm hover:border-[#75ba4b]"
+              >
+                <Heart
+                  className={`w-5 h-5 ${
+                    wishlisted ? "fill-[#ef4444] text-[#ef4444]" : "text-[#1e1f24]"
+                  }`}
+                />
+              </button>
+            }
+          />
 
           <div className="mt-4 flex items-center gap-3 overflow-x-auto no-scrollbar pb-1">
             {gallery.map((imgUrl, idx) => {
