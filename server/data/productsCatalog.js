@@ -708,9 +708,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 4799,
     "salePrice": 2200,
     "discountPercentage": 54,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308392/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-2200.jpg",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367838/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-clean.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308392/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-2200.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367838/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-clean.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-syrup/gallery-4.webp"
     ],
     "variants": [
@@ -801,9 +801,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 3799,
     "salePrice": 1899,
     "discountPercentage": 50,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308393/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-1899.jpg",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367837/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-clean.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308393/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-1899.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367837/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-clean.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-4.webp"
     ],
     "variants": [
@@ -883,9 +883,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 9899,
     "salePrice": 6199,
     "discountPercentage": 37,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308396/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-6199.jpg",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367839/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-clean.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308396/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-6199.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367839/tatsam-ayurved/images/combos/purush-ratna-vitality-combo-clean.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp"
     ],
     "variants": [
@@ -987,9 +987,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 4499,
     "salePrice": 2399,
     "discountPercentage": 47,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308395/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-2399.jpg",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367835/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-clean.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308395/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-2399.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367835/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-clean.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp"
     ],
     "variants": [
@@ -1081,9 +1081,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 974,
     "salePrice": 699,
     "discountPercentage": 28,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920650/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo.jpg",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367836/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo-clean.jpg",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797920650/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367836/tatsam-ayurved/images/combos/allerzen-capsule-cream-duo-clean.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp"
     ],
     "variants": [
