@@ -12,6 +12,7 @@ import {
 import {
   calculateCoinRedemption,
   calculateCoinsEarned,
+  calculateCouponDiscount,
   calculateShippingAndTotals,
   verifyRazorpaySignature,
   verifyWebhookSignature,
@@ -140,6 +141,23 @@ test("Tatsam Coins earning slabs and redemption math match rules (10 coins = ₹
     calculateCoinRedemption({ useCoins: false, availableCoins: 500, subtotal: 500 }),
     { coinsRedeemed: 0, coinDiscountInr: 0 }
   );
+});
+
+test("TATSUM5 coupon calculates 5% off safely and rejects invalid codes", () => {
+  assert.deepEqual(calculateCouponDiscount("tatsum5", 1000), {
+    valid: true,
+    couponCode: "TATSUM5",
+    couponDiscountInr: 50,
+    discountPercent: 5,
+  });
+  assert.deepEqual(calculateCouponDiscount(" TATSUM5 ", 999), {
+    valid: true,
+    couponCode: "TATSUM5",
+    couponDiscountInr: 50,
+    discountPercent: 5,
+  });
+  assert.equal(calculateCouponDiscount("FAKE50", 1000).valid, false);
+  assert.equal(calculateCouponDiscount("", 1000).valid, false);
 });
 
 test("order state transitions reject illegal jumps and allow valid forward transitions", () => {

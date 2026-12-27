@@ -120,9 +120,9 @@ export const PRODUCTS_CATALOG = [
     shortDescription: "Supports healthy digestion, helps reduce bloating & gas, and promotes better appetite.",
     fullDescription:
       "Tatsam Ayurved Gastro Syrup is a gentle, safe Ayurvedic digestive syrup designed for complete gut comfort. It helps relieve post-meal bloating, gas, acidity, and indigestion while supporting natural appetite and regular bowel health.",
-    regularPrice: 499,
-    salePrice: 399,
-    discountPercentage: 20,
+    regularPrice: 1599,
+    salePrice: 999,
+    discountPercentage: 38,
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
@@ -132,7 +132,7 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/gallery-4.webp",
     ],
     variants: [
-      { label: "500 ml", sku: "TAT-GAS-500", regularPrice: 499, salePrice: 399, stock: 95, isDefault: true },
+      { label: "500 ml", sku: "TAT-GAS-500", regularPrice: 1599, salePrice: 999, stock: 95, isDefault: true },
       { label: "200 ml", sku: "TAT-GAS-200", regularPrice: 249, salePrice: 199, stock: 70, isDefault: false },
     ],
     sizeQuantity: "500 ml",

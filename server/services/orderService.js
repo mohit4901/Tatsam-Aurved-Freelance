@@ -8,6 +8,30 @@ import { validateOrderItems, validateShippingAddress } from "../validators/order
 
 export const COINS_PER_RUPEE = 10;
 
+export const COUPON_DEFINITIONS = {
+  TATSUM5: { code: "TATSUM5", discountPercent: 5 },
+};
+
+export function calculateCouponDiscount(code, subtotal = 0) {
+  const normalized = String(code || "").trim().toUpperCase();
+  const cleanSubtotal = Math.max(0, Number(subtotal) || 0);
+  if (!normalized) {
+    return { valid: false, couponCode: "", couponDiscountInr: 0, discountPercent: 0 };
+  }
+  const def = COUPON_DEFINITIONS[normalized];
+  if (!def) {
+    return { valid: false, couponCode: "", couponDiscountInr: 0, discountPercent: 0 };
+  }
+  const rawDiscount = Math.round((cleanSubtotal * def.discountPercent) / 100);
+  const maxDiscount = Math.max(0, Math.floor(cleanSubtotal) - 1);
+  return {
+    valid: true,
+    couponCode: def.code,
+    couponDiscountInr: Math.min(rawDiscount, maxDiscount),
+    discountPercent: def.discountPercent,
+  };
+}
+
 export function calculateCoinsEarned(amount) {
   const clean = Math.max(0, Number(amount) || 0);
   if (clean <= 0) return 0;
@@ -132,6 +156,8 @@ async function finalizeOrderAtomically({
   verifiedItems,
   subtotal,
   shippingCharge,
+  couponCode = "",
+  couponDiscountInr = 0,
   coinsRedeemed = 0,
   coinDiscountInr = 0,
   coinsEarned = 0,
@@ -192,7 +218,9 @@ async function finalizeOrderAtomically({
       items: verifiedItems,
       subtotal,
       shippingCharge,
-      discountAmount: coinDiscountInr,
+      discountAmount: couponDiscountInr + coinDiscountInr,
+      couponCode,
+      couponDiscountInr,
       coinsRedeemed,
       coinDiscountInr,
       coinsEarned,
@@ -280,7 +308,7 @@ export const orderService = {
     return order;
   },
 
-  async createRazorpayOrder({ userId, items, useCoins = false, coinsToRedeem }) {
+  async createRazorpayOrder({ userId, items, useCoins = false, coinsToRedeem, couponCode = "" }) {
     const keyId = ENV.RAZORPAY_KEY_ID || process.env.RAZORPAY_KEY_ID;
     const keySecret = ENV.RAZORPAY_KEY_SECRET || process.env.RAZORPAY_KEY_SECRET;
     if (!keyId || !keySecret) {
@@ -292,6 +320,14 @@ export const orderService = {
     }
 
     const { subtotal, shippingCharge, totalAmount } = await computeVerifiedOrderLines(items);
+    const cleanCouponInput = String(couponCode || "").trim().toUpperCase();
+    const couponCalc = calculateCouponDiscount(cleanCouponInput, subtotal);
+    if (cleanCouponInput && !couponCalc.valid) {
+      throw new AppError("Invalid coupon code", 400, "INVALID_COUPON");
+    }
+    const appliedCouponCode = couponCalc.valid ? couponCalc.couponCode : "";
+    const couponDiscountInr = couponCalc.valid ? couponCalc.couponDiscountInr : 0;
+
     let redeemed = 0;
     let coinDiscountInr = 0;
 
@@ -301,13 +337,13 @@ export const orderService = {
         useCoins,
         requestedCoins: coinsToRedeem,
         availableCoins: userDoc?.coinsBalance || 0,
-        subtotal,
+        subtotal: Math.max(1, subtotal - couponDiscountInr),
       });
       redeemed = calc.coinsRedeemed;
       coinDiscountInr = calc.coinDiscountInr;
     }
 
-    const payableAmount = Math.max(1, subtotal + shippingCharge - coinDiscountInr);
+    const payableAmount = Math.max(1, subtotal + shippingCharge - couponDiscountInr - coinDiscountInr);
     const coinsEarned = calculateCoinsEarned(subtotal);
 
     const auth = Buffer.from(`${keyId}:${keySecret}`).toString("base64");
@@ -324,6 +360,7 @@ export const orderService = {
         notes: {
           userId: String(userId || ""),
           coinsToRedeem: String(redeemed),
+          couponCode: appliedCouponCode,
         },
       }),
     });
@@ -337,6 +374,8 @@ export const orderService = {
       amount: rpData.amount,
       currency: rpData.currency,
       keyId,
+      couponCode: appliedCouponCode,
+      couponDiscountInr,
       coinsRedeemed: redeemed,
       coinDiscountInr,
       coinsEarned,
@@ -398,11 +437,16 @@ export const orderService = {
       throw new AppError("Payment order ownership mismatch", 403, "ORDER_OWNER_MISMATCH");
     }
 
-    // Coins redeemed are strictly read from server-set Razorpay order notes (tamper-proof)
+    // Coupon & Coins redeemed are strictly read from server-set Razorpay order notes (tamper-proof)
+    const noteCoupon = String(rpOrder.notes?.couponCode || "").trim().toUpperCase();
+    const couponCalc = calculateCouponDiscount(noteCoupon, subtotal);
+    const appliedCouponCode = couponCalc.valid ? couponCalc.couponCode : "";
+    const couponDiscountInr = couponCalc.valid ? couponCalc.couponDiscountInr : 0;
+
     const noteCoins = Math.max(0, Math.floor(Number(rpOrder.notes?.coinsToRedeem || 0)));
     const coinsRedeemed = Math.floor(noteCoins / COINS_PER_RUPEE) * COINS_PER_RUPEE;
     const coinDiscountInr = coinsRedeemed / COINS_PER_RUPEE;
-    const finalTotalAmount = Math.max(1, subtotal + shippingCharge - coinDiscountInr);
+    const finalTotalAmount = Math.max(1, subtotal + shippingCharge - couponDiscountInr - coinDiscountInr);
     const expectedPaise = Math.round(finalTotalAmount * 100);
     const coinsEarned = calculateCoinsEarned(subtotal);
 
@@ -423,6 +467,8 @@ export const orderService = {
       verifiedItems,
       subtotal,
       shippingCharge,
+      couponCode: appliedCouponCode,
+      couponDiscountInr,
       coinsRedeemed,
       coinDiscountInr,
       coinsEarned,

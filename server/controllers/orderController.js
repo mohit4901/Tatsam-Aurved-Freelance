@@ -22,6 +22,7 @@ export const orderController = {
         items: req.body.items,
         useCoins: Boolean(req.body.useCoins),
         coinsToRedeem: req.body.coinsToRedeem,
+        couponCode: req.body.couponCode,
       });
       return res.json(data);
     } catch (err) {

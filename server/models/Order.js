@@ -24,6 +24,8 @@ const orderSchema = new mongoose.Schema(
     subtotal: { type: Number, required: true, min: 0 },
     shippingCharge: { type: Number, default: 0, min: 0 },
     discountAmount: { type: Number, default: 0, min: 0 },
+    couponCode: { type: String, trim: true, uppercase: true, default: "" },
+    couponDiscountInr: { type: Number, default: 0, min: 0 },
     coinsRedeemed: { type: Number, default: 0, min: 0 },
     coinDiscountInr: { type: Number, default: 0, min: 0 },
     coinsEarned: { type: Number, default: 0, min: 0 },

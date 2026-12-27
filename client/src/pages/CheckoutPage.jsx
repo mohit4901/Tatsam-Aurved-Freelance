@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { CheckCircle2, Coins, Lock, MapPin, ShieldCheck } from "lucide-react";
+import { BadgePercent, CheckCircle2, Coins, Lock, MapPin, ShieldCheck, X } from "lucide-react";
 import { api } from "../services/api";
 import { useStore } from "../context/StoreContext";
 import { trackBeginCheckout, trackPurchase } from "../utils/analytics";
 import { calculateCoinRedemption, calculateCoinsEarned } from "../utils/coins";
+import { AVAILABLE_COUPONS, calculateCouponDiscount, normalizeCouponCode } from "../utils/coupons";
 
 function loadRazorpayScript() {
   return new Promise((resolve) => {
@@ -48,17 +49,54 @@ export default function CheckoutPage() {
   const [error, setError] = useState("");
   const [confirmedOrder, setConfirmedOrder] = useState(null);
   const [useCoins, setUseCoins] = useState(false);
+  const [couponInput, setCouponInput] = useState("");
+  const [appliedCouponCode, setAppliedCouponCode] = useState("");
+  const [couponMessage, setCouponMessage] = useState({ type: "", text: "" });
+
+  const couponResult = calculateCouponDiscount(appliedCouponCode, totals.subtotal);
+  const couponDiscountInr = couponResult.valid ? couponResult.couponDiscountInr : 0;
 
   const userCoinsBalance = Number(user?.coinsBalance || 0);
   const { coinsRedeemed: redeemableCoins, coinDiscountInr: redeemableInr } =
     calculateCoinRedemption({
       availableCoins: userCoinsBalance,
-      subtotal: totals.subtotal,
+      subtotal: Math.max(1, totals.subtotal - couponDiscountInr),
     });
   const appliedCoins = useCoins && user && redeemableCoins >= 10 ? redeemableCoins : 0;
   const appliedCoinDiscount = appliedCoins / 10;
-  const finalPayable = Math.max(1, totals.totalAmount - appliedCoinDiscount);
+  const finalPayable = Math.max(1, totals.totalAmount - couponDiscountInr - appliedCoinDiscount);
   const earnedCoinsPreview = calculateCoinsEarned(totals.subtotal);
+
+  const handleApplyCoupon = (codeOverride) => {
+    const codeToCheck = normalizeCouponCode(
+      typeof codeOverride === "string" ? codeOverride : couponInput
+    );
+    if (!codeToCheck) {
+      setCouponMessage({ type: "error", text: "Please enter a coupon code." });
+      return;
+    }
+    const res = calculateCouponDiscount(codeToCheck, totals.subtotal);
+    if (!res.valid) {
+      setAppliedCouponCode("");
+      setCouponMessage({
+        type: "error",
+        text: res.error || "Invalid coupon code. Try TATSUM5 for 5% off.",
+      });
+      return;
+    }
+    setCouponInput(res.couponCode);
+    setAppliedCouponCode(res.couponCode);
+    setCouponMessage({
+      type: "success",
+      text: `${res.couponCode} applied! You saved ₹${res.couponDiscountInr} (${res.discountPercent}% off).`,
+    });
+  };
+
+  const handleRemoveCoupon = () => {
+    setAppliedCouponCode("");
+    setCouponInput("");
+    setCouponMessage({ type: "", text: "" });
+  };
   const [checkoutKey] = useState(() =>
     typeof crypto !== "undefined" && crypto.randomUUID
       ? crypto.randomUUID()
@@ -106,6 +144,11 @@ export default function CheckoutPage() {
           <p className="font-bold text-[#1e1f24]">
             Total Amount: ₹{confirmedOrder.totalAmount}
           </p>
+          {confirmedOrder.couponCode && confirmedOrder.couponDiscountInr > 0 && (
+            <p className="text-[#36851b] font-semibold">
+              Coupon Applied ({confirmedOrder.couponCode}): Saved ₹{confirmedOrder.couponDiscountInr}
+            </p>
+          )}
           {confirmedOrder.coinsRedeemed > 0 && (
             <p className="text-[#7c5200] font-semibold">
               Coins Redeemed: -{confirmedOrder.coinsRedeemed} coins (Saved ₹{confirmedOrder.coinDiscountInr})
@@ -202,6 +245,7 @@ export default function CheckoutPage() {
         items: itemsPayload,
         useCoins: appliedCoins > 0,
         coinsToRedeem: appliedCoins,
+        couponCode: couponResult.valid ? couponResult.couponCode : "",
       });
       const loaded = await loadRazorpayScript();
       if (!loaded) {
@@ -464,6 +508,125 @@ export default function CheckoutPage() {
             ))}
           </div>
 
+          {/* Coupons and Offers — Kapiva-style ticket UI */}
+          <div className="pt-2 space-y-3">
+            <h3 className="text-[15px] font-bold text-[#1e1f24]">Coupons and Offers</h3>
+
+            <div className="flex items-center h-11 rounded-[8px] border border-[#e3e5eb] bg-white px-3 focus-within:border-[#5f7d1c] transition-colors">
+              <input
+                type="text"
+                value={couponInput}
+                onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    handleApplyCoupon();
+                  }
+                }}
+                placeholder="Enter coupon code"
+                aria-label="Enter coupon code"
+                className="flex-1 min-w-0 bg-transparent text-sm text-[#1e1f24] placeholder:text-[#9a9ca6] outline-none uppercase"
+              />
+              {appliedCouponCode && normalizeCouponCode(couponInput) === appliedCouponCode ? (
+                <button
+                  type="button"
+                  onClick={handleRemoveCoupon}
+                  className="ml-2 shrink-0 text-xs font-semibold text-[#ef4444] hover:opacity-80 flex items-center gap-1"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  Remove
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => handleApplyCoupon()}
+                  disabled={!couponInput.trim()}
+                  className="ml-2 shrink-0 text-sm font-semibold text-[#5f7d1c] hover:text-[#445c11] disabled:text-[#b2b4bd] transition-colors"
+                >
+                  Apply
+                </button>
+              )}
+            </div>
+
+            {couponMessage.text && (
+              <p
+                className={`text-xs font-medium ${
+                  couponMessage.type === "success" ? "text-[#36851b]" : "text-[#ef4444]"
+                }`}
+              >
+                {couponMessage.text}
+              </p>
+            )}
+
+            <div className="space-y-2.5">
+              {AVAILABLE_COUPONS.map((offer) => {
+                const isApplied = appliedCouponCode === offer.code;
+                const previewSaving = Math.min(
+                  Math.round((totals.subtotal * offer.discountPercent) / 100),
+                  Math.max(0, Math.floor(totals.subtotal) - 1)
+                );
+                return (
+                  <div
+                    key={offer.code}
+                    className={`relative flex rounded-[10px] border bg-white overflow-hidden transition-colors shadow-[0_1px_4px_rgba(0,0,0,0.03)] ${
+                      isApplied ? "border-[#5f7d1c]" : "border-[#e3e5eb]"
+                    }`}
+                  >
+                    {/* Left Vertical Green Ribbon */}
+                    <div className="w-7 sm:w-8 shrink-0 bg-[#5f7d1c] text-white flex items-center justify-center relative select-none">
+                      <span className="-rotate-90 whitespace-nowrap text-[10px] sm:text-[11px] font-bold tracking-[0.2px]">
+                        {offer.badge}
+                      </span>
+                    </div>
+
+                    {/* Ticket Body */}
+                    <div className="flex-1 min-w-0 p-3 sm:p-3.5">
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-1.5">
+                            <BadgePercent className="w-4 h-4 text-[#5f7d1c] shrink-0" />
+                            <span className="text-sm font-bold text-[#1e1f24] tracking-[0.2px]">
+                              {offer.code}
+                            </span>
+                          </div>
+                          <p className="mt-1 text-xs font-medium text-[#5c5d63]">
+                            {offer.title}
+                          </p>
+                        </div>
+
+                        {isApplied ? (
+                          <button
+                            type="button"
+                            onClick={handleRemoveCoupon}
+                            className="shrink-0 text-xs font-bold text-[#36851b] bg-[#f2f9eb] border border-[#cde5b8] rounded-[6px] px-2.5 py-1 hover:bg-[#e5f3d7]"
+                          >
+                            Applied ✓
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => handleApplyCoupon(offer.code)}
+                            className="shrink-0 text-xs sm:text-sm font-bold text-[#5f7d1c] hover:text-[#445c11] px-1 py-0.5"
+                          >
+                            Apply
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="mt-2.5 pt-2 border-t border-dashed border-[#e6e7ec]">
+                        <p className="text-[11px] text-[#6d6e75] leading-4">
+                          {isApplied
+                            ? `Saving ₹${previewSaving} on this order with ${offer.code}!`
+                            : offer.description}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
           {/* Tatsam Coins Redemption Card */}
           <div className="p-3.5 rounded-[8px] bg-[#fef7e0] border border-[#f5dfa0] space-y-2">
             <div className="flex items-center justify-between gap-2">
@@ -505,6 +668,12 @@ export default function CheckoutPage() {
               <span>Shipping</span>
               <span>{totals.shippingCharge === 0 ? "FREE" : `₹${totals.shippingCharge}`}</span>
             </div>
+            {couponDiscountInr > 0 && (
+              <div className="flex justify-between text-[#36851b] font-semibold">
+                <span>Coupon ({couponResult.couponCode} • 5% Off)</span>
+                <span>-₹{couponDiscountInr}</span>
+              </div>
+            )}
             {appliedCoinDiscount > 0 && (
               <div className="flex justify-between text-[#36851b] font-semibold">
                 <span>Coins Discount ({appliedCoins} coins)</span>
