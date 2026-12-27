@@ -73,9 +73,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-3.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797847/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-4.webp",
     ],
     variants: [
@@ -178,10 +176,8 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-syrup/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-syrup/gallery-2.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-3.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp",
     ],
     variants: [
       { label: "500 ml", sku: "TAT-ALZ-SYR-500", regularPrice: 550, salePrice: 449, stock: 75, isDefault: true },
@@ -227,9 +223,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-3.webp",
     ],
     variants: [
       { label: "60 Capsules", sku: "TAT-ALZ-CAP-60", regularPrice: 599, salePrice: 479, stock: 65, isDefault: true },
@@ -274,9 +268,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797840/tatsam-ayurved/images/products/allerzen-cream/gallery-3.webp",
     ],
     variants: [
       { label: "60 gm", sku: "TAT-ALZ-CRM-60", regularPrice: 375, salePrice: 299, stock: 90, isDefault: true },
@@ -422,7 +414,6 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797842/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-2.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797842/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-3.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-4.webp",
     ],
     variants: [
       { label: "500 ml", sku: "TAT-CRX-SYR-500", regularPrice: 649, salePrice: 529, stock: 60, isDefault: true },
@@ -468,9 +459,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797844/tatsam-ayurved/images/products/cardex-forte-tea/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797844/tatsam-ayurved/images/products/cardex-forte-tea/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-tea/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-tea/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/cardex-forte-tea/gallery-3.webp",
     ],
     variants: [
       { label: "200 gm", sku: "TAT-CRX-TEA-200", regularPrice: 499, salePrice: 399, stock: 65, isDefault: true },
@@ -611,7 +600,6 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/luco-21-syrup/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797855/tatsam-ayurved/images/products/luco-21-syrup/gallery-2.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797855/tatsam-ayurved/images/products/luco-21-syrup/gallery-3.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-syrup/gallery-4.webp",
     ],
     variants: [
       { label: "500 ml", sku: "TAT-LUC-SYR-500", regularPrice: 599, salePrice: 475, stock: 85, isDefault: true },
@@ -659,9 +647,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/luco-21-powder/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/luco-21-powder/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/luco-21-powder/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/luco-21-powder/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/luco-21-powder/gallery-3.webp",
     ],
     variants: [
       { label: "50 gm", sku: "TAT-LUC-PWD-50", regularPrice: 349, salePrice: 279, stock: 60, isDefault: true },
@@ -704,9 +690,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-tablet/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/luco-21-tablet/gallery-3.webp",
     ],
     variants: [
       { label: "30 Tablets", sku: "TAT-LUC-TAB-30", regularPrice: 399, salePrice: 319, stock: 75, isDefault: true },
@@ -795,7 +779,6 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-avleh/gallery-3.webp",
     ],
     variants: [
       { label: "150 gm", sku: "TAT-PRA-150", regularPrice: 850, salePrice: 699, stock: 80, isDefault: true },
@@ -842,7 +825,6 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797857/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-capsule/gallery-3.webp",
     ],
     variants: [
       { label: "30 Capsules", sku: "TAT-PRC-30", regularPrice: 699, salePrice: 549, stock: 70, isDefault: true },
@@ -886,7 +868,6 @@ export const PRODUCTS_CATALOG = [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797859/tatsam-ayurved/images/products/purush-ratna-tablet/primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797859/tatsam-ayurved/images/products/purush-ratna-tablet/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/purush-ratna-tablet/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797859/tatsam-ayurved/images/products/purush-ratna-tablet/gallery-3.webp",
     ],
     variants: [
       { label: "30 Tablets", sku: "TAT-PRT-30", regularPrice: 649, salePrice: 499, stock: 75, isDefault: true },
@@ -928,9 +909,7 @@ export const PRODUCTS_CATALOG = [
     primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-oil/primary.webp",
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-oil/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-oil/gallery-1.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797858/tatsam-ayurved/images/products/purush-ratna-oil/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797859/tatsam-ayurved/images/products/purush-ratna-oil/gallery-3.webp",
     ],
     variants: [
       { label: "20 ml", sku: "TAT-PRO-20", regularPrice: 499, salePrice: 399, stock: 65, isDefault: true },
@@ -1219,7 +1198,6 @@ export const PRODUCTS_CATALOG = [
     galleryImages: [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798308395/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-2399.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797839/tatsam-ayurved/images/products/allerzen-capsule/gallery-1.webp",
     ],
     variants: [
       { label: "3-Product Complete Kit", sku: "TAT-CMB-02", regularPrice: 4499, salePrice: 2399, stock: 35, isDefault: true },
