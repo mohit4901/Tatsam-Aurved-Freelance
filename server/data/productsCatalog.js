@@ -548,9 +548,8 @@ export const PRODUCTS_CATALOG = [
     regularPrice: 99999,
     salePrice: 81000,
     discountPercentage: 19,
-    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798301635/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/primary.jpg",
+    primaryImage: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798302757/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/gallery-1.jpg",
     galleryImages: [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798301635/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/primary.jpg",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto:best/v1798302757/tatsam-ayurved/images/products/swarn-shakti-bhasam-1g/gallery-1.jpg",
     ],
     variants: [
