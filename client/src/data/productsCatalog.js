@@ -69,11 +69,10 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 1999,
     "salePrice": 999,
     "discountPercentage": 50,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797854/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797847/tatsam-ayurved/images/products/liv-pure-ds-syrup/gallery-4.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-info-hi.webp"
     ],
     "variants": [
       {
@@ -166,11 +165,10 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 1599,
     "salePrice": 999,
     "discountPercentage": 38,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460579/tatsam-ayurved/images/hd/gastro-syrup-primary.webp",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797844/tatsam-ayurved/images/products/gastro-syrup/gallery-2.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/gallery-4.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460579/tatsam-ayurved/images/hd/gastro-syrup-primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460580/tatsam-ayurved/images/hd/gastro-syrup-info-hi.webp"
     ],
     "variants": [
       {
@@ -262,9 +260,9 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 2599,
     "salePrice": 1699,
     "discountPercentage": 35,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/primary.webp",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/immuno-plus-syrup-primary.webp",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/immuno-plus-syrup-primary.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797846/tatsam-ayurved/images/products/immuno-plus-syrup/gallery-2.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797847/tatsam-ayurved/images/products/immuno-plus-syrup/gallery-3.webp"
     ],
@@ -346,10 +344,10 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 2499,
     "salePrice": 1699,
     "discountPercentage": 32,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/relex-forte-syrup-primary.webp",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/gallery-2.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/relex-forte-syrup-primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460583/tatsam-ayurved/images/hd/relex-forte-syrup-info-hi.webp"
     ],
     "variants": [
       {
@@ -634,10 +632,10 @@ export const PRODUCTS_CATALOG = [
     "regularPrice": 2999,
     "salePrice": 1199,
     "discountPercentage": 60,
-    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
+    "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/shudh-shilajit-gold-primary.webp",
     "galleryImages": [
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/gallery-2.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/shudh-shilajit-gold-primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/shudh-shilajit-gold-info-hi.webp"
     ],
     "variants": [
       {
@@ -711,7 +709,8 @@ export const PRODUCTS_CATALOG = [
     "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367838/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-clean.jpg",
     "galleryImages": [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367838/tatsam-ayurved/images/combos/luco-21-womens-wellness-combo-clean.jpg",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797856/tatsam-ayurved/images/products/luco-21-syrup/gallery-4.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460583/tatsam-ayurved/images/hd/luco-21-syrup-back-hd.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460583/tatsam-ayurved/images/hd/luco-21-info-hi.webp"
     ],
     "variants": [
       {
@@ -804,7 +803,9 @@ export const PRODUCTS_CATALOG = [
     "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367837/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-clean.jpg",
     "galleryImages": [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367837/tatsam-ayurved/images/combos/healthy-heart-cardex-combo-clean.jpg",
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797843/tatsam-ayurved/images/products/cardex-forte-syrup/gallery-4.webp"
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460577/tatsam-ayurved/images/hd/cardex-forte-syrup-hd.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460577/tatsam-ayurved/images/hd/cardex-forte-syrup-info-hi.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460579/tatsam-ayurved/images/hd/cardex-forte-tea-info-hi.webp"
     ],
     "variants": [
       {
@@ -990,6 +991,7 @@ export const PRODUCTS_CATALOG = [
     "primaryImage": "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367835/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-clean.jpg",
     "galleryImages": [
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798367835/tatsam-ayurved/images/combos/allerzen-complete-skin-combo-clean.jpg",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460576/tatsam-ayurved/images/hd/allerzen-syrup-hd.webp",
       "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/gallery-4.webp"
     ],
     "variants": [

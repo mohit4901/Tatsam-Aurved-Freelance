@@ -302,7 +302,7 @@ export default function ProductZoomImage({
   }, [lightboxOpen]);
 
   const activeUrl = gallery[activeIndex] || src;
-  const hdUrl = optimizeImageUrl(activeUrl, { width: 1600 });
+  const hdUrl = optimizeImageUrl(activeUrl, { width: 2048, quality: "auto:best" });
 
   return (
     <>
@@ -312,7 +312,7 @@ export default function ProductZoomImage({
 
         <ZoomableCanvas
           key={`inline-${activeUrl}`}
-          src={optimizeImageUrl(activeUrl, { width: 1000 })}
+          src={optimizeImageUrl(activeUrl, { width: 1200, quality: "auto:best" })}
           alt={alt}
           imgClassName="mix-blend-multiply"
           onOpenLightbox={() => setLightboxOpen(true)}

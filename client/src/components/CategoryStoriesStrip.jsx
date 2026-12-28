@@ -12,31 +12,31 @@ const STORY_ITEMS = [
     label: "Bestsellers",
     slug: "bestseller",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
   },
   {
     label: "Liver Care",
     slug: "liver-care",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
   },
   {
     label: "Gut & Digestion",
     slug: "gut-and-digestion",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460579/tatsam-ayurved/images/hd/gastro-syrup-primary.webp",
   },
   {
     label: "Skin Care",
     slug: "skin-and-allergy-care",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460576/tatsam-ayurved/images/hd/allerzen-syrup-hd.webp",
   },
   {
     label: "Heart Care",
     slug: "heart-and-cardiovascular",
     image:
-      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
+      "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/relex-forte-syrup-primary.webp",
   },
   {
     label: "Vitality",

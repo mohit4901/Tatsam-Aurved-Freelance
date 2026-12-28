@@ -36,7 +36,7 @@ export const ROOT_CAUSES = [
     title: "Liver Detox & Care",
     productSlug: "liv-pure-ds-syrup",
     productName: "Liv Pure DS Syrup (500 ml)",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
     description:
       "Dietary stress and irregular routines can overload the liver, leading to sluggish appetite and low energy. Tatsam Ayurved Liv Pure DS Syrup blends Bhringraj, Kutki, Kakamachi, Kalmegh, Arjuna, Amla, and Punarnava to support natural liver detoxification and healthy digestive function.",
   },
@@ -45,7 +45,7 @@ export const ROOT_CAUSES = [
     title: "Gut & Digestion",
     productSlug: "gastro-syrup",
     productName: "Gastro Syrup (500 ml)",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797845/tatsam-ayurved/images/products/gastro-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460579/tatsam-ayurved/images/hd/gastro-syrup-primary.webp",
     description:
       "Post-meal heaviness, gas, bloating, and acidity point toward sluggish digestion. Tatsam Ayurved Gastro Syrup combines Bhringraj, Haritaki, Pippali, Sunthi, and Amla to soothe digestive discomfort and support healthy daily appetite.",
   },
@@ -54,7 +54,7 @@ export const ROOT_CAUSES = [
     title: "Skin Allergy Relief",
     productSlug: "allerzen-complete-skin-combo",
     productName: "AllerZen Syrup, Capsule & Cream",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460576/tatsam-ayurved/images/hd/allerzen-syrup-hd.webp",
     description:
       "Recurring itching, skin rashes, and redness often need balanced internal and external care. Tatsam Ayurved AllerZen Syrup & Capsules support blood purification from within, while AllerZen Cream provides soothing topical comfort.",
   },
@@ -63,7 +63,7 @@ export const ROOT_CAUSES = [
     title: "Heart & Circulation",
     productSlug: "relex-forte-syrup",
     productName: "Relex Forte & Cardex Forte",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/relex-forte-syrup-primary.webp",
     description:
       "Modern sedentary lifestyles call for proactive cardiovascular nourishment. Relex Forte Syrup and Cardex Forte Syrup & Tea pair Arjuna bark with Pushkarmool, Jatamansi, Ashwagandha, Punarnava, and Brahmi to support heart muscles and healthy circulation.",
   },
@@ -166,25 +166,25 @@ export const CATEGORY_SPOTLIGHT_CARDS = [
     title: "Liver & Gut Care",
     subtitle: "Liv Pure DS Syrup & Gastro Syrup",
     categorySlug: "liver-care",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797853/tatsam-ayurved/images/products/liv-pure-ds-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460581/tatsam-ayurved/images/hd/liv-pure-ds-syrup-primary.webp",
   },
   {
     title: "Skin & Allergy Care",
     subtitle: "AllerZen Syrup, Capsules & Cream",
     categorySlug: "skin-and-allergy-care",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797841/tatsam-ayurved/images/products/allerzen-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460576/tatsam-ayurved/images/hd/allerzen-syrup-hd.webp",
   },
   {
     title: "Heart Care",
     subtitle: "Relex Forte & Cardex Forte",
     categorySlug: "heart-and-cardiovascular",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797861/tatsam-ayurved/images/products/relex-forte-syrup/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/relex-forte-syrup-primary.webp",
   },
   {
     title: "Vitality & Women's Care",
     subtitle: "Purush Ratna, Shilajit & LUCO-21",
     categorySlug: "immunity-and-vitality",
-    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1797797862/tatsam-ayurved/images/products/shudh-shilajit-gold/primary.webp",
+    image: "https://res.cloudinary.com/aa5zio1k/image/upload/f_auto,q_auto/v1798460585/tatsam-ayurved/images/hd/shudh-shilajit-gold-primary.webp",
   },
 ];
 
